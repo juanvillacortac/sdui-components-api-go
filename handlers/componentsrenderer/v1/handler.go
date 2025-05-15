@@ -1,0 +1,120 @@
+package componentsrendererv1handler
+
+import (
+	"context"
+	"sync"
+
+	"bitbucket.org/bakingthecookie/sdui-components-api-go/components"
+	componentsrendererv1 "bitbucket.org/bakingthecookie/sdui-components-api-go/proto/generated/services/componentsrenderer/v1"
+	"bitbucket.org/bakingthecookie/sdui-components-api-go/proto/generated/services/componentsrenderer/v1/componentsrendererv1connect"
+	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/api"
+	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages"
+	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages/engine"
+	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages/engine/runtimes/vm"
+	"buf.build/go/protovalidate"
+	"connectrpc.com/connect"
+	"google.golang.org/protobuf/types/known/structpb"
+)
+
+var (
+	engineOptions []engine.RenderEngineOption
+	handler       componentsrendererv1connect.ComponentsRendererServiceHandler
+)
+
+func init() {
+	componentsRepo := engine.NewFSRepository(components.ComponentsCatalogFS, "", "catalog")
+	engineOptions = append(engineOptions,
+		engine.WithComponentHandlers(components.ComponentsHandlersMap),
+		engine.WithComponentsRepository(componentsRepo),
+	)
+	handler = &handlerImpl{
+		engine: engine.NewRenderEngine(engineOptions...),
+	}
+}
+
+type handlerImpl struct {
+	engine *engine.RenderEngine
+}
+
+func (h *handlerImpl) ComponentExecutor(ctx context.Context, req *connect.Request[componentsrendererv1.ComponentExecutorRequest]) (*connect.Response[componentsrendererv1.ComponentExecutorResponse], error) {
+	// Validate request
+	if err := protovalidate.Validate(req.Msg); err != nil {
+		return nil, connect.NewError(connect.CodeInvalidArgument, err)
+	}
+
+	generalParams, err := api.GeneralParamsFromConnectRequest(req)
+	if err != nil {
+		return nil, err
+	}
+	println(generalParams.Lang)
+	ctx = context.WithValue(ctx, dynpages.GeneralParamsRenderContextKey, generalParams)
+
+	vm, err := vm.NewVMRuntime(h.engine.GoSymbols)
+	if err != nil {
+		return nil, err
+	}
+
+	var componentCache sync.Map
+	var resultCache sync.Map
+
+	helpers := dynpages.HandlerHelpers{
+		CurrentRuntime: func() dynpages.RuntimeMode {
+			return dynpages.RuntimeUnknown
+		},
+		RenderComponent: func(componentKey string, meta map[string]any, conditional ...string) (any, error) {
+			componentSources, err := h.engine.PreloadComponents(ctx, []string{componentKey}, &componentCache, vm, false)
+			if err != nil {
+				return nil, err
+			}
+			componentSource := componentSources[componentKey]
+			ctx := context.WithValue(ctx, "__runtime__", vm)
+			return h.engine.RenderComponentFromSource(ctx, vm, componentSource, meta)
+		},
+	}
+	ctx = context.WithValue(ctx, dynpages.HandlerHelpersContextKey, &helpers)
+	ctx = context.WithValue(ctx, dynpages.ComponentCollectionRepositoryContextKey, req.Msg.Collection)
+
+	var componentsToRender []engine.RenderComponentRequest
+	for _, item := range req.Msg.GetBatch() {
+		meta := item.GetMeta().AsMap()
+		componentsToRender = append(componentsToRender, engine.RenderComponentRequest{
+			ID: item.Id,
+			PageComponent: dynpages.PageComponent{
+				Component: item.Component,
+				Meta:      meta,
+			},
+		})
+	}
+
+	componentsResults, err := engine.LocalComponentExecutor(ctx, componentsToRender, engine.ComponentExecutorOptions{
+		Engine:             h.engine,
+		Runtime:            vm,
+		ComponentsCache:    &componentCache,
+		ResultCache:        &resultCache,
+		RefreshGlobalCache: true,
+	})
+	if err != nil {
+		return nil, err
+	}
+	var responseBatch []*componentsrendererv1.RenderedComponent
+	for id, result := range componentsResults {
+		resultMap, err := dynpages.ToMap(result)
+		if err != nil {
+			return nil, err
+		}
+		serialized, err := structpb.NewStruct(resultMap)
+		if err != nil {
+			return nil, err
+		}
+		responseBatch = append(responseBatch, &componentsrendererv1.RenderedComponent{
+			Id:   id,
+			Data: serialized,
+		})
+	}
+
+	response := &componentsrendererv1.ComponentExecutorResponse{
+		Batch: responseBatch,
+	}
+
+	return connect.NewResponse(response), nil
+}

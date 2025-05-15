@@ -1,0 +1,29 @@
+syntax = "proto3";
+
+package services.componentsrenderer.v1;
+
+import "google/protobuf/struct.proto";
+
+message ComponentExecutorRequest {
+  repeated Component batch = 2;
+  string collection = 3;
+}
+
+message ComponentExecutorResponse {
+  repeated RenderedComponent batch = 1;
+}
+
+message ComponentData {
+  string key = 1;
+  google.protobuf.Struct options = 2;
+}
+message Component {
+  string id = 1;
+  string component = 2;
+  google.protobuf.Struct meta = 3;
+}
+
+message RenderedComponent {
+  string id = 1;
+  google.protobuf.Struct data = 2;
+}

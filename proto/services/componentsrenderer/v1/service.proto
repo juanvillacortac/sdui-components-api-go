@@ -1,0 +1,15 @@
+syntax = "proto3";
+
+package services.componentsrenderer.v1;
+
+import "google/api/annotations.proto";
+import "services/componentsrenderer/v1/types.proto";
+
+service ComponentsRendererService {
+  rpc ComponentExecutor(ComponentExecutorRequest) returns (ComponentExecutorResponse) {
+    option (google.api.http) = {
+      post: "/api/components/executor"
+      body: "*"
+    };
+  }
+}

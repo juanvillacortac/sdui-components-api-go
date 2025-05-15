@@ -1,0 +1,19 @@
+package $PKG$
+
+import (
+	"context"
+
+	"$LIB$/pkg/dynpages"
+)
+
+func ComponentHandler(ctx context.Context, req dynpages.ComponentHandlerRequest) (any, error) {
+	meta := NewMetaFromMap(req.Meta)
+	template := map[string]any{
+		"type": "$NAME$",
+		"text": "Hello world"
+	}
+	if meta.Text != "" {
+		template["text"] = meta.Text
+	}
+	return template, nil
+}

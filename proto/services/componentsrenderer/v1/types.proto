@@ -5,6 +5,7 @@ package services.componentsrenderer.v1;
 import "google/protobuf/struct.proto";
 
 message ComponentExecutorRequest {
+  string organization_id = 1;
   repeated Component batch = 2;
   string collection = 3;
 }

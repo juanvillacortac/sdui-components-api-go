@@ -23,11 +23,12 @@ const (
 )
 
 type ComponentExecutorRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Batch         []*Component           `protobuf:"bytes,2,rep,name=batch,proto3" json:"batch,omitempty"`
-	Collection    string                 `protobuf:"bytes,3,opt,name=collection,proto3" json:"collection,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	Batch          []*Component           `protobuf:"bytes,2,rep,name=batch,proto3" json:"batch,omitempty"`
+	Collection     string                 `protobuf:"bytes,3,opt,name=collection,proto3" json:"collection,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
 func (x *ComponentExecutorRequest) Reset() {
@@ -58,6 +59,13 @@ func (x *ComponentExecutorRequest) ProtoReflect() protoreflect.Message {
 // Deprecated: Use ComponentExecutorRequest.ProtoReflect.Descriptor instead.
 func (*ComponentExecutorRequest) Descriptor() ([]byte, []int) {
 	return file_services_componentsrenderer_v1_types_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *ComponentExecutorRequest) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
 }
 
 func (x *ComponentExecutorRequest) GetBatch() []*Component {
@@ -286,8 +294,9 @@ var File_services_componentsrenderer_v1_types_proto protoreflect.FileDescriptor
 
 const file_services_componentsrenderer_v1_types_proto_rawDesc = "" +
 	"\n" +
-	"*services/componentsrenderer/v1/types.proto\x12\x1eservices.componentsrenderer.v1\x1a\x1cgoogle/protobuf/struct.proto\"{\n" +
-	"\x18ComponentExecutorRequest\x12?\n" +
+	"*services/componentsrenderer/v1/types.proto\x12\x1eservices.componentsrenderer.v1\x1a\x1cgoogle/protobuf/struct.proto\"\xa4\x01\n" +
+	"\x18ComponentExecutorRequest\x12'\n" +
+	"\x0forganization_id\x18\x01 \x01(\tR\x0eorganizationId\x12?\n" +
 	"\x05batch\x18\x02 \x03(\v2).services.componentsrenderer.v1.ComponentR\x05batch\x12\x1e\n" +
 	"\n" +
 	"collection\x18\x03 \x01(\tR\n" +

@@ -138,6 +138,9 @@
     "v1ComponentExecutorRequest": {
       "type": "object",
       "properties": {
+        "organizationId": {
+          "type": "string"
+        },
         "batch": {
           "type": "array",
           "items": {

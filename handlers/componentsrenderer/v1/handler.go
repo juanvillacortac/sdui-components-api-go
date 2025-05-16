@@ -46,7 +46,6 @@ func (h *handlerImpl) ComponentExecutor(ctx context.Context, req *connect.Reques
 	if err != nil {
 		return nil, err
 	}
-	println(generalParams.Lang)
 	ctx = context.WithValue(ctx, dynpages.GeneralParamsRenderContextKey, generalParams)
 
 	vm, err := vm.NewVMRuntime(h.engine.GoSymbols)

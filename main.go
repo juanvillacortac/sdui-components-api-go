@@ -18,6 +18,8 @@ var (
 	address = config.GetString("server.address")
 )
 
+//go:generate go run ./cmd/manager gen-handlers
+
 func main() {
 	server.InitEnvironment()
 

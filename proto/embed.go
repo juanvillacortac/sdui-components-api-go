@@ -2,5 +2,5 @@ package proto
 
 import _ "embed"
 
-//go:embed generated/apidocs.swagger.json
+//go:embed generated/openapi.yaml
 var SwaggerJsonDoc []byte

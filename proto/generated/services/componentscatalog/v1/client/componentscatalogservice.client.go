@@ -65,22 +65,144 @@ func GetComponentsCatalogServiceClient() componentscatalogv1connect.ComponentsCa
 	return client
 }
 
-// Do a remote call for `services.componentscatalog.v1.ComponentsCatalogService@Ping(v1.PingRequest) -> v1.PingResponse`
+// Do a remote call for `services.componentscatalog.v1.ComponentsCatalogService@CreateCustomComponent(v1.CreateCustomComponentRequest) -> v1.CreateCustomComponentResponse`
 // This method requires a `api.GeneralParams` argument
-func Ping(ctx context.Context, generalParams api.GeneralParams, req *v1.PingRequest) (*v1.PingResponse, error) {
+//
+// Deprecated: this service method is deprecated.
+func CreateCustomComponent(ctx context.Context, generalParams api.GeneralParams, req *v1.CreateCustomComponentRequest) (*v1.CreateCustomComponentResponse, error) {
 	jsonReq, _ := protojson.Marshal(req)
-	log.Debug("PROCESSING UNARY GRPC METHOD: services.componentscatalog.v1.ComponentsCatalogService@Ping(v1.PingRequest) -> v1.PingResponse")
-	log.Debugf("UNARY GRPC REQUEST: v1.PingRequest -> %s", string(jsonReq))
-	var response *v1.PingResponse
+	log.Debug("PROCESSING UNARY GRPC METHOD: services.componentscatalog.v1.ComponentsCatalogService@CreateCustomComponent(v1.CreateCustomComponentRequest) -> v1.CreateCustomComponentResponse")
+	log.Debugf("UNARY GRPC REQUEST: v1.CreateCustomComponentRequest -> %s", string(jsonReq))
+	var response *v1.CreateCustomComponentResponse
 	rpcRequest, err := api.NewRequest(generalParams, req)
 	if err != nil {
 		return response, err
 	}
-	rpcResponse, err := GetComponentsCatalogServiceClient().Ping(ctx, rpcRequest)
+	rpcResponse, err := GetComponentsCatalogServiceClient().CreateCustomComponent(ctx, rpcRequest)
 	if rpcResponse != nil {
 		response = rpcResponse.Msg
 		jsonRes, _ := protojson.Marshal(response)
-		log.Debugf("UNARY GRPC RESPONSE: v1.PingResponse -> %s", string(jsonRes))
+		log.Debugf("UNARY GRPC RESPONSE: v1.CreateCustomComponentResponse -> %s", string(jsonRes))
+	}
+	return response, err
+}
+
+// Do a remote call for `services.componentscatalog.v1.ComponentsCatalogService@GetComponentsList(v1.GetComponentsListRequest) -> v1.GetComponentsListResponse`
+// This method requires a `api.GeneralParams` argument
+func GetComponentsList(ctx context.Context, generalParams api.GeneralParams, req *v1.GetComponentsListRequest) (*v1.GetComponentsListResponse, error) {
+	jsonReq, _ := protojson.Marshal(req)
+	log.Debug("PROCESSING UNARY GRPC METHOD: services.componentscatalog.v1.ComponentsCatalogService@GetComponentsList(v1.GetComponentsListRequest) -> v1.GetComponentsListResponse")
+	log.Debugf("UNARY GRPC REQUEST: v1.GetComponentsListRequest -> %s", string(jsonReq))
+	var response *v1.GetComponentsListResponse
+	rpcRequest, err := api.NewRequest(generalParams, req)
+	if err != nil {
+		return response, err
+	}
+	rpcResponse, err := GetComponentsCatalogServiceClient().GetComponentsList(ctx, rpcRequest)
+	if rpcResponse != nil {
+		response = rpcResponse.Msg
+		jsonRes, _ := protojson.Marshal(response)
+		log.Debugf("UNARY GRPC RESPONSE: v1.GetComponentsListResponse -> %s", string(jsonRes))
+	}
+	return response, err
+}
+
+// Do a remote call for `services.componentscatalog.v1.ComponentsCatalogService@GetCustomComponentsList(v1.GetCustomComponentsListRequest) -> v1.GetCustomComponentsListResponse`
+// This method requires a `api.GeneralParams` argument
+func GetCustomComponentsList(ctx context.Context, generalParams api.GeneralParams, req *v1.GetCustomComponentsListRequest) (*v1.GetCustomComponentsListResponse, error) {
+	jsonReq, _ := protojson.Marshal(req)
+	log.Debug("PROCESSING UNARY GRPC METHOD: services.componentscatalog.v1.ComponentsCatalogService@GetCustomComponentsList(v1.GetCustomComponentsListRequest) -> v1.GetCustomComponentsListResponse")
+	log.Debugf("UNARY GRPC REQUEST: v1.GetCustomComponentsListRequest -> %s", string(jsonReq))
+	var response *v1.GetCustomComponentsListResponse
+	rpcRequest, err := api.NewRequest(generalParams, req)
+	if err != nil {
+		return response, err
+	}
+	rpcResponse, err := GetComponentsCatalogServiceClient().GetCustomComponentsList(ctx, rpcRequest)
+	if rpcResponse != nil {
+		response = rpcResponse.Msg
+		jsonRes, _ := protojson.Marshal(response)
+		log.Debugf("UNARY GRPC RESPONSE: v1.GetCustomComponentsListResponse -> %s", string(jsonRes))
+	}
+	return response, err
+}
+
+// Do a remote call for `services.componentscatalog.v1.ComponentsCatalogService@GetComponent(v1.GetComponentRequest) -> v1.GetComponentResponse`
+// This method requires a `api.GeneralParams` argument
+func GetComponent(ctx context.Context, generalParams api.GeneralParams, req *v1.GetComponentRequest) (*v1.GetComponentResponse, error) {
+	jsonReq, _ := protojson.Marshal(req)
+	log.Debug("PROCESSING UNARY GRPC METHOD: services.componentscatalog.v1.ComponentsCatalogService@GetComponent(v1.GetComponentRequest) -> v1.GetComponentResponse")
+	log.Debugf("UNARY GRPC REQUEST: v1.GetComponentRequest -> %s", string(jsonReq))
+	var response *v1.GetComponentResponse
+	rpcRequest, err := api.NewRequest(generalParams, req)
+	if err != nil {
+		return response, err
+	}
+	rpcResponse, err := GetComponentsCatalogServiceClient().GetComponent(ctx, rpcRequest)
+	if rpcResponse != nil {
+		response = rpcResponse.Msg
+		jsonRes, _ := protojson.Marshal(response)
+		log.Debugf("UNARY GRPC RESPONSE: v1.GetComponentResponse -> %s", string(jsonRes))
+	}
+	return response, err
+}
+
+// Do a remote call for `services.componentscatalog.v1.ComponentsCatalogService@GetCustomComponent(v1.GetCustomComponentRequest) -> v1.GetCustomComponentResponse`
+// This method requires a `api.GeneralParams` argument
+func GetCustomComponent(ctx context.Context, generalParams api.GeneralParams, req *v1.GetCustomComponentRequest) (*v1.GetCustomComponentResponse, error) {
+	jsonReq, _ := protojson.Marshal(req)
+	log.Debug("PROCESSING UNARY GRPC METHOD: services.componentscatalog.v1.ComponentsCatalogService@GetCustomComponent(v1.GetCustomComponentRequest) -> v1.GetCustomComponentResponse")
+	log.Debugf("UNARY GRPC REQUEST: v1.GetCustomComponentRequest -> %s", string(jsonReq))
+	var response *v1.GetCustomComponentResponse
+	rpcRequest, err := api.NewRequest(generalParams, req)
+	if err != nil {
+		return response, err
+	}
+	rpcResponse, err := GetComponentsCatalogServiceClient().GetCustomComponent(ctx, rpcRequest)
+	if rpcResponse != nil {
+		response = rpcResponse.Msg
+		jsonRes, _ := protojson.Marshal(response)
+		log.Debugf("UNARY GRPC RESPONSE: v1.GetCustomComponentResponse -> %s", string(jsonRes))
+	}
+	return response, err
+}
+
+// Do a remote call for `services.componentscatalog.v1.ComponentsCatalogService@UpdateCustomComponent(v1.UpdateCustomComponentRequest) -> v1.UpdateCustomComponentResponse`
+// This method requires a `api.GeneralParams` argument
+func UpdateCustomComponent(ctx context.Context, generalParams api.GeneralParams, req *v1.UpdateCustomComponentRequest) (*v1.UpdateCustomComponentResponse, error) {
+	jsonReq, _ := protojson.Marshal(req)
+	log.Debug("PROCESSING UNARY GRPC METHOD: services.componentscatalog.v1.ComponentsCatalogService@UpdateCustomComponent(v1.UpdateCustomComponentRequest) -> v1.UpdateCustomComponentResponse")
+	log.Debugf("UNARY GRPC REQUEST: v1.UpdateCustomComponentRequest -> %s", string(jsonReq))
+	var response *v1.UpdateCustomComponentResponse
+	rpcRequest, err := api.NewRequest(generalParams, req)
+	if err != nil {
+		return response, err
+	}
+	rpcResponse, err := GetComponentsCatalogServiceClient().UpdateCustomComponent(ctx, rpcRequest)
+	if rpcResponse != nil {
+		response = rpcResponse.Msg
+		jsonRes, _ := protojson.Marshal(response)
+		log.Debugf("UNARY GRPC RESPONSE: v1.UpdateCustomComponentResponse -> %s", string(jsonRes))
+	}
+	return response, err
+}
+
+// Do a remote call for `services.componentscatalog.v1.ComponentsCatalogService@DeleteCustomComponent(v1.DeleteCustomComponentRequest) -> v1.DeleteCustomComponentResponse`
+// This method requires a `api.GeneralParams` argument
+func DeleteCustomComponent(ctx context.Context, generalParams api.GeneralParams, req *v1.DeleteCustomComponentRequest) (*v1.DeleteCustomComponentResponse, error) {
+	jsonReq, _ := protojson.Marshal(req)
+	log.Debug("PROCESSING UNARY GRPC METHOD: services.componentscatalog.v1.ComponentsCatalogService@DeleteCustomComponent(v1.DeleteCustomComponentRequest) -> v1.DeleteCustomComponentResponse")
+	log.Debugf("UNARY GRPC REQUEST: v1.DeleteCustomComponentRequest -> %s", string(jsonReq))
+	var response *v1.DeleteCustomComponentResponse
+	rpcRequest, err := api.NewRequest(generalParams, req)
+	if err != nil {
+		return response, err
+	}
+	rpcResponse, err := GetComponentsCatalogServiceClient().DeleteCustomComponent(ctx, rpcRequest)
+	if rpcResponse != nil {
+		response = rpcResponse.Msg
+		jsonRes, _ := protojson.Marshal(response)
+		log.Debugf("UNARY GRPC RESPONSE: v1.DeleteCustomComponentResponse -> %s", string(jsonRes))
 	}
 	return response, err
 }

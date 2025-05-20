@@ -1,3 +1,3 @@
 package catalogs
 
-const ComponentsBasePath = "components/catalog"
+const ComponentsBasePath = "catalogs/components/assets"

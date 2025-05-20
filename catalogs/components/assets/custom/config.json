@@ -1,8 +1,8 @@
 {
   "collection": "",
   "editor": {
-    "name": "test",
-    "visible": true
+    "name": "custom",
+    "visible": false
   },
   "defaultMeta": {}
 }

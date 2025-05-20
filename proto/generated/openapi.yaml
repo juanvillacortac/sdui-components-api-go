@@ -1,0 +1,393 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: Components API
+    version: "3"
+paths:
+    /api/components/custom/v1/**:
+        get:
+            tags:
+                - ComponentsCatalogService
+            operationId: ComponentsCatalogService_GetCustomComponent
+            parameters:
+                - name: organizationId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetCustomComponentResponse'
+        put:
+            tags:
+                - ComponentsCatalogService
+            operationId: ComponentsCatalogService_UpdateCustomComponent
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/UpdateCustomComponentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/UpdateCustomComponentResponse'
+        post:
+            tags:
+                - ComponentsCatalogService
+            operationId: ComponentsCatalogService_GetCustomComponent
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/GetCustomComponentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetCustomComponentResponse'
+    /api/components/custom/v1/create:
+        post:
+            tags:
+                - ComponentsCatalogService
+            operationId: ComponentsCatalogService_CreateCustomComponent
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/CreateCustomComponentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/CreateCustomComponentResponse'
+    /api/components/custom/v1/delete/**:
+        put:
+            tags:
+                - ComponentsCatalogService
+            operationId: ComponentsCatalogService_DeleteCustomComponent
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/DeleteCustomComponentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/DeleteCustomComponentResponse'
+    /api/components/custom/v1/list:
+        get:
+            tags:
+                - ComponentsCatalogService
+            operationId: ComponentsCatalogService_GetCustomComponentsList
+            parameters:
+                - name: organizationId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetCustomComponentsListResponse'
+        post:
+            tags:
+                - ComponentsCatalogService
+            operationId: ComponentsCatalogService_GetCustomComponentsList
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/GetCustomComponentsListRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetCustomComponentsListResponse'
+    /api/components/executor:
+        post:
+            tags:
+                - ComponentsRendererService
+            operationId: ComponentsRendererService_ComponentExecutor
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/ComponentExecutorRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/ComponentExecutorResponse'
+    /api/components/v1/**:
+        get:
+            tags:
+                - ComponentsCatalogService
+            operationId: ComponentsCatalogService_GetComponent
+            parameters:
+                - name: organizationId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetComponentResponse'
+        post:
+            tags:
+                - ComponentsCatalogService
+            operationId: ComponentsCatalogService_GetComponent
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/GetComponentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetComponentResponse'
+    /api/components/v1/list:
+        get:
+            tags:
+                - ComponentsCatalogService
+            operationId: ComponentsCatalogService_GetComponentsList
+            parameters:
+                - name: organizationId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetComponentsListResponse'
+        post:
+            tags:
+                - ComponentsCatalogService
+            operationId: ComponentsCatalogService_GetComponentsList
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/GetComponentsListRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GetComponentsListResponse'
+components:
+    schemas:
+        Component:
+            type: object
+            properties:
+                organizationId:
+                    type: string
+                componentKey:
+                    type: string
+                name:
+                    type: string
+                description:
+                    type: string
+                active:
+                    type: boolean
+                inputSchema:
+                    type: object
+                templateData:
+                    type: object
+                createdAt:
+                    type: string
+                    format: date-time
+                updatedAt:
+                    type: string
+                    format: date-time
+                isCustom:
+                    type: boolean
+        ComponentExecutorRequest:
+            type: object
+            properties:
+                organizationId:
+                    type: string
+                batch:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/Component'
+                collection:
+                    type: string
+        ComponentExecutorResponse:
+            type: object
+            properties:
+                batch:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/RenderedComponent'
+        CreateCustomComponentRequest:
+            type: object
+            properties:
+                organizationId:
+                    type: string
+                componentKey:
+                    type: string
+                name:
+                    type: string
+                description:
+                    type: string
+                inputSchema:
+                    type: object
+                templateData:
+                    type: object
+        CreateCustomComponentResponse:
+            type: object
+            properties:
+                component:
+                    $ref: '#/components/schemas/Component'
+        DeleteCustomComponentRequest:
+            type: object
+            properties:
+                organizationId:
+                    type: string
+                componentKey:
+                    type: string
+        DeleteCustomComponentResponse:
+            type: object
+            properties:
+                component:
+                    $ref: '#/components/schemas/Component'
+        GetComponentRequest:
+            type: object
+            properties:
+                organizationId:
+                    type: string
+                componentKey:
+                    type: string
+        GetComponentResponse:
+            type: object
+            properties:
+                component:
+                    $ref: '#/components/schemas/Component'
+        GetComponentsListRequest:
+            type: object
+            properties:
+                organizationId:
+                    type: string
+        GetComponentsListResponse:
+            type: object
+            properties:
+                components:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/SlimComponent'
+        GetCustomComponentRequest:
+            type: object
+            properties:
+                organizationId:
+                    type: string
+                componentKey:
+                    type: string
+        GetCustomComponentResponse:
+            type: object
+            properties:
+                component:
+                    $ref: '#/components/schemas/Component'
+        GetCustomComponentsListRequest:
+            type: object
+            properties:
+                organizationId:
+                    type: string
+        GetCustomComponentsListResponse:
+            type: object
+            properties:
+                components:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/SlimComponent'
+        RenderedComponent:
+            type: object
+            properties:
+                id:
+                    type: string
+                data:
+                    type: object
+        SlimComponent:
+            type: object
+            properties:
+                organizationId:
+                    type: string
+                componentKey:
+                    type: string
+                name:
+                    type: string
+                description:
+                    type: string
+                active:
+                    type: boolean
+                createdAt:
+                    type: string
+                    format: date-time
+                updatedAt:
+                    type: string
+                    format: date-time
+                isCustom:
+                    type: boolean
+        UpdateCustomComponentRequest:
+            type: object
+            properties:
+                organizationId:
+                    type: string
+                componentKey:
+                    type: string
+                name:
+                    type: string
+                description:
+                    type: string
+                active:
+                    type: boolean
+                inputSchema:
+                    type: object
+                templateData:
+                    type: object
+        UpdateCustomComponentResponse:
+            type: object
+            properties:
+                component:
+                    $ref: '#/components/schemas/Component'
+tags:
+    - name: ComponentsCatalogService
+    - name: ComponentsRendererService

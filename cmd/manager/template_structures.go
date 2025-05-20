@@ -69,7 +69,7 @@ func genStructs(name, lang string, legacy, silent bool) {
 
 	pkgName = r.Replace("$PKG$")
 
-	repo := engine.NewFSRepository(os.DirFS("components"), "", "catalog")
+	repo := engine.NewFSRepository(os.DirFS("catalogs/components"), "", "assets")
 
 	components, err := repo.GetComponents(context.Background(), []string{name})
 	cobra.CheckErr(err)

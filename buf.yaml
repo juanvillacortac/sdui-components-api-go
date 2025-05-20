@@ -11,7 +11,6 @@ deps:
 lint:
   use:
     - BASIC
-    - ENUM_VALUE_PREFIX
     - ENUM_ZERO_VALUE_SUFFIX
     - FILE_LOWER_SNAKE_CASE
     - PACKAGE_VERSION_SUFFIX

@@ -6,9 +6,54 @@ import "google/api/annotations.proto";
 import "services/componentscatalog/v1/types.proto";
 
 service ComponentsCatalogService {
-  rpc Ping(PingRequest) returns (PingResponse) {
+  rpc CreateCustomComponent(CreateCustomComponentRequest) returns (CreateCustomComponentResponse) {
+    option deprecated = true;
     option (google.api.http) = {
-      post: "/api/componentscatalog/v1/ping"
+      post: "/api/components/custom/v1/create"
+      body: "*"
+    };
+  }
+  rpc GetComponentsList(GetComponentsListRequest) returns (GetComponentsListResponse) {
+    option (google.api.http) = {
+      post: "/api/components/v1/list"
+      body: "*"
+      additional_bindings: [
+        {get: "/api/components/v1/list"}]
+    };
+  }
+  rpc GetCustomComponentsList(GetCustomComponentsListRequest) returns (GetCustomComponentsListResponse) {
+    option (google.api.http) = {
+      post: "/api/components/custom/v1/list"
+      body: "*"
+      additional_bindings: [
+        {get: "/api/components/custom/v1/list"}]
+    };
+  }
+  rpc GetComponent(GetComponentRequest) returns (GetComponentResponse) {
+    option (google.api.http) = {
+      post: "/api/components/v1/{component_key=**}"
+      body: "*"
+      additional_bindings: [
+        {get: "/api/components/v1/{component_key=**}"}]
+    };
+  }
+  rpc GetCustomComponent(GetCustomComponentRequest) returns (GetCustomComponentResponse) {
+    option (google.api.http) = {
+      post: "/api/components/custom/v1/{component_key=**}"
+      body: "*"
+      additional_bindings: [
+        {get: "/api/components/custom/v1/{component_key=**}"}]
+    };
+  }
+  rpc UpdateCustomComponent(UpdateCustomComponentRequest) returns (UpdateCustomComponentResponse) {
+    option (google.api.http) = {
+      put: "/api/components/custom/v1/{component_key=**}"
+      body: "*"
+    };
+  }
+  rpc DeleteCustomComponent(DeleteCustomComponentRequest) returns (DeleteCustomComponentResponse) {
+    option (google.api.http) = {
+      put: "/api/components/custom/v1/delete/{component_key=**}"
       body: "*"
     };
   }

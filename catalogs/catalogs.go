@@ -20,6 +20,10 @@ var (
 	}
 )
 
+const (
+	CustomComponentsKeyPrefix = "$custom/"
+)
+
 func ClientAddress() string {
 	return config.GetString("grpc.clientAddresses.components")
 }

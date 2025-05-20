@@ -59,7 +59,7 @@ var genHandlersCmd = &cobra.Command{
 }
 
 func genHandlers() error {
-	repo := engine.NewFSRepository(os.DirFS("components"), "", "catalog")
+	repo := engine.NewFSRepository(os.DirFS("catalogs/components"), "", "assets")
 	components, err := repo.GetComponentKeys(context.Background())
 	cobra.CheckErr(err)
 	data := genHandlersTemplateData{
@@ -84,7 +84,7 @@ func genHandlers() error {
 			Name    string
 		}{
 			Pkg:     strings.ToLower(regexp.MustCompile(`[^a-zA-Z]+`).ReplaceAllString(name, "")),
-			PkgPath: path.Join("bitbucket.org/bakingthecookie/sdui-components-api-go/components/catalog", name),
+			PkgPath: path.Join("bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets", name),
 			Name:    name,
 		})
 	}
@@ -99,7 +99,7 @@ func genHandlers() error {
 	formatted, err := format.Source([]byte(buff.Bytes()))
 	cobra.CheckErr(err)
 
-	output := "components/handlers_map.go"
+	output := "catalogs/components/handlers_map.go"
 	fmt.Println("Writting file \"" + output + "\"")
 	return internal.WriteFile(output, formatted)
 }

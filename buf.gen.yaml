@@ -21,12 +21,12 @@ plugins:
     opt:
       - paths=source_relative
 
-  - remote: buf.build/grpc-ecosystem/openapiv2
+  - remote: buf.build/community/google-gnostic-openapi
     out: proto/generated
     opt:
-      - enable_rpc_deprecation=true
-      - allow_merge=true
-      - use_go_templates=true
+      - version=3
+      - title=Components API
+      - default_response=false
 
   - local: sdui-create-grpc-service
     out: proto/generated

@@ -2,9 +2,11 @@ package componentsrendererv1handler
 
 import (
 	"context"
+	"strings"
 	"sync"
 
-	"bitbucket.org/bakingthecookie/sdui-components-api-go/components"
+	"bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs"
+	"bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components"
 	componentsrendererv1 "bitbucket.org/bakingthecookie/sdui-components-api-go/proto/generated/services/componentsrenderer/v1"
 	"bitbucket.org/bakingthecookie/sdui-components-api-go/proto/generated/services/componentsrenderer/v1/componentsrendererv1connect"
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/api"
@@ -22,7 +24,6 @@ var (
 )
 
 func init() {
-	componentsRepo := engine.NewFSRepository(components.ComponentsCatalogFS, "", "catalog")
 	engineOptions = append(engineOptions,
 		engine.WithComponentHandlers(components.ComponentsHandlersMap),
 		engine.WithComponentsRepository(componentsRepo),
@@ -72,14 +73,24 @@ func (h *handlerImpl) ComponentExecutor(ctx context.Context, req *connect.Reques
 	}
 	ctx = context.WithValue(ctx, dynpages.HandlerHelpersContextKey, &helpers)
 	ctx = context.WithValue(ctx, dynpages.ComponentCollectionRepositoryContextKey, req.Msg.Collection)
+	ctx = context.WithValue(ctx, "organization_id", req.Msg.OrganizationId)
 
 	var componentsToRender []engine.RenderComponentRequest
 	for _, item := range req.Msg.GetBatch() {
 		meta := item.GetMeta().AsMap()
+		componentKey := item.GetComponent()
+		if v, ok := strings.CutPrefix(componentKey, catalogs.CustomComponentsKeyPrefix); ok {
+			componentKey = "custom"
+			meta = map[string]any{
+				"organizationId": req.Msg.OrganizationId,
+				"key":            v,
+				"data":           meta,
+			}
+		}
 		componentsToRender = append(componentsToRender, engine.RenderComponentRequest{
 			ID: item.Id,
 			PageComponent: dynpages.PageComponent{
-				Component: item.Component,
+				Component: componentKey,
 				Meta:      meta,
 			},
 		})

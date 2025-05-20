@@ -10,6 +10,8 @@ import (
 	_ "buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go/buf/validate"
 	protoreflect "google.golang.org/protobuf/reflect/protoreflect"
 	protoimpl "google.golang.org/protobuf/runtime/protoimpl"
+	structpb "google.golang.org/protobuf/types/known/structpb"
+	timestamppb "google.golang.org/protobuf/types/known/timestamppb"
 	reflect "reflect"
 	sync "sync"
 	unsafe "unsafe"
@@ -22,27 +24,32 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
-type PingRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Text          string                 `protobuf:"bytes,1,opt,name=text,proto3" json:"text,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+type CreateCustomComponentRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	ComponentKey   string                 `protobuf:"bytes,2,opt,name=component_key,json=componentKey,proto3" json:"component_key,omitempty"`
+	Name           string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Description    string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	InputSchema    *structpb.Struct       `protobuf:"bytes,5,opt,name=input_schema,json=inputSchema,proto3" json:"input_schema,omitempty"`
+	TemplateData   *structpb.Struct       `protobuf:"bytes,6,opt,name=template_data,json=templateData,proto3" json:"template_data,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
 }
 
-func (x *PingRequest) Reset() {
-	*x = PingRequest{}
+func (x *CreateCustomComponentRequest) Reset() {
+	*x = CreateCustomComponentRequest{}
 	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[0]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *PingRequest) String() string {
+func (x *CreateCustomComponentRequest) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*PingRequest) ProtoMessage() {}
+func (*CreateCustomComponentRequest) ProtoMessage() {}
 
-func (x *PingRequest) ProtoReflect() protoreflect.Message {
+func (x *CreateCustomComponentRequest) ProtoReflect() protoreflect.Message {
 	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[0]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -54,39 +61,74 @@ func (x *PingRequest) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use PingRequest.ProtoReflect.Descriptor instead.
-func (*PingRequest) Descriptor() ([]byte, []int) {
+// Deprecated: Use CreateCustomComponentRequest.ProtoReflect.Descriptor instead.
+func (*CreateCustomComponentRequest) Descriptor() ([]byte, []int) {
 	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{0}
 }
 
-func (x *PingRequest) GetText() string {
+func (x *CreateCustomComponentRequest) GetOrganizationId() string {
 	if x != nil {
-		return x.Text
+		return x.OrganizationId
 	}
 	return ""
 }
 
-type PingResponse struct {
+func (x *CreateCustomComponentRequest) GetComponentKey() string {
+	if x != nil {
+		return x.ComponentKey
+	}
+	return ""
+}
+
+func (x *CreateCustomComponentRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *CreateCustomComponentRequest) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *CreateCustomComponentRequest) GetInputSchema() *structpb.Struct {
+	if x != nil {
+		return x.InputSchema
+	}
+	return nil
+}
+
+func (x *CreateCustomComponentRequest) GetTemplateData() *structpb.Struct {
+	if x != nil {
+		return x.TemplateData
+	}
+	return nil
+}
+
+type CreateCustomComponentResponse struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
-	Pong          string                 `protobuf:"bytes,1,opt,name=pong,proto3" json:"pong,omitempty"`
+	Component     *Component             `protobuf:"bytes,1,opt,name=component,proto3" json:"component,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
 
-func (x *PingResponse) Reset() {
-	*x = PingResponse{}
+func (x *CreateCustomComponentResponse) Reset() {
+	*x = CreateCustomComponentResponse{}
 	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
 
-func (x *PingResponse) String() string {
+func (x *CreateCustomComponentResponse) String() string {
 	return protoimpl.X.MessageStringOf(x)
 }
 
-func (*PingResponse) ProtoMessage() {}
+func (*CreateCustomComponentResponse) ProtoMessage() {}
 
-func (x *PingResponse) ProtoReflect() protoreflect.Message {
+func (x *CreateCustomComponentResponse) ProtoReflect() protoreflect.Message {
 	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
@@ -98,27 +140,916 @@ func (x *PingResponse) ProtoReflect() protoreflect.Message {
 	return mi.MessageOf(x)
 }
 
-// Deprecated: Use PingResponse.ProtoReflect.Descriptor instead.
-func (*PingResponse) Descriptor() ([]byte, []int) {
+// Deprecated: Use CreateCustomComponentResponse.ProtoReflect.Descriptor instead.
+func (*CreateCustomComponentResponse) Descriptor() ([]byte, []int) {
 	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{1}
 }
 
-func (x *PingResponse) GetPong() string {
+func (x *CreateCustomComponentResponse) GetComponent() *Component {
 	if x != nil {
-		return x.Pong
+		return x.Component
+	}
+	return nil
+}
+
+type UpdateCustomComponentRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	ComponentKey   string                 `protobuf:"bytes,2,opt,name=component_key,json=componentKey,proto3" json:"component_key,omitempty"`
+	Name           string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Description    string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	Active         bool                   `protobuf:"varint,5,opt,name=active,proto3" json:"active,omitempty"`
+	InputSchema    *structpb.Struct       `protobuf:"bytes,6,opt,name=input_schema,json=inputSchema,proto3" json:"input_schema,omitempty"`
+	TemplateData   *structpb.Struct       `protobuf:"bytes,7,opt,name=template_data,json=templateData,proto3" json:"template_data,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *UpdateCustomComponentRequest) Reset() {
+	*x = UpdateCustomComponentRequest{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[2]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateCustomComponentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateCustomComponentRequest) ProtoMessage() {}
+
+func (x *UpdateCustomComponentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[2]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateCustomComponentRequest.ProtoReflect.Descriptor instead.
+func (*UpdateCustomComponentRequest) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{2}
+}
+
+func (x *UpdateCustomComponentRequest) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
 	}
 	return ""
+}
+
+func (x *UpdateCustomComponentRequest) GetComponentKey() string {
+	if x != nil {
+		return x.ComponentKey
+	}
+	return ""
+}
+
+func (x *UpdateCustomComponentRequest) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *UpdateCustomComponentRequest) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *UpdateCustomComponentRequest) GetActive() bool {
+	if x != nil {
+		return x.Active
+	}
+	return false
+}
+
+func (x *UpdateCustomComponentRequest) GetInputSchema() *structpb.Struct {
+	if x != nil {
+		return x.InputSchema
+	}
+	return nil
+}
+
+func (x *UpdateCustomComponentRequest) GetTemplateData() *structpb.Struct {
+	if x != nil {
+		return x.TemplateData
+	}
+	return nil
+}
+
+type UpdateCustomComponentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Component     *Component             `protobuf:"bytes,1,opt,name=component,proto3" json:"component,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *UpdateCustomComponentResponse) Reset() {
+	*x = UpdateCustomComponentResponse{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *UpdateCustomComponentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*UpdateCustomComponentResponse) ProtoMessage() {}
+
+func (x *UpdateCustomComponentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use UpdateCustomComponentResponse.ProtoReflect.Descriptor instead.
+func (*UpdateCustomComponentResponse) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *UpdateCustomComponentResponse) GetComponent() *Component {
+	if x != nil {
+		return x.Component
+	}
+	return nil
+}
+
+type GetCustomComponentRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	ComponentKey   string                 `protobuf:"bytes,2,opt,name=component_key,json=componentKey,proto3" json:"component_key,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GetCustomComponentRequest) Reset() {
+	*x = GetCustomComponentRequest{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCustomComponentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCustomComponentRequest) ProtoMessage() {}
+
+func (x *GetCustomComponentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCustomComponentRequest.ProtoReflect.Descriptor instead.
+func (*GetCustomComponentRequest) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *GetCustomComponentRequest) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+func (x *GetCustomComponentRequest) GetComponentKey() string {
+	if x != nil {
+		return x.ComponentKey
+	}
+	return ""
+}
+
+type GetCustomComponentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Component     *Component             `protobuf:"bytes,1,opt,name=component,proto3,oneof" json:"component,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCustomComponentResponse) Reset() {
+	*x = GetCustomComponentResponse{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCustomComponentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCustomComponentResponse) ProtoMessage() {}
+
+func (x *GetCustomComponentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCustomComponentResponse.ProtoReflect.Descriptor instead.
+func (*GetCustomComponentResponse) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *GetCustomComponentResponse) GetComponent() *Component {
+	if x != nil {
+		return x.Component
+	}
+	return nil
+}
+
+type GetComponentRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	ComponentKey   string                 `protobuf:"bytes,2,opt,name=component_key,json=componentKey,proto3" json:"component_key,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GetComponentRequest) Reset() {
+	*x = GetComponentRequest{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetComponentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetComponentRequest) ProtoMessage() {}
+
+func (x *GetComponentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetComponentRequest.ProtoReflect.Descriptor instead.
+func (*GetComponentRequest) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *GetComponentRequest) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+func (x *GetComponentRequest) GetComponentKey() string {
+	if x != nil {
+		return x.ComponentKey
+	}
+	return ""
+}
+
+type GetComponentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Component     *Component             `protobuf:"bytes,1,opt,name=component,proto3,oneof" json:"component,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetComponentResponse) Reset() {
+	*x = GetComponentResponse{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetComponentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetComponentResponse) ProtoMessage() {}
+
+func (x *GetComponentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetComponentResponse.ProtoReflect.Descriptor instead.
+func (*GetComponentResponse) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *GetComponentResponse) GetComponent() *Component {
+	if x != nil {
+		return x.Component
+	}
+	return nil
+}
+
+type GetCustomComponentsListRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GetCustomComponentsListRequest) Reset() {
+	*x = GetCustomComponentsListRequest{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCustomComponentsListRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCustomComponentsListRequest) ProtoMessage() {}
+
+func (x *GetCustomComponentsListRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCustomComponentsListRequest.ProtoReflect.Descriptor instead.
+func (*GetCustomComponentsListRequest) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *GetCustomComponentsListRequest) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+type GetCustomComponentsListResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Components    []*SlimComponent       `protobuf:"bytes,1,rep,name=components,proto3" json:"components,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetCustomComponentsListResponse) Reset() {
+	*x = GetCustomComponentsListResponse{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetCustomComponentsListResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetCustomComponentsListResponse) ProtoMessage() {}
+
+func (x *GetCustomComponentsListResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetCustomComponentsListResponse.ProtoReflect.Descriptor instead.
+func (*GetCustomComponentsListResponse) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *GetCustomComponentsListResponse) GetComponents() []*SlimComponent {
+	if x != nil {
+		return x.Components
+	}
+	return nil
+}
+
+type GetComponentsListRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GetComponentsListRequest) Reset() {
+	*x = GetComponentsListRequest{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetComponentsListRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetComponentsListRequest) ProtoMessage() {}
+
+func (x *GetComponentsListRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetComponentsListRequest.ProtoReflect.Descriptor instead.
+func (*GetComponentsListRequest) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *GetComponentsListRequest) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+type GetComponentsListResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Components    []*SlimComponent       `protobuf:"bytes,1,rep,name=components,proto3" json:"components,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetComponentsListResponse) Reset() {
+	*x = GetComponentsListResponse{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetComponentsListResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetComponentsListResponse) ProtoMessage() {}
+
+func (x *GetComponentsListResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetComponentsListResponse.ProtoReflect.Descriptor instead.
+func (*GetComponentsListResponse) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *GetComponentsListResponse) GetComponents() []*SlimComponent {
+	if x != nil {
+		return x.Components
+	}
+	return nil
+}
+
+type DeleteCustomComponentRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	ComponentKey   string                 `protobuf:"bytes,2,opt,name=component_key,json=componentKey,proto3" json:"component_key,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *DeleteCustomComponentRequest) Reset() {
+	*x = DeleteCustomComponentRequest{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteCustomComponentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteCustomComponentRequest) ProtoMessage() {}
+
+func (x *DeleteCustomComponentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteCustomComponentRequest.ProtoReflect.Descriptor instead.
+func (*DeleteCustomComponentRequest) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *DeleteCustomComponentRequest) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+func (x *DeleteCustomComponentRequest) GetComponentKey() string {
+	if x != nil {
+		return x.ComponentKey
+	}
+	return ""
+}
+
+type DeleteCustomComponentResponse struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Component     *Component             `protobuf:"bytes,1,opt,name=component,proto3,oneof" json:"component,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *DeleteCustomComponentResponse) Reset() {
+	*x = DeleteCustomComponentResponse{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *DeleteCustomComponentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*DeleteCustomComponentResponse) ProtoMessage() {}
+
+func (x *DeleteCustomComponentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use DeleteCustomComponentResponse.ProtoReflect.Descriptor instead.
+func (*DeleteCustomComponentResponse) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *DeleteCustomComponentResponse) GetComponent() *Component {
+	if x != nil {
+		return x.Component
+	}
+	return nil
+}
+
+type Component struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	ComponentKey   string                 `protobuf:"bytes,2,opt,name=component_key,json=componentKey,proto3" json:"component_key,omitempty"`
+	Name           string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Description    string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	Active         bool                   `protobuf:"varint,5,opt,name=active,proto3" json:"active,omitempty"`
+	InputSchema    *structpb.Struct       `protobuf:"bytes,6,opt,name=input_schema,json=inputSchema,proto3" json:"input_schema,omitempty"`
+	TemplateData   *structpb.Struct       `protobuf:"bytes,7,opt,name=template_data,json=templateData,proto3" json:"template_data,omitempty"`
+	CreatedAt      *timestamppb.Timestamp `protobuf:"bytes,8,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt      *timestamppb.Timestamp `protobuf:"bytes,9,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	IsCustom       bool                   `protobuf:"varint,10,opt,name=is_custom,json=isCustom,proto3" json:"is_custom,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *Component) Reset() {
+	*x = Component{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Component) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Component) ProtoMessage() {}
+
+func (x *Component) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Component.ProtoReflect.Descriptor instead.
+func (*Component) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *Component) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+func (x *Component) GetComponentKey() string {
+	if x != nil {
+		return x.ComponentKey
+	}
+	return ""
+}
+
+func (x *Component) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Component) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *Component) GetActive() bool {
+	if x != nil {
+		return x.Active
+	}
+	return false
+}
+
+func (x *Component) GetInputSchema() *structpb.Struct {
+	if x != nil {
+		return x.InputSchema
+	}
+	return nil
+}
+
+func (x *Component) GetTemplateData() *structpb.Struct {
+	if x != nil {
+		return x.TemplateData
+	}
+	return nil
+}
+
+func (x *Component) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *Component) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
+func (x *Component) GetIsCustom() bool {
+	if x != nil {
+		return x.IsCustom
+	}
+	return false
+}
+
+type SlimComponent struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	ComponentKey   string                 `protobuf:"bytes,2,opt,name=component_key,json=componentKey,proto3" json:"component_key,omitempty"`
+	Name           string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	Description    string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
+	Active         bool                   `protobuf:"varint,5,opt,name=active,proto3" json:"active,omitempty"`
+	CreatedAt      *timestamppb.Timestamp `protobuf:"bytes,6,opt,name=created_at,json=createdAt,proto3" json:"created_at,omitempty"`
+	UpdatedAt      *timestamppb.Timestamp `protobuf:"bytes,7,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`
+	IsCustom       bool                   `protobuf:"varint,8,opt,name=is_custom,json=isCustom,proto3" json:"is_custom,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SlimComponent) Reset() {
+	*x = SlimComponent{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SlimComponent) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SlimComponent) ProtoMessage() {}
+
+func (x *SlimComponent) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SlimComponent.ProtoReflect.Descriptor instead.
+func (*SlimComponent) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *SlimComponent) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+func (x *SlimComponent) GetComponentKey() string {
+	if x != nil {
+		return x.ComponentKey
+	}
+	return ""
+}
+
+func (x *SlimComponent) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *SlimComponent) GetDescription() string {
+	if x != nil {
+		return x.Description
+	}
+	return ""
+}
+
+func (x *SlimComponent) GetActive() bool {
+	if x != nil {
+		return x.Active
+	}
+	return false
+}
+
+func (x *SlimComponent) GetCreatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.CreatedAt
+	}
+	return nil
+}
+
+func (x *SlimComponent) GetUpdatedAt() *timestamppb.Timestamp {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return nil
+}
+
+func (x *SlimComponent) GetIsCustom() bool {
+	if x != nil {
+		return x.IsCustom
+	}
+	return false
 }
 
 var File_services_componentscatalog_v1_types_proto protoreflect.FileDescriptor
 
 const file_services_componentscatalog_v1_types_proto_rawDesc = "" +
 	"\n" +
-	")services/componentscatalog/v1/types.proto\x12\x1dservices.componentscatalog.v1\x1a\x1bbuf/validate/validate.proto\")\n" +
-	"\vPingRequest\x12\x1a\n" +
-	"\x04text\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x04text\"\"\n" +
-	"\fPingResponse\x12\x12\n" +
-	"\x04pong\x18\x01 \x01(\tR\x04pongB\xbd\x02\n" +
+	")services/componentscatalog/v1/types.proto\x12\x1dservices.componentscatalog.v1\x1a\x1bbuf/validate/validate.proto\x1a\x1cgoogle/protobuf/struct.proto\x1a\x1fgoogle/protobuf/timestamp.proto\"\xac\x02\n" +
+	"\x1cCreateCustomComponentRequest\x12/\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0eorganizationId\x12+\n" +
+	"\rcomponent_key\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fcomponentKey\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12 \n" +
+	"\vdescription\x18\x04 \x01(\tR\vdescription\x12:\n" +
+	"\finput_schema\x18\x05 \x01(\v2\x17.google.protobuf.StructR\vinputSchema\x12<\n" +
+	"\rtemplate_data\x18\x06 \x01(\v2\x17.google.protobuf.StructR\ftemplateData\"g\n" +
+	"\x1dCreateCustomComponentResponse\x12F\n" +
+	"\tcomponent\x18\x01 \x01(\v2(.services.componentscatalog.v1.ComponentR\tcomponent\"\xc4\x02\n" +
+	"\x1cUpdateCustomComponentRequest\x12/\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0eorganizationId\x12+\n" +
+	"\rcomponent_key\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fcomponentKey\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12 \n" +
+	"\vdescription\x18\x04 \x01(\tR\vdescription\x12\x16\n" +
+	"\x06active\x18\x05 \x01(\bR\x06active\x12:\n" +
+	"\finput_schema\x18\x06 \x01(\v2\x17.google.protobuf.StructR\vinputSchema\x12<\n" +
+	"\rtemplate_data\x18\a \x01(\v2\x17.google.protobuf.StructR\ftemplateData\"g\n" +
+	"\x1dUpdateCustomComponentResponse\x12F\n" +
+	"\tcomponent\x18\x01 \x01(\v2(.services.componentscatalog.v1.ComponentR\tcomponent\"y\n" +
+	"\x19GetCustomComponentRequest\x12/\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0eorganizationId\x12+\n" +
+	"\rcomponent_key\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fcomponentKey\"w\n" +
+	"\x1aGetCustomComponentResponse\x12K\n" +
+	"\tcomponent\x18\x01 \x01(\v2(.services.componentscatalog.v1.ComponentH\x00R\tcomponent\x88\x01\x01B\f\n" +
+	"\n" +
+	"_component\"s\n" +
+	"\x13GetComponentRequest\x12/\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0eorganizationId\x12+\n" +
+	"\rcomponent_key\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fcomponentKey\"q\n" +
+	"\x14GetComponentResponse\x12K\n" +
+	"\tcomponent\x18\x01 \x01(\v2(.services.componentscatalog.v1.ComponentH\x00R\tcomponent\x88\x01\x01B\f\n" +
+	"\n" +
+	"_component\"Q\n" +
+	"\x1eGetCustomComponentsListRequest\x12/\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0eorganizationId\"o\n" +
+	"\x1fGetCustomComponentsListResponse\x12L\n" +
+	"\n" +
+	"components\x18\x01 \x03(\v2,.services.componentscatalog.v1.SlimComponentR\n" +
+	"components\"K\n" +
+	"\x18GetComponentsListRequest\x12/\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0eorganizationId\"i\n" +
+	"\x19GetComponentsListResponse\x12L\n" +
+	"\n" +
+	"components\x18\x01 \x03(\v2,.services.componentscatalog.v1.SlimComponentR\n" +
+	"components\"|\n" +
+	"\x1cDeleteCustomComponentRequest\x12/\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0eorganizationId\x12+\n" +
+	"\rcomponent_key\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fcomponentKey\"z\n" +
+	"\x1dDeleteCustomComponentResponse\x12K\n" +
+	"\tcomponent\x18\x01 \x01(\v2(.services.componentscatalog.v1.ComponentH\x00R\tcomponent\x88\x01\x01B\f\n" +
+	"\n" +
+	"_component\"\xb4\x03\n" +
+	"\tComponent\x12'\n" +
+	"\x0forganization_id\x18\x01 \x01(\tR\x0eorganizationId\x12#\n" +
+	"\rcomponent_key\x18\x02 \x01(\tR\fcomponentKey\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12 \n" +
+	"\vdescription\x18\x04 \x01(\tR\vdescription\x12\x16\n" +
+	"\x06active\x18\x05 \x01(\bR\x06active\x12:\n" +
+	"\finput_schema\x18\x06 \x01(\v2\x17.google.protobuf.StructR\vinputSchema\x12<\n" +
+	"\rtemplate_data\x18\a \x01(\v2\x17.google.protobuf.StructR\ftemplateData\x129\n" +
+	"\n" +
+	"created_at\x18\b \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
+	"\n" +
+	"updated_at\x18\t \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1b\n" +
+	"\tis_custom\x18\n" +
+	" \x01(\bR\bisCustom\"\xbe\x02\n" +
+	"\rSlimComponent\x12'\n" +
+	"\x0forganization_id\x18\x01 \x01(\tR\x0eorganizationId\x12#\n" +
+	"\rcomponent_key\x18\x02 \x01(\tR\fcomponentKey\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12 \n" +
+	"\vdescription\x18\x04 \x01(\tR\vdescription\x12\x16\n" +
+	"\x06active\x18\x05 \x01(\bR\x06active\x129\n" +
+	"\n" +
+	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
+	"\n" +
+	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1b\n" +
+	"\tis_custom\x18\b \x01(\bR\bisCustomB\xbd\x02\n" +
 	"!com.services.componentscatalog.v1B\n" +
 	"TypesProtoP\x01Zvbitbucket.org/bakingthecookie/sdui-components-api-go/proto/generated/services/componentscatalog/v1;componentscatalogv1\xa2\x02\x03SCX\xaa\x02\x1dServices.Componentscatalog.V1\xca\x02\x1dServices\\Componentscatalog\\V1\xe2\x02)Services\\Componentscatalog\\V1\\GPBMetadata\xea\x02\x1fServices::Componentscatalog::V1b\x06proto3"
 
@@ -134,17 +1065,50 @@ func file_services_componentscatalog_v1_types_proto_rawDescGZIP() []byte {
 	return file_services_componentscatalog_v1_types_proto_rawDescData
 }
 
-var file_services_componentscatalog_v1_types_proto_msgTypes = make([]protoimpl.MessageInfo, 2)
+var file_services_componentscatalog_v1_types_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
 var file_services_componentscatalog_v1_types_proto_goTypes = []any{
-	(*PingRequest)(nil),  // 0: services.componentscatalog.v1.PingRequest
-	(*PingResponse)(nil), // 1: services.componentscatalog.v1.PingResponse
+	(*CreateCustomComponentRequest)(nil),    // 0: services.componentscatalog.v1.CreateCustomComponentRequest
+	(*CreateCustomComponentResponse)(nil),   // 1: services.componentscatalog.v1.CreateCustomComponentResponse
+	(*UpdateCustomComponentRequest)(nil),    // 2: services.componentscatalog.v1.UpdateCustomComponentRequest
+	(*UpdateCustomComponentResponse)(nil),   // 3: services.componentscatalog.v1.UpdateCustomComponentResponse
+	(*GetCustomComponentRequest)(nil),       // 4: services.componentscatalog.v1.GetCustomComponentRequest
+	(*GetCustomComponentResponse)(nil),      // 5: services.componentscatalog.v1.GetCustomComponentResponse
+	(*GetComponentRequest)(nil),             // 6: services.componentscatalog.v1.GetComponentRequest
+	(*GetComponentResponse)(nil),            // 7: services.componentscatalog.v1.GetComponentResponse
+	(*GetCustomComponentsListRequest)(nil),  // 8: services.componentscatalog.v1.GetCustomComponentsListRequest
+	(*GetCustomComponentsListResponse)(nil), // 9: services.componentscatalog.v1.GetCustomComponentsListResponse
+	(*GetComponentsListRequest)(nil),        // 10: services.componentscatalog.v1.GetComponentsListRequest
+	(*GetComponentsListResponse)(nil),       // 11: services.componentscatalog.v1.GetComponentsListResponse
+	(*DeleteCustomComponentRequest)(nil),    // 12: services.componentscatalog.v1.DeleteCustomComponentRequest
+	(*DeleteCustomComponentResponse)(nil),   // 13: services.componentscatalog.v1.DeleteCustomComponentResponse
+	(*Component)(nil),                       // 14: services.componentscatalog.v1.Component
+	(*SlimComponent)(nil),                   // 15: services.componentscatalog.v1.SlimComponent
+	(*structpb.Struct)(nil),                 // 16: google.protobuf.Struct
+	(*timestamppb.Timestamp)(nil),           // 17: google.protobuf.Timestamp
 }
 var file_services_componentscatalog_v1_types_proto_depIdxs = []int32{
-	0, // [0:0] is the sub-list for method output_type
-	0, // [0:0] is the sub-list for method input_type
-	0, // [0:0] is the sub-list for extension type_name
-	0, // [0:0] is the sub-list for extension extendee
-	0, // [0:0] is the sub-list for field type_name
+	16, // 0: services.componentscatalog.v1.CreateCustomComponentRequest.input_schema:type_name -> google.protobuf.Struct
+	16, // 1: services.componentscatalog.v1.CreateCustomComponentRequest.template_data:type_name -> google.protobuf.Struct
+	14, // 2: services.componentscatalog.v1.CreateCustomComponentResponse.component:type_name -> services.componentscatalog.v1.Component
+	16, // 3: services.componentscatalog.v1.UpdateCustomComponentRequest.input_schema:type_name -> google.protobuf.Struct
+	16, // 4: services.componentscatalog.v1.UpdateCustomComponentRequest.template_data:type_name -> google.protobuf.Struct
+	14, // 5: services.componentscatalog.v1.UpdateCustomComponentResponse.component:type_name -> services.componentscatalog.v1.Component
+	14, // 6: services.componentscatalog.v1.GetCustomComponentResponse.component:type_name -> services.componentscatalog.v1.Component
+	14, // 7: services.componentscatalog.v1.GetComponentResponse.component:type_name -> services.componentscatalog.v1.Component
+	15, // 8: services.componentscatalog.v1.GetCustomComponentsListResponse.components:type_name -> services.componentscatalog.v1.SlimComponent
+	15, // 9: services.componentscatalog.v1.GetComponentsListResponse.components:type_name -> services.componentscatalog.v1.SlimComponent
+	14, // 10: services.componentscatalog.v1.DeleteCustomComponentResponse.component:type_name -> services.componentscatalog.v1.Component
+	16, // 11: services.componentscatalog.v1.Component.input_schema:type_name -> google.protobuf.Struct
+	16, // 12: services.componentscatalog.v1.Component.template_data:type_name -> google.protobuf.Struct
+	17, // 13: services.componentscatalog.v1.Component.created_at:type_name -> google.protobuf.Timestamp
+	17, // 14: services.componentscatalog.v1.Component.updated_at:type_name -> google.protobuf.Timestamp
+	17, // 15: services.componentscatalog.v1.SlimComponent.created_at:type_name -> google.protobuf.Timestamp
+	17, // 16: services.componentscatalog.v1.SlimComponent.updated_at:type_name -> google.protobuf.Timestamp
+	17, // [17:17] is the sub-list for method output_type
+	17, // [17:17] is the sub-list for method input_type
+	17, // [17:17] is the sub-list for extension type_name
+	17, // [17:17] is the sub-list for extension extendee
+	0,  // [0:17] is the sub-list for field type_name
 }
 
 func init() { file_services_componentscatalog_v1_types_proto_init() }
@@ -152,13 +1116,16 @@ func file_services_componentscatalog_v1_types_proto_init() {
 	if File_services_componentscatalog_v1_types_proto != nil {
 		return
 	}
+	file_services_componentscatalog_v1_types_proto_msgTypes[5].OneofWrappers = []any{}
+	file_services_componentscatalog_v1_types_proto_msgTypes[7].OneofWrappers = []any{}
+	file_services_componentscatalog_v1_types_proto_msgTypes[13].OneofWrappers = []any{}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_services_componentscatalog_v1_types_proto_rawDesc), len(file_services_componentscatalog_v1_types_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   2,
+			NumMessages:   16,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

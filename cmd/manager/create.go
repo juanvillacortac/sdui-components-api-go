@@ -76,6 +76,12 @@ var createCmd = &cobra.Command{
 			cobra.CheckErr(err)
 			return
 		}
+		schemaData, _ := assets.AssetsFS.ReadFile("components/schema.yaml")
+		outputSchema := filepath.Join(catalogs.ComponentsBasePath, name, "schema.yaml")
+		if err := internal.WriteFile(outputSchema, schemaData); err != nil {
+			cobra.CheckErr(err)
+			return
+		}
 
 		if !createConfig.scriptOnly {
 			script, _ := assets.AssetsFS.ReadFile("components/template.json")

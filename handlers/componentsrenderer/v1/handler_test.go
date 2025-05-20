@@ -8,11 +8,7 @@ import (
 )
 
 func TestRequestValidation(t *testing.T) {
-	requests := []proto.Message{
-		// &componentsrendererv1.PingRequest{
-		// 	Text: "foo",
-		// },
-	}
+	requests := []proto.Message{}
 	for _, request := range requests {
 		if err := protovalidate.Validate(request); err != nil {
 			t.Fatalf(`[validation error] %q, got: %v`, request, err)

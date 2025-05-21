@@ -93,6 +93,42 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/DeleteCustomComponentResponse'
+    /api/components/custom/v1/generate_native:
+        post:
+            tags:
+                - ComponentsCatalogService
+            operationId: ComponentsCatalogService_GenerateNativeCustomComponent
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/GenerateNativeCustomComponentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GenerateNativeCustomComponentResponse'
+    /api/components/custom/v1/generate_native/**:
+        get:
+            tags:
+                - ComponentsCatalogService
+            operationId: ComponentsCatalogService_GenerateNativeCustomComponent
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/GenerateNativeCustomComponentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/GenerateNativeCustomComponentResponse'
     /api/components/custom/v1/list:
         get:
             tags:
@@ -127,6 +163,24 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/GetCustomComponentsListResponse'
+    /api/components/custom/v1/suggest:
+        post:
+            tags:
+                - ComponentsCatalogService
+            operationId: ComponentsCatalogService_SuggestCustomComponent
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/SuggestCustomComponentRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/SuggestCustomComponentResponse'
     /api/components/executor:
         post:
             tags:
@@ -290,6 +344,24 @@ components:
             properties:
                 component:
                     $ref: '#/components/schemas/Component'
+        GenerateNativeCustomComponentRequest:
+            type: object
+            properties:
+                organizationId:
+                    type: string
+                componentKey:
+                    type: string
+                template:
+                    $ref: '#/components/schemas/NativeCustomComponentPayload'
+        GenerateNativeCustomComponentResponse:
+            type: object
+            properties:
+                kotlinSource:
+                    type: string
+                swiftSource:
+                    type: string
+                considerations:
+                    type: string
         GetComponentRequest:
             type: object
             properties:
@@ -338,6 +410,15 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/SlimComponent'
+        NativeCustomComponentPayload:
+            type: object
+            properties:
+                html:
+                    type: string
+                css:
+                    type: string
+                inputSchema:
+                    type: string
         RenderedComponent:
             type: object
             properties:
@@ -366,6 +447,22 @@ components:
                     format: date-time
                 isCustom:
                     type: boolean
+        SuggestCustomComponentRequest:
+            type: object
+            properties:
+                organizationId:
+                    type: string
+                requirement:
+                    type: string
+        SuggestCustomComponentResponse:
+            type: object
+            properties:
+                html:
+                    type: string
+                css:
+                    type: string
+                considerations:
+                    type: string
         UpdateCustomComponentRequest:
             type: object
             properties:

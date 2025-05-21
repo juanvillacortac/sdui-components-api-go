@@ -54,6 +54,12 @@ const (
 	// ComponentsCatalogServiceDeleteCustomComponentProcedure is the fully-qualified name of the
 	// ComponentsCatalogService's DeleteCustomComponent RPC.
 	ComponentsCatalogServiceDeleteCustomComponentProcedure = "/services.componentscatalog.v1.ComponentsCatalogService/DeleteCustomComponent"
+	// ComponentsCatalogServiceSuggestCustomComponentProcedure is the fully-qualified name of the
+	// ComponentsCatalogService's SuggestCustomComponent RPC.
+	ComponentsCatalogServiceSuggestCustomComponentProcedure = "/services.componentscatalog.v1.ComponentsCatalogService/SuggestCustomComponent"
+	// ComponentsCatalogServiceGenerateNativeCustomComponentProcedure is the fully-qualified name of the
+	// ComponentsCatalogService's GenerateNativeCustomComponent RPC.
+	ComponentsCatalogServiceGenerateNativeCustomComponentProcedure = "/services.componentscatalog.v1.ComponentsCatalogService/GenerateNativeCustomComponent"
 )
 
 // ComponentsCatalogServiceClient is a client for the
@@ -67,6 +73,8 @@ type ComponentsCatalogServiceClient interface {
 	GetCustomComponent(context.Context, *connect.Request[v1.GetCustomComponentRequest]) (*connect.Response[v1.GetCustomComponentResponse], error)
 	UpdateCustomComponent(context.Context, *connect.Request[v1.UpdateCustomComponentRequest]) (*connect.Response[v1.UpdateCustomComponentResponse], error)
 	DeleteCustomComponent(context.Context, *connect.Request[v1.DeleteCustomComponentRequest]) (*connect.Response[v1.DeleteCustomComponentResponse], error)
+	SuggestCustomComponent(context.Context, *connect.Request[v1.SuggestCustomComponentRequest]) (*connect.Response[v1.SuggestCustomComponentResponse], error)
+	GenerateNativeCustomComponent(context.Context, *connect.Request[v1.GenerateNativeCustomComponentRequest]) (*connect.Response[v1.GenerateNativeCustomComponentResponse], error)
 }
 
 // NewComponentsCatalogServiceClient constructs a client for the
@@ -123,18 +131,32 @@ func NewComponentsCatalogServiceClient(httpClient connect.HTTPClient, baseURL st
 			connect.WithSchema(componentsCatalogServiceMethods.ByName("DeleteCustomComponent")),
 			connect.WithClientOptions(opts...),
 		),
+		suggestCustomComponent: connect.NewClient[v1.SuggestCustomComponentRequest, v1.SuggestCustomComponentResponse](
+			httpClient,
+			baseURL+ComponentsCatalogServiceSuggestCustomComponentProcedure,
+			connect.WithSchema(componentsCatalogServiceMethods.ByName("SuggestCustomComponent")),
+			connect.WithClientOptions(opts...),
+		),
+		generateNativeCustomComponent: connect.NewClient[v1.GenerateNativeCustomComponentRequest, v1.GenerateNativeCustomComponentResponse](
+			httpClient,
+			baseURL+ComponentsCatalogServiceGenerateNativeCustomComponentProcedure,
+			connect.WithSchema(componentsCatalogServiceMethods.ByName("GenerateNativeCustomComponent")),
+			connect.WithClientOptions(opts...),
+		),
 	}
 }
 
 // componentsCatalogServiceClient implements ComponentsCatalogServiceClient.
 type componentsCatalogServiceClient struct {
-	createCustomComponent   *connect.Client[v1.CreateCustomComponentRequest, v1.CreateCustomComponentResponse]
-	getComponentsList       *connect.Client[v1.GetComponentsListRequest, v1.GetComponentsListResponse]
-	getCustomComponentsList *connect.Client[v1.GetCustomComponentsListRequest, v1.GetCustomComponentsListResponse]
-	getComponent            *connect.Client[v1.GetComponentRequest, v1.GetComponentResponse]
-	getCustomComponent      *connect.Client[v1.GetCustomComponentRequest, v1.GetCustomComponentResponse]
-	updateCustomComponent   *connect.Client[v1.UpdateCustomComponentRequest, v1.UpdateCustomComponentResponse]
-	deleteCustomComponent   *connect.Client[v1.DeleteCustomComponentRequest, v1.DeleteCustomComponentResponse]
+	createCustomComponent         *connect.Client[v1.CreateCustomComponentRequest, v1.CreateCustomComponentResponse]
+	getComponentsList             *connect.Client[v1.GetComponentsListRequest, v1.GetComponentsListResponse]
+	getCustomComponentsList       *connect.Client[v1.GetCustomComponentsListRequest, v1.GetCustomComponentsListResponse]
+	getComponent                  *connect.Client[v1.GetComponentRequest, v1.GetComponentResponse]
+	getCustomComponent            *connect.Client[v1.GetCustomComponentRequest, v1.GetCustomComponentResponse]
+	updateCustomComponent         *connect.Client[v1.UpdateCustomComponentRequest, v1.UpdateCustomComponentResponse]
+	deleteCustomComponent         *connect.Client[v1.DeleteCustomComponentRequest, v1.DeleteCustomComponentResponse]
+	suggestCustomComponent        *connect.Client[v1.SuggestCustomComponentRequest, v1.SuggestCustomComponentResponse]
+	generateNativeCustomComponent *connect.Client[v1.GenerateNativeCustomComponentRequest, v1.GenerateNativeCustomComponentResponse]
 }
 
 // CreateCustomComponent calls
@@ -179,6 +201,18 @@ func (c *componentsCatalogServiceClient) DeleteCustomComponent(ctx context.Conte
 	return c.deleteCustomComponent.CallUnary(ctx, req)
 }
 
+// SuggestCustomComponent calls
+// services.componentscatalog.v1.ComponentsCatalogService.SuggestCustomComponent.
+func (c *componentsCatalogServiceClient) SuggestCustomComponent(ctx context.Context, req *connect.Request[v1.SuggestCustomComponentRequest]) (*connect.Response[v1.SuggestCustomComponentResponse], error) {
+	return c.suggestCustomComponent.CallUnary(ctx, req)
+}
+
+// GenerateNativeCustomComponent calls
+// services.componentscatalog.v1.ComponentsCatalogService.GenerateNativeCustomComponent.
+func (c *componentsCatalogServiceClient) GenerateNativeCustomComponent(ctx context.Context, req *connect.Request[v1.GenerateNativeCustomComponentRequest]) (*connect.Response[v1.GenerateNativeCustomComponentResponse], error) {
+	return c.generateNativeCustomComponent.CallUnary(ctx, req)
+}
+
 // ComponentsCatalogServiceHandler is an implementation of the
 // services.componentscatalog.v1.ComponentsCatalogService service.
 type ComponentsCatalogServiceHandler interface {
@@ -190,6 +224,8 @@ type ComponentsCatalogServiceHandler interface {
 	GetCustomComponent(context.Context, *connect.Request[v1.GetCustomComponentRequest]) (*connect.Response[v1.GetCustomComponentResponse], error)
 	UpdateCustomComponent(context.Context, *connect.Request[v1.UpdateCustomComponentRequest]) (*connect.Response[v1.UpdateCustomComponentResponse], error)
 	DeleteCustomComponent(context.Context, *connect.Request[v1.DeleteCustomComponentRequest]) (*connect.Response[v1.DeleteCustomComponentResponse], error)
+	SuggestCustomComponent(context.Context, *connect.Request[v1.SuggestCustomComponentRequest]) (*connect.Response[v1.SuggestCustomComponentResponse], error)
+	GenerateNativeCustomComponent(context.Context, *connect.Request[v1.GenerateNativeCustomComponentRequest]) (*connect.Response[v1.GenerateNativeCustomComponentResponse], error)
 }
 
 // NewComponentsCatalogServiceHandler builds an HTTP handler from the service implementation. It
@@ -241,6 +277,18 @@ func NewComponentsCatalogServiceHandler(svc ComponentsCatalogServiceHandler, opt
 		connect.WithSchema(componentsCatalogServiceMethods.ByName("DeleteCustomComponent")),
 		connect.WithHandlerOptions(opts...),
 	)
+	componentsCatalogServiceSuggestCustomComponentHandler := connect.NewUnaryHandler(
+		ComponentsCatalogServiceSuggestCustomComponentProcedure,
+		svc.SuggestCustomComponent,
+		connect.WithSchema(componentsCatalogServiceMethods.ByName("SuggestCustomComponent")),
+		connect.WithHandlerOptions(opts...),
+	)
+	componentsCatalogServiceGenerateNativeCustomComponentHandler := connect.NewUnaryHandler(
+		ComponentsCatalogServiceGenerateNativeCustomComponentProcedure,
+		svc.GenerateNativeCustomComponent,
+		connect.WithSchema(componentsCatalogServiceMethods.ByName("GenerateNativeCustomComponent")),
+		connect.WithHandlerOptions(opts...),
+	)
 	return "/services.componentscatalog.v1.ComponentsCatalogService/", http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		switch r.URL.Path {
 		case ComponentsCatalogServiceCreateCustomComponentProcedure:
@@ -257,6 +305,10 @@ func NewComponentsCatalogServiceHandler(svc ComponentsCatalogServiceHandler, opt
 			componentsCatalogServiceUpdateCustomComponentHandler.ServeHTTP(w, r)
 		case ComponentsCatalogServiceDeleteCustomComponentProcedure:
 			componentsCatalogServiceDeleteCustomComponentHandler.ServeHTTP(w, r)
+		case ComponentsCatalogServiceSuggestCustomComponentProcedure:
+			componentsCatalogServiceSuggestCustomComponentHandler.ServeHTTP(w, r)
+		case ComponentsCatalogServiceGenerateNativeCustomComponentProcedure:
+			componentsCatalogServiceGenerateNativeCustomComponentHandler.ServeHTTP(w, r)
 		default:
 			http.NotFound(w, r)
 		}
@@ -292,4 +344,12 @@ func (UnimplementedComponentsCatalogServiceHandler) UpdateCustomComponent(contex
 
 func (UnimplementedComponentsCatalogServiceHandler) DeleteCustomComponent(context.Context, *connect.Request[v1.DeleteCustomComponentRequest]) (*connect.Response[v1.DeleteCustomComponentResponse], error) {
 	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("services.componentscatalog.v1.ComponentsCatalogService.DeleteCustomComponent is not implemented"))
+}
+
+func (UnimplementedComponentsCatalogServiceHandler) SuggestCustomComponent(context.Context, *connect.Request[v1.SuggestCustomComponentRequest]) (*connect.Response[v1.SuggestCustomComponentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("services.componentscatalog.v1.ComponentsCatalogService.SuggestCustomComponent is not implemented"))
+}
+
+func (UnimplementedComponentsCatalogServiceHandler) GenerateNativeCustomComponent(context.Context, *connect.Request[v1.GenerateNativeCustomComponentRequest]) (*connect.Response[v1.GenerateNativeCustomComponentResponse], error) {
+	return nil, connect.NewError(connect.CodeUnimplemented, errors.New("services.componentscatalog.v1.ComponentsCatalogService.GenerateNativeCustomComponent is not implemented"))
 }

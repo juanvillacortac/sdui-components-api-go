@@ -25,7 +25,7 @@ var File_services_componentscatalog_v1_service_proto protoreflect.FileDescriptor
 
 const file_services_componentscatalog_v1_service_proto_rawDesc = "" +
 	"\n" +
-	"+services/componentscatalog/v1/service.proto\x12\x1dservices.componentscatalog.v1\x1a\x1cgoogle/api/annotations.proto\x1a)services/componentscatalog/v1/types.proto2\xfc\v\n" +
+	"+services/componentscatalog/v1/service.proto\x12\x1dservices.componentscatalog.v1\x1a\x1cgoogle/api/annotations.proto\x1a)services/componentscatalog/v1/types.proto2\xe8\x0f\n" +
 	"\x18ComponentsCatalogService\x12\xc2\x01\n" +
 	"\x15CreateCustomComponent\x12;.services.componentscatalog.v1.CreateCustomComponentRequest\x1a<.services.componentscatalog.v1.CreateCustomComponentResponse\".\x82\xd3\xe4\x93\x02%:\x01*\" /api/components/custom/v1/create\x88\x02\x01\x12\xc5\x01\n" +
 	"\x11GetComponentsList\x127.services.componentscatalog.v1.GetComponentsListRequest\x1a8.services.componentscatalog.v1.GetComponentsListResponse\"=\x82\xd3\xe4\x93\x027:\x01*Z\x19\x12\x17/api/components/v1/list\"\x17/api/components/v1/list\x12\xe5\x01\n" +
@@ -33,24 +33,30 @@ const file_services_componentscatalog_v1_service_proto_rawDesc = "" +
 	"\fGetComponent\x122.services.componentscatalog.v1.GetComponentRequest\x1a3.services.componentscatalog.v1.GetComponentResponse\"Y\x82\xd3\xe4\x93\x02S:\x01*Z'\x12%/api/components/v1/{component_key=**}\"%/api/components/v1/{component_key=**}\x12\xf2\x01\n" +
 	"\x12GetCustomComponent\x128.services.componentscatalog.v1.GetCustomComponentRequest\x1a9.services.componentscatalog.v1.GetCustomComponentResponse\"g\x82\xd3\xe4\x93\x02a:\x01*Z.\x12,/api/components/custom/v1/{component_key=**}\",/api/components/custom/v1/{component_key=**}\x12\xcb\x01\n" +
 	"\x15UpdateCustomComponent\x12;.services.componentscatalog.v1.UpdateCustomComponentRequest\x1a<.services.componentscatalog.v1.UpdateCustomComponentResponse\"7\x82\xd3\xe4\x93\x021:\x01*\x1a,/api/components/custom/v1/{component_key=**}\x12\xd2\x01\n" +
-	"\x15DeleteCustomComponent\x12;.services.componentscatalog.v1.DeleteCustomComponentRequest\x1a<.services.componentscatalog.v1.DeleteCustomComponentResponse\">\x82\xd3\xe4\x93\x028:\x01*\x1a3/api/components/custom/v1/delete/{component_key=**}B\xbf\x02\n" +
+	"\x15DeleteCustomComponent\x12;.services.componentscatalog.v1.DeleteCustomComponentRequest\x1a<.services.componentscatalog.v1.DeleteCustomComponentResponse\">\x82\xd3\xe4\x93\x028:\x01*\x1a3/api/components/custom/v1/delete/{component_key=**}\x12\xc3\x01\n" +
+	"\x16SuggestCustomComponent\x12<.services.componentscatalog.v1.SuggestCustomComponentRequest\x1a=.services.componentscatalog.v1.SuggestCustomComponentResponse\",\x82\xd3\xe4\x93\x02&:\x01*\"!/api/components/custom/v1/suggest\x12\xa3\x02\n" +
+	"\x1dGenerateNativeCustomComponent\x12C.services.componentscatalog.v1.GenerateNativeCustomComponentRequest\x1aD.services.componentscatalog.v1.GenerateNativeCustomComponentResponse\"w\x82\xd3\xe4\x93\x02q:\x01*Z.:\x01*\")/api/components/custom/v1/generate_native\x12</api/components/custom/v1/generate_native/{component_key=**}B\xbf\x02\n" +
 	"!com.services.componentscatalog.v1B\fServiceProtoP\x01Zvbitbucket.org/bakingthecookie/sdui-components-api-go/proto/generated/services/componentscatalog/v1;componentscatalogv1\xa2\x02\x03SCX\xaa\x02\x1dServices.Componentscatalog.V1\xca\x02\x1dServices\\Componentscatalog\\V1\xe2\x02)Services\\Componentscatalog\\V1\\GPBMetadata\xea\x02\x1fServices::Componentscatalog::V1b\x06proto3"
 
 var file_services_componentscatalog_v1_service_proto_goTypes = []any{
-	(*CreateCustomComponentRequest)(nil),    // 0: services.componentscatalog.v1.CreateCustomComponentRequest
-	(*GetComponentsListRequest)(nil),        // 1: services.componentscatalog.v1.GetComponentsListRequest
-	(*GetCustomComponentsListRequest)(nil),  // 2: services.componentscatalog.v1.GetCustomComponentsListRequest
-	(*GetComponentRequest)(nil),             // 3: services.componentscatalog.v1.GetComponentRequest
-	(*GetCustomComponentRequest)(nil),       // 4: services.componentscatalog.v1.GetCustomComponentRequest
-	(*UpdateCustomComponentRequest)(nil),    // 5: services.componentscatalog.v1.UpdateCustomComponentRequest
-	(*DeleteCustomComponentRequest)(nil),    // 6: services.componentscatalog.v1.DeleteCustomComponentRequest
-	(*CreateCustomComponentResponse)(nil),   // 7: services.componentscatalog.v1.CreateCustomComponentResponse
-	(*GetComponentsListResponse)(nil),       // 8: services.componentscatalog.v1.GetComponentsListResponse
-	(*GetCustomComponentsListResponse)(nil), // 9: services.componentscatalog.v1.GetCustomComponentsListResponse
-	(*GetComponentResponse)(nil),            // 10: services.componentscatalog.v1.GetComponentResponse
-	(*GetCustomComponentResponse)(nil),      // 11: services.componentscatalog.v1.GetCustomComponentResponse
-	(*UpdateCustomComponentResponse)(nil),   // 12: services.componentscatalog.v1.UpdateCustomComponentResponse
-	(*DeleteCustomComponentResponse)(nil),   // 13: services.componentscatalog.v1.DeleteCustomComponentResponse
+	(*CreateCustomComponentRequest)(nil),          // 0: services.componentscatalog.v1.CreateCustomComponentRequest
+	(*GetComponentsListRequest)(nil),              // 1: services.componentscatalog.v1.GetComponentsListRequest
+	(*GetCustomComponentsListRequest)(nil),        // 2: services.componentscatalog.v1.GetCustomComponentsListRequest
+	(*GetComponentRequest)(nil),                   // 3: services.componentscatalog.v1.GetComponentRequest
+	(*GetCustomComponentRequest)(nil),             // 4: services.componentscatalog.v1.GetCustomComponentRequest
+	(*UpdateCustomComponentRequest)(nil),          // 5: services.componentscatalog.v1.UpdateCustomComponentRequest
+	(*DeleteCustomComponentRequest)(nil),          // 6: services.componentscatalog.v1.DeleteCustomComponentRequest
+	(*SuggestCustomComponentRequest)(nil),         // 7: services.componentscatalog.v1.SuggestCustomComponentRequest
+	(*GenerateNativeCustomComponentRequest)(nil),  // 8: services.componentscatalog.v1.GenerateNativeCustomComponentRequest
+	(*CreateCustomComponentResponse)(nil),         // 9: services.componentscatalog.v1.CreateCustomComponentResponse
+	(*GetComponentsListResponse)(nil),             // 10: services.componentscatalog.v1.GetComponentsListResponse
+	(*GetCustomComponentsListResponse)(nil),       // 11: services.componentscatalog.v1.GetCustomComponentsListResponse
+	(*GetComponentResponse)(nil),                  // 12: services.componentscatalog.v1.GetComponentResponse
+	(*GetCustomComponentResponse)(nil),            // 13: services.componentscatalog.v1.GetCustomComponentResponse
+	(*UpdateCustomComponentResponse)(nil),         // 14: services.componentscatalog.v1.UpdateCustomComponentResponse
+	(*DeleteCustomComponentResponse)(nil),         // 15: services.componentscatalog.v1.DeleteCustomComponentResponse
+	(*SuggestCustomComponentResponse)(nil),        // 16: services.componentscatalog.v1.SuggestCustomComponentResponse
+	(*GenerateNativeCustomComponentResponse)(nil), // 17: services.componentscatalog.v1.GenerateNativeCustomComponentResponse
 }
 var file_services_componentscatalog_v1_service_proto_depIdxs = []int32{
 	0,  // 0: services.componentscatalog.v1.ComponentsCatalogService.CreateCustomComponent:input_type -> services.componentscatalog.v1.CreateCustomComponentRequest
@@ -60,15 +66,19 @@ var file_services_componentscatalog_v1_service_proto_depIdxs = []int32{
 	4,  // 4: services.componentscatalog.v1.ComponentsCatalogService.GetCustomComponent:input_type -> services.componentscatalog.v1.GetCustomComponentRequest
 	5,  // 5: services.componentscatalog.v1.ComponentsCatalogService.UpdateCustomComponent:input_type -> services.componentscatalog.v1.UpdateCustomComponentRequest
 	6,  // 6: services.componentscatalog.v1.ComponentsCatalogService.DeleteCustomComponent:input_type -> services.componentscatalog.v1.DeleteCustomComponentRequest
-	7,  // 7: services.componentscatalog.v1.ComponentsCatalogService.CreateCustomComponent:output_type -> services.componentscatalog.v1.CreateCustomComponentResponse
-	8,  // 8: services.componentscatalog.v1.ComponentsCatalogService.GetComponentsList:output_type -> services.componentscatalog.v1.GetComponentsListResponse
-	9,  // 9: services.componentscatalog.v1.ComponentsCatalogService.GetCustomComponentsList:output_type -> services.componentscatalog.v1.GetCustomComponentsListResponse
-	10, // 10: services.componentscatalog.v1.ComponentsCatalogService.GetComponent:output_type -> services.componentscatalog.v1.GetComponentResponse
-	11, // 11: services.componentscatalog.v1.ComponentsCatalogService.GetCustomComponent:output_type -> services.componentscatalog.v1.GetCustomComponentResponse
-	12, // 12: services.componentscatalog.v1.ComponentsCatalogService.UpdateCustomComponent:output_type -> services.componentscatalog.v1.UpdateCustomComponentResponse
-	13, // 13: services.componentscatalog.v1.ComponentsCatalogService.DeleteCustomComponent:output_type -> services.componentscatalog.v1.DeleteCustomComponentResponse
-	7,  // [7:14] is the sub-list for method output_type
-	0,  // [0:7] is the sub-list for method input_type
+	7,  // 7: services.componentscatalog.v1.ComponentsCatalogService.SuggestCustomComponent:input_type -> services.componentscatalog.v1.SuggestCustomComponentRequest
+	8,  // 8: services.componentscatalog.v1.ComponentsCatalogService.GenerateNativeCustomComponent:input_type -> services.componentscatalog.v1.GenerateNativeCustomComponentRequest
+	9,  // 9: services.componentscatalog.v1.ComponentsCatalogService.CreateCustomComponent:output_type -> services.componentscatalog.v1.CreateCustomComponentResponse
+	10, // 10: services.componentscatalog.v1.ComponentsCatalogService.GetComponentsList:output_type -> services.componentscatalog.v1.GetComponentsListResponse
+	11, // 11: services.componentscatalog.v1.ComponentsCatalogService.GetCustomComponentsList:output_type -> services.componentscatalog.v1.GetCustomComponentsListResponse
+	12, // 12: services.componentscatalog.v1.ComponentsCatalogService.GetComponent:output_type -> services.componentscatalog.v1.GetComponentResponse
+	13, // 13: services.componentscatalog.v1.ComponentsCatalogService.GetCustomComponent:output_type -> services.componentscatalog.v1.GetCustomComponentResponse
+	14, // 14: services.componentscatalog.v1.ComponentsCatalogService.UpdateCustomComponent:output_type -> services.componentscatalog.v1.UpdateCustomComponentResponse
+	15, // 15: services.componentscatalog.v1.ComponentsCatalogService.DeleteCustomComponent:output_type -> services.componentscatalog.v1.DeleteCustomComponentResponse
+	16, // 16: services.componentscatalog.v1.ComponentsCatalogService.SuggestCustomComponent:output_type -> services.componentscatalog.v1.SuggestCustomComponentResponse
+	17, // 17: services.componentscatalog.v1.ComponentsCatalogService.GenerateNativeCustomComponent:output_type -> services.componentscatalog.v1.GenerateNativeCustomComponentResponse
+	9,  // [9:18] is the sub-list for method output_type
+	0,  // [0:9] is the sub-list for method input_type
 	0,  // [0:0] is the sub-list for extension type_name
 	0,  // [0:0] is the sub-list for extension extendee
 	0,  // [0:0] is the sub-list for field type_name

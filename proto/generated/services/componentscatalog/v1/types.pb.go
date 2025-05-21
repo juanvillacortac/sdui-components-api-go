@@ -968,6 +968,330 @@ func (x *SlimComponent) GetIsCustom() bool {
 	return false
 }
 
+type SuggestCustomComponentRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	Requirement    string                 `protobuf:"bytes,2,opt,name=requirement,proto3" json:"requirement,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SuggestCustomComponentRequest) Reset() {
+	*x = SuggestCustomComponentRequest{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SuggestCustomComponentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SuggestCustomComponentRequest) ProtoMessage() {}
+
+func (x *SuggestCustomComponentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SuggestCustomComponentRequest.ProtoReflect.Descriptor instead.
+func (*SuggestCustomComponentRequest) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *SuggestCustomComponentRequest) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+func (x *SuggestCustomComponentRequest) GetRequirement() string {
+	if x != nil {
+		return x.Requirement
+	}
+	return ""
+}
+
+type SuggestCustomComponentResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Html           string                 `protobuf:"bytes,1,opt,name=html,proto3" json:"html,omitempty"`
+	Css            string                 `protobuf:"bytes,2,opt,name=css,proto3" json:"css,omitempty"`
+	Considerations string                 `protobuf:"bytes,3,opt,name=considerations,proto3" json:"considerations,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *SuggestCustomComponentResponse) Reset() {
+	*x = SuggestCustomComponentResponse{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *SuggestCustomComponentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*SuggestCustomComponentResponse) ProtoMessage() {}
+
+func (x *SuggestCustomComponentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use SuggestCustomComponentResponse.ProtoReflect.Descriptor instead.
+func (*SuggestCustomComponentResponse) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *SuggestCustomComponentResponse) GetHtml() string {
+	if x != nil {
+		return x.Html
+	}
+	return ""
+}
+
+func (x *SuggestCustomComponentResponse) GetCss() string {
+	if x != nil {
+		return x.Css
+	}
+	return ""
+}
+
+func (x *SuggestCustomComponentResponse) GetConsiderations() string {
+	if x != nil {
+		return x.Considerations
+	}
+	return ""
+}
+
+type GenerateNativeCustomComponentRequest struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	// Types that are valid to be assigned to Payload:
+	//
+	//	*GenerateNativeCustomComponentRequest_ComponentKey
+	//	*GenerateNativeCustomComponentRequest_Template
+	Payload       isGenerateNativeCustomComponentRequest_Payload `protobuf_oneof:"payload"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GenerateNativeCustomComponentRequest) Reset() {
+	*x = GenerateNativeCustomComponentRequest{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[18]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GenerateNativeCustomComponentRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GenerateNativeCustomComponentRequest) ProtoMessage() {}
+
+func (x *GenerateNativeCustomComponentRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[18]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GenerateNativeCustomComponentRequest.ProtoReflect.Descriptor instead.
+func (*GenerateNativeCustomComponentRequest) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{18}
+}
+
+func (x *GenerateNativeCustomComponentRequest) GetOrganizationId() string {
+	if x != nil {
+		return x.OrganizationId
+	}
+	return ""
+}
+
+func (x *GenerateNativeCustomComponentRequest) GetPayload() isGenerateNativeCustomComponentRequest_Payload {
+	if x != nil {
+		return x.Payload
+	}
+	return nil
+}
+
+func (x *GenerateNativeCustomComponentRequest) GetComponentKey() string {
+	if x != nil {
+		if x, ok := x.Payload.(*GenerateNativeCustomComponentRequest_ComponentKey); ok {
+			return x.ComponentKey
+		}
+	}
+	return ""
+}
+
+func (x *GenerateNativeCustomComponentRequest) GetTemplate() *NativeCustomComponentPayload {
+	if x != nil {
+		if x, ok := x.Payload.(*GenerateNativeCustomComponentRequest_Template); ok {
+			return x.Template
+		}
+	}
+	return nil
+}
+
+type isGenerateNativeCustomComponentRequest_Payload interface {
+	isGenerateNativeCustomComponentRequest_Payload()
+}
+
+type GenerateNativeCustomComponentRequest_ComponentKey struct {
+	ComponentKey string `protobuf:"bytes,2,opt,name=component_key,json=componentKey,proto3,oneof"`
+}
+
+type GenerateNativeCustomComponentRequest_Template struct {
+	Template *NativeCustomComponentPayload `protobuf:"bytes,3,opt,name=template,proto3,oneof"`
+}
+
+func (*GenerateNativeCustomComponentRequest_ComponentKey) isGenerateNativeCustomComponentRequest_Payload() {
+}
+
+func (*GenerateNativeCustomComponentRequest_Template) isGenerateNativeCustomComponentRequest_Payload() {
+}
+
+type NativeCustomComponentPayload struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Html          string                 `protobuf:"bytes,1,opt,name=html,proto3" json:"html,omitempty"`
+	Css           string                 `protobuf:"bytes,2,opt,name=css,proto3" json:"css,omitempty"`
+	InputSchema   string                 `protobuf:"bytes,3,opt,name=input_schema,json=inputSchema,proto3" json:"input_schema,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NativeCustomComponentPayload) Reset() {
+	*x = NativeCustomComponentPayload{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[19]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NativeCustomComponentPayload) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NativeCustomComponentPayload) ProtoMessage() {}
+
+func (x *NativeCustomComponentPayload) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[19]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NativeCustomComponentPayload.ProtoReflect.Descriptor instead.
+func (*NativeCustomComponentPayload) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{19}
+}
+
+func (x *NativeCustomComponentPayload) GetHtml() string {
+	if x != nil {
+		return x.Html
+	}
+	return ""
+}
+
+func (x *NativeCustomComponentPayload) GetCss() string {
+	if x != nil {
+		return x.Css
+	}
+	return ""
+}
+
+func (x *NativeCustomComponentPayload) GetInputSchema() string {
+	if x != nil {
+		return x.InputSchema
+	}
+	return ""
+}
+
+type GenerateNativeCustomComponentResponse struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	KotlinSource   string                 `protobuf:"bytes,1,opt,name=kotlin_source,json=kotlinSource,proto3" json:"kotlin_source,omitempty"`
+	SwiftSource    string                 `protobuf:"bytes,2,opt,name=swift_source,json=swiftSource,proto3" json:"swift_source,omitempty"`
+	Considerations string                 `protobuf:"bytes,3,opt,name=considerations,proto3" json:"considerations,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *GenerateNativeCustomComponentResponse) Reset() {
+	*x = GenerateNativeCustomComponentResponse{}
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[20]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GenerateNativeCustomComponentResponse) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GenerateNativeCustomComponentResponse) ProtoMessage() {}
+
+func (x *GenerateNativeCustomComponentResponse) ProtoReflect() protoreflect.Message {
+	mi := &file_services_componentscatalog_v1_types_proto_msgTypes[20]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GenerateNativeCustomComponentResponse.ProtoReflect.Descriptor instead.
+func (*GenerateNativeCustomComponentResponse) Descriptor() ([]byte, []int) {
+	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{20}
+}
+
+func (x *GenerateNativeCustomComponentResponse) GetKotlinSource() string {
+	if x != nil {
+		return x.KotlinSource
+	}
+	return ""
+}
+
+func (x *GenerateNativeCustomComponentResponse) GetSwiftSource() string {
+	if x != nil {
+		return x.SwiftSource
+	}
+	return ""
+}
+
+func (x *GenerateNativeCustomComponentResponse) GetConsiderations() string {
+	if x != nil {
+		return x.Considerations
+	}
+	return ""
+}
+
 var File_services_componentscatalog_v1_types_proto protoreflect.FileDescriptor
 
 const file_services_componentscatalog_v1_types_proto_rawDesc = "" +
@@ -1049,7 +1373,27 @@ const file_services_componentscatalog_v1_types_proto_rawDesc = "" +
 	"created_at\x18\x06 \x01(\v2\x1a.google.protobuf.TimestampR\tcreatedAt\x129\n" +
 	"\n" +
 	"updated_at\x18\a \x01(\v2\x1a.google.protobuf.TimestampR\tupdatedAt\x12\x1b\n" +
-	"\tis_custom\x18\b \x01(\bR\bisCustomB\xbd\x02\n" +
+	"\tis_custom\x18\b \x01(\bR\bisCustom\"r\n" +
+	"\x1dSuggestCustomComponentRequest\x12/\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0eorganizationId\x12 \n" +
+	"\vrequirement\x18\x02 \x01(\tR\vrequirement\"n\n" +
+	"\x1eSuggestCustomComponentResponse\x12\x12\n" +
+	"\x04html\x18\x01 \x01(\tR\x04html\x12\x10\n" +
+	"\x03css\x18\x02 \x01(\tR\x03css\x12&\n" +
+	"\x0econsiderations\x18\x03 \x01(\tR\x0econsiderations\"\xe4\x01\n" +
+	"$GenerateNativeCustomComponentRequest\x12/\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0eorganizationId\x12%\n" +
+	"\rcomponent_key\x18\x02 \x01(\tH\x00R\fcomponentKey\x12Y\n" +
+	"\btemplate\x18\x03 \x01(\v2;.services.componentscatalog.v1.NativeCustomComponentPayloadH\x00R\btemplateB\t\n" +
+	"\apayload\"g\n" +
+	"\x1cNativeCustomComponentPayload\x12\x12\n" +
+	"\x04html\x18\x01 \x01(\tR\x04html\x12\x10\n" +
+	"\x03css\x18\x02 \x01(\tR\x03css\x12!\n" +
+	"\finput_schema\x18\x03 \x01(\tR\vinputSchema\"\x97\x01\n" +
+	"%GenerateNativeCustomComponentResponse\x12#\n" +
+	"\rkotlin_source\x18\x01 \x01(\tR\fkotlinSource\x12!\n" +
+	"\fswift_source\x18\x02 \x01(\tR\vswiftSource\x12&\n" +
+	"\x0econsiderations\x18\x03 \x01(\tR\x0econsiderationsB\xbd\x02\n" +
 	"!com.services.componentscatalog.v1B\n" +
 	"TypesProtoP\x01Zvbitbucket.org/bakingthecookie/sdui-components-api-go/proto/generated/services/componentscatalog/v1;componentscatalogv1\xa2\x02\x03SCX\xaa\x02\x1dServices.Componentscatalog.V1\xca\x02\x1dServices\\Componentscatalog\\V1\xe2\x02)Services\\Componentscatalog\\V1\\GPBMetadata\xea\x02\x1fServices::Componentscatalog::V1b\x06proto3"
 
@@ -1065,50 +1409,56 @@ func file_services_componentscatalog_v1_types_proto_rawDescGZIP() []byte {
 	return file_services_componentscatalog_v1_types_proto_rawDescData
 }
 
-var file_services_componentscatalog_v1_types_proto_msgTypes = make([]protoimpl.MessageInfo, 16)
+var file_services_componentscatalog_v1_types_proto_msgTypes = make([]protoimpl.MessageInfo, 21)
 var file_services_componentscatalog_v1_types_proto_goTypes = []any{
-	(*CreateCustomComponentRequest)(nil),    // 0: services.componentscatalog.v1.CreateCustomComponentRequest
-	(*CreateCustomComponentResponse)(nil),   // 1: services.componentscatalog.v1.CreateCustomComponentResponse
-	(*UpdateCustomComponentRequest)(nil),    // 2: services.componentscatalog.v1.UpdateCustomComponentRequest
-	(*UpdateCustomComponentResponse)(nil),   // 3: services.componentscatalog.v1.UpdateCustomComponentResponse
-	(*GetCustomComponentRequest)(nil),       // 4: services.componentscatalog.v1.GetCustomComponentRequest
-	(*GetCustomComponentResponse)(nil),      // 5: services.componentscatalog.v1.GetCustomComponentResponse
-	(*GetComponentRequest)(nil),             // 6: services.componentscatalog.v1.GetComponentRequest
-	(*GetComponentResponse)(nil),            // 7: services.componentscatalog.v1.GetComponentResponse
-	(*GetCustomComponentsListRequest)(nil),  // 8: services.componentscatalog.v1.GetCustomComponentsListRequest
-	(*GetCustomComponentsListResponse)(nil), // 9: services.componentscatalog.v1.GetCustomComponentsListResponse
-	(*GetComponentsListRequest)(nil),        // 10: services.componentscatalog.v1.GetComponentsListRequest
-	(*GetComponentsListResponse)(nil),       // 11: services.componentscatalog.v1.GetComponentsListResponse
-	(*DeleteCustomComponentRequest)(nil),    // 12: services.componentscatalog.v1.DeleteCustomComponentRequest
-	(*DeleteCustomComponentResponse)(nil),   // 13: services.componentscatalog.v1.DeleteCustomComponentResponse
-	(*Component)(nil),                       // 14: services.componentscatalog.v1.Component
-	(*SlimComponent)(nil),                   // 15: services.componentscatalog.v1.SlimComponent
-	(*structpb.Struct)(nil),                 // 16: google.protobuf.Struct
-	(*timestamppb.Timestamp)(nil),           // 17: google.protobuf.Timestamp
+	(*CreateCustomComponentRequest)(nil),          // 0: services.componentscatalog.v1.CreateCustomComponentRequest
+	(*CreateCustomComponentResponse)(nil),         // 1: services.componentscatalog.v1.CreateCustomComponentResponse
+	(*UpdateCustomComponentRequest)(nil),          // 2: services.componentscatalog.v1.UpdateCustomComponentRequest
+	(*UpdateCustomComponentResponse)(nil),         // 3: services.componentscatalog.v1.UpdateCustomComponentResponse
+	(*GetCustomComponentRequest)(nil),             // 4: services.componentscatalog.v1.GetCustomComponentRequest
+	(*GetCustomComponentResponse)(nil),            // 5: services.componentscatalog.v1.GetCustomComponentResponse
+	(*GetComponentRequest)(nil),                   // 6: services.componentscatalog.v1.GetComponentRequest
+	(*GetComponentResponse)(nil),                  // 7: services.componentscatalog.v1.GetComponentResponse
+	(*GetCustomComponentsListRequest)(nil),        // 8: services.componentscatalog.v1.GetCustomComponentsListRequest
+	(*GetCustomComponentsListResponse)(nil),       // 9: services.componentscatalog.v1.GetCustomComponentsListResponse
+	(*GetComponentsListRequest)(nil),              // 10: services.componentscatalog.v1.GetComponentsListRequest
+	(*GetComponentsListResponse)(nil),             // 11: services.componentscatalog.v1.GetComponentsListResponse
+	(*DeleteCustomComponentRequest)(nil),          // 12: services.componentscatalog.v1.DeleteCustomComponentRequest
+	(*DeleteCustomComponentResponse)(nil),         // 13: services.componentscatalog.v1.DeleteCustomComponentResponse
+	(*Component)(nil),                             // 14: services.componentscatalog.v1.Component
+	(*SlimComponent)(nil),                         // 15: services.componentscatalog.v1.SlimComponent
+	(*SuggestCustomComponentRequest)(nil),         // 16: services.componentscatalog.v1.SuggestCustomComponentRequest
+	(*SuggestCustomComponentResponse)(nil),        // 17: services.componentscatalog.v1.SuggestCustomComponentResponse
+	(*GenerateNativeCustomComponentRequest)(nil),  // 18: services.componentscatalog.v1.GenerateNativeCustomComponentRequest
+	(*NativeCustomComponentPayload)(nil),          // 19: services.componentscatalog.v1.NativeCustomComponentPayload
+	(*GenerateNativeCustomComponentResponse)(nil), // 20: services.componentscatalog.v1.GenerateNativeCustomComponentResponse
+	(*structpb.Struct)(nil),                       // 21: google.protobuf.Struct
+	(*timestamppb.Timestamp)(nil),                 // 22: google.protobuf.Timestamp
 }
 var file_services_componentscatalog_v1_types_proto_depIdxs = []int32{
-	16, // 0: services.componentscatalog.v1.CreateCustomComponentRequest.input_schema:type_name -> google.protobuf.Struct
-	16, // 1: services.componentscatalog.v1.CreateCustomComponentRequest.template_data:type_name -> google.protobuf.Struct
+	21, // 0: services.componentscatalog.v1.CreateCustomComponentRequest.input_schema:type_name -> google.protobuf.Struct
+	21, // 1: services.componentscatalog.v1.CreateCustomComponentRequest.template_data:type_name -> google.protobuf.Struct
 	14, // 2: services.componentscatalog.v1.CreateCustomComponentResponse.component:type_name -> services.componentscatalog.v1.Component
-	16, // 3: services.componentscatalog.v1.UpdateCustomComponentRequest.input_schema:type_name -> google.protobuf.Struct
-	16, // 4: services.componentscatalog.v1.UpdateCustomComponentRequest.template_data:type_name -> google.protobuf.Struct
+	21, // 3: services.componentscatalog.v1.UpdateCustomComponentRequest.input_schema:type_name -> google.protobuf.Struct
+	21, // 4: services.componentscatalog.v1.UpdateCustomComponentRequest.template_data:type_name -> google.protobuf.Struct
 	14, // 5: services.componentscatalog.v1.UpdateCustomComponentResponse.component:type_name -> services.componentscatalog.v1.Component
 	14, // 6: services.componentscatalog.v1.GetCustomComponentResponse.component:type_name -> services.componentscatalog.v1.Component
 	14, // 7: services.componentscatalog.v1.GetComponentResponse.component:type_name -> services.componentscatalog.v1.Component
 	15, // 8: services.componentscatalog.v1.GetCustomComponentsListResponse.components:type_name -> services.componentscatalog.v1.SlimComponent
 	15, // 9: services.componentscatalog.v1.GetComponentsListResponse.components:type_name -> services.componentscatalog.v1.SlimComponent
 	14, // 10: services.componentscatalog.v1.DeleteCustomComponentResponse.component:type_name -> services.componentscatalog.v1.Component
-	16, // 11: services.componentscatalog.v1.Component.input_schema:type_name -> google.protobuf.Struct
-	16, // 12: services.componentscatalog.v1.Component.template_data:type_name -> google.protobuf.Struct
-	17, // 13: services.componentscatalog.v1.Component.created_at:type_name -> google.protobuf.Timestamp
-	17, // 14: services.componentscatalog.v1.Component.updated_at:type_name -> google.protobuf.Timestamp
-	17, // 15: services.componentscatalog.v1.SlimComponent.created_at:type_name -> google.protobuf.Timestamp
-	17, // 16: services.componentscatalog.v1.SlimComponent.updated_at:type_name -> google.protobuf.Timestamp
-	17, // [17:17] is the sub-list for method output_type
-	17, // [17:17] is the sub-list for method input_type
-	17, // [17:17] is the sub-list for extension type_name
-	17, // [17:17] is the sub-list for extension extendee
-	0,  // [0:17] is the sub-list for field type_name
+	21, // 11: services.componentscatalog.v1.Component.input_schema:type_name -> google.protobuf.Struct
+	21, // 12: services.componentscatalog.v1.Component.template_data:type_name -> google.protobuf.Struct
+	22, // 13: services.componentscatalog.v1.Component.created_at:type_name -> google.protobuf.Timestamp
+	22, // 14: services.componentscatalog.v1.Component.updated_at:type_name -> google.protobuf.Timestamp
+	22, // 15: services.componentscatalog.v1.SlimComponent.created_at:type_name -> google.protobuf.Timestamp
+	22, // 16: services.componentscatalog.v1.SlimComponent.updated_at:type_name -> google.protobuf.Timestamp
+	19, // 17: services.componentscatalog.v1.GenerateNativeCustomComponentRequest.template:type_name -> services.componentscatalog.v1.NativeCustomComponentPayload
+	18, // [18:18] is the sub-list for method output_type
+	18, // [18:18] is the sub-list for method input_type
+	18, // [18:18] is the sub-list for extension type_name
+	18, // [18:18] is the sub-list for extension extendee
+	0,  // [0:18] is the sub-list for field type_name
 }
 
 func init() { file_services_componentscatalog_v1_types_proto_init() }
@@ -1119,13 +1469,17 @@ func file_services_componentscatalog_v1_types_proto_init() {
 	file_services_componentscatalog_v1_types_proto_msgTypes[5].OneofWrappers = []any{}
 	file_services_componentscatalog_v1_types_proto_msgTypes[7].OneofWrappers = []any{}
 	file_services_componentscatalog_v1_types_proto_msgTypes[13].OneofWrappers = []any{}
+	file_services_componentscatalog_v1_types_proto_msgTypes[18].OneofWrappers = []any{
+		(*GenerateNativeCustomComponentRequest_ComponentKey)(nil),
+		(*GenerateNativeCustomComponentRequest_Template)(nil),
+	}
 	type x struct{}
 	out := protoimpl.TypeBuilder{
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_services_componentscatalog_v1_types_proto_rawDesc), len(file_services_componentscatalog_v1_types_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   16,
+			NumMessages:   21,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

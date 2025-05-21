@@ -206,3 +206,43 @@ func DeleteCustomComponent(ctx context.Context, generalParams api.GeneralParams,
 	}
 	return response, err
 }
+
+// Do a remote call for `services.componentscatalog.v1.ComponentsCatalogService@SuggestCustomComponent(v1.SuggestCustomComponentRequest) -> v1.SuggestCustomComponentResponse`
+// This method requires a `api.GeneralParams` argument
+func SuggestCustomComponent(ctx context.Context, generalParams api.GeneralParams, req *v1.SuggestCustomComponentRequest) (*v1.SuggestCustomComponentResponse, error) {
+	jsonReq, _ := protojson.Marshal(req)
+	log.Debug("PROCESSING UNARY GRPC METHOD: services.componentscatalog.v1.ComponentsCatalogService@SuggestCustomComponent(v1.SuggestCustomComponentRequest) -> v1.SuggestCustomComponentResponse")
+	log.Debugf("UNARY GRPC REQUEST: v1.SuggestCustomComponentRequest -> %s", string(jsonReq))
+	var response *v1.SuggestCustomComponentResponse
+	rpcRequest, err := api.NewRequest(generalParams, req)
+	if err != nil {
+		return response, err
+	}
+	rpcResponse, err := GetComponentsCatalogServiceClient().SuggestCustomComponent(ctx, rpcRequest)
+	if rpcResponse != nil {
+		response = rpcResponse.Msg
+		jsonRes, _ := protojson.Marshal(response)
+		log.Debugf("UNARY GRPC RESPONSE: v1.SuggestCustomComponentResponse -> %s", string(jsonRes))
+	}
+	return response, err
+}
+
+// Do a remote call for `services.componentscatalog.v1.ComponentsCatalogService@GenerateNativeCustomComponent(v1.GenerateNativeCustomComponentRequest) -> v1.GenerateNativeCustomComponentResponse`
+// This method requires a `api.GeneralParams` argument
+func GenerateNativeCustomComponent(ctx context.Context, generalParams api.GeneralParams, req *v1.GenerateNativeCustomComponentRequest) (*v1.GenerateNativeCustomComponentResponse, error) {
+	jsonReq, _ := protojson.Marshal(req)
+	log.Debug("PROCESSING UNARY GRPC METHOD: services.componentscatalog.v1.ComponentsCatalogService@GenerateNativeCustomComponent(v1.GenerateNativeCustomComponentRequest) -> v1.GenerateNativeCustomComponentResponse")
+	log.Debugf("UNARY GRPC REQUEST: v1.GenerateNativeCustomComponentRequest -> %s", string(jsonReq))
+	var response *v1.GenerateNativeCustomComponentResponse
+	rpcRequest, err := api.NewRequest(generalParams, req)
+	if err != nil {
+		return response, err
+	}
+	rpcResponse, err := GetComponentsCatalogServiceClient().GenerateNativeCustomComponent(ctx, rpcRequest)
+	if rpcResponse != nil {
+		response = rpcResponse.Msg
+		jsonRes, _ := protojson.Marshal(response)
+		log.Debugf("UNARY GRPC RESPONSE: v1.GenerateNativeCustomComponentResponse -> %s", string(jsonRes))
+	}
+	return response, err
+}

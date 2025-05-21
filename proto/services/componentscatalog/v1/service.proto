@@ -57,4 +57,22 @@ service ComponentsCatalogService {
       body: "*"
     };
   }
+  rpc SuggestCustomComponent(SuggestCustomComponentRequest) returns (SuggestCustomComponentResponse) {
+    option (google.api.http) = {
+      post: "/api/components/custom/v1/suggest"
+      body: "*"
+    };
+  }
+  rpc GenerateNativeCustomComponent(GenerateNativeCustomComponentRequest) returns (GenerateNativeCustomComponentResponse) {
+    option (google.api.http) = {
+      get: "/api/components/custom/v1/generate_native/{component_key=**}"
+      body: "*"
+      additional_bindings: [
+        {
+          post: "/api/components/custom/v1/generate_native"
+          body: "*"
+        }
+      ]
+    };
+  }
 }

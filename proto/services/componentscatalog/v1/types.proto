@@ -100,3 +100,34 @@ message SlimComponent {
   google.protobuf.Timestamp updated_at = 7;
   bool is_custom = 8;
 }
+
+message SuggestCustomComponentRequest {
+  string organization_id = 1 [(buf.validate.field).required = true];
+  string requirement = 2;
+}
+
+message SuggestCustomComponentResponse {
+  string html = 1;
+  string css = 2;
+  string considerations = 3;
+}
+
+message GenerateNativeCustomComponentRequest {
+  string organization_id = 1 [(buf.validate.field).required = true];
+  oneof payload {
+    string component_key = 2;
+    NativeCustomComponentPayload template = 3;
+  }
+}
+
+message NativeCustomComponentPayload {
+  string html = 1;
+  string css = 2;
+  string input_schema = 3;
+}
+
+message GenerateNativeCustomComponentResponse {
+  string kotlin_source = 1;
+  string swift_source = 2;
+  string considerations = 3;
+}

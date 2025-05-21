@@ -2,11 +2,13 @@ package componentscatalogv1handler
 
 import (
 	"context"
+	_ "embed"
 	"encoding/json"
 	"fmt"
-	"log"
+	"regexp"
 	"slices"
 	"strings"
+	"time"
 
 	"bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs"
 	"bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components"
@@ -17,6 +19,7 @@ import (
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/api"
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages"
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages/engine/componentinput"
+	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/genai"
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/modules"
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/modules/actions"
 	"bitbucket.org/bakingthecookie/sdui-iam-api-go/client"
@@ -190,7 +193,6 @@ func (h *handlerImpl) GetComponentsList(ctx context.Context, req *connect.Reques
 	if err != nil {
 		return nil, err
 	}
-	log.Println(baseComponentsKeys)
 	componentsMap, _ := components.Repository.GetComponents(ctx, baseComponentsKeys)
 	for _, key := range baseComponentsKeys {
 		if v, ok := componentsMap[key]; ok && v.Options.Editor.Visible {
@@ -310,6 +312,128 @@ func (h *handlerImpl) UpdateCustomComponent(ctx context.Context, req *connect.Re
 	}
 	response := &componentscatalogv1.UpdateCustomComponentResponse{
 		Component: component.ToProtoMessage(false),
+	}
+	return connect.NewResponse(response), nil
+}
+
+//go:embed prompts/export_component.txt
+var generateComponentPrompt string
+
+//go:embed prompts/suggest_component.txt
+var suggestComponentPrompt string
+
+const (
+	defaultModelName = "gemini-2.5-flash-preview-05-20" // O "gemini-1.5-pro-latest" para mejor inferencia
+)
+
+func (h *handlerImpl) GenerateNativeCustomComponent(ctx context.Context, req *connect.Request[componentscatalogv1.GenerateNativeCustomComponentRequest]) (*connect.Response[componentscatalogv1.GenerateNativeCustomComponentResponse], error) {
+	// Validate request
+	if err := protovalidate.Validate(req.Msg); err != nil {
+		return nil, connect.NewError(connect.CodeInvalidArgument, err)
+	}
+	generalParams, err := api.GeneralParamsFromConnectRequest(req)
+	if err != nil {
+		return nil, err
+	}
+	orgId := req.Msg.GetOrganizationId()
+	if err := iam.CheckAction(generalParams, orgId, modules.ModuleKeys.CustomComponents, actions.CustomComponents.Create, actions.CustomComponents.Update); err != nil {
+		return nil, err
+	}
+	key := strings.TrimPrefix(req.Msg.GetComponentKey(), catalogs.CustomComponentsKeyPrefix)
+	template := repositoryv1.CustomComponentTemplate{
+		HTMLCode: req.Msg.GetTemplate().GetHtml(),
+		CSSCode:  req.Msg.GetTemplate().GetCss(),
+	}
+	if key != "" {
+		repo := repositoryv1.NewSQLCustomComponentsRepository(database.Instance())
+		component, err := repo.GetCustomComponent(orgId, key)
+		if err != nil {
+			return nil, err
+		}
+		if component == nil {
+			err := api.UpdateResponseInfoErrorMessage(fmt.Errorf(`component "%s" not found`, key), req.Header())
+			return nil, connect.NewError(connect.CodeNotFound, err)
+		}
+		template = component.TemplateData
+	}
+
+	client, err := genai.NewGenAIClient(defaultModelName)
+	if err != nil {
+		return nil, err
+	}
+
+	if template.CSSCode == "" {
+		template.CSSCode = "N/A - No se proporcionó archivo CSS. El modelo debe basarse en las clases de Tailwind del HTML si existen."
+	}
+
+	lang := "inglés"
+	if generalParams.Lang == "es" {
+		lang = "español"
+	}
+
+	fullPrompt := strings.Replace(generateComponentPrompt, "{{USER_HTML}}", template.HTMLCode, 1)
+	fullPrompt = strings.Replace(fullPrompt, "{{USER_CSS}}", template.CSSCode, 1)
+	fullPrompt = strings.ReplaceAll(fullPrompt, "{{LANGUAGE}}", lang)
+
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+	defer cancel()
+
+	rawGeneratedOutput, err := client.GenerateTextContent(ctx, fullPrompt)
+	if err != nil {
+		return nil, err
+	}
+
+	kotlinCode, tempOutput := genai.ExtractTextContent(rawGeneratedOutput, "--- KOTLIN CODE START ---", "--- KOTLIN CODE END ---")
+	swiftCode, explanations := genai.ExtractTextContent(tempOutput, "--- SWIFT CODE START ---", "--- SWIFT CODE END ---")
+
+	explanations = strings.TrimSpace(regexp.MustCompile(`\n{3,}`).ReplaceAllString(explanations, "\n\n"))
+
+	response := &componentscatalogv1.GenerateNativeCustomComponentResponse{
+		KotlinSource:   kotlinCode,
+		SwiftSource:    swiftCode,
+		Considerations: explanations,
+	}
+	return connect.NewResponse(response), nil
+}
+
+func (h *handlerImpl) SuggestCustomComponent(ctx context.Context, req *connect.Request[componentscatalogv1.SuggestCustomComponentRequest]) (*connect.Response[componentscatalogv1.SuggestCustomComponentResponse], error) {
+	// Validate request
+	if err := protovalidate.Validate(req.Msg); err != nil {
+		return nil, connect.NewError(connect.CodeInvalidArgument, err)
+	}
+	generalParams, err := api.GeneralParamsFromConnectRequest(req)
+	if err != nil {
+		return nil, err
+	}
+	orgId := req.Msg.GetOrganizationId()
+	if err := iam.CheckAction(generalParams, orgId, modules.ModuleKeys.CustomComponents, actions.CustomComponents.Create, actions.CustomComponents.Update); err != nil {
+		return nil, err
+	}
+
+	client, err := genai.NewGenAIClient(defaultModelName)
+	if err != nil {
+		return nil, err
+	}
+
+	fullPrompt := strings.Replace(suggestComponentPrompt, "{{USER_REQUIREMENT}}", req.Msg.GetRequirement(), 1)
+
+	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
+	defer cancel()
+
+	rawGeneratedOutput, err := client.GenerateTextContent(ctx, fullPrompt)
+	if err != nil {
+		return nil, err
+	}
+
+	htmlCode, tempOutput := genai.ExtractTextContent(rawGeneratedOutput, "--- HTML_COMPONENT_START ---", "--- HTML_COMPONENT_END ---")
+	cssCode, explanations := genai.ExtractTextContent(tempOutput, "--- CUSTOM_CSS_START ---", "--- CUSTOM_CSS_END ---")
+
+	explanations = strings.TrimSpace(regexp.MustCompile(`\n{3,}`).ReplaceAllString(explanations, "\n\n"))
+
+	response := &componentscatalogv1.SuggestCustomComponentResponse{
+		Html:           htmlCode,
+		Css:            cssCode,
+		Considerations: explanations,
 	}
 	return connect.NewResponse(response), nil
 }

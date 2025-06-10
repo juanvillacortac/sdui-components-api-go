@@ -1,10 +1,32 @@
 package button
 
-import "bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages"
+import (
+	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages"
+)
 
 type ButtonTemplate struct {
-	Text string `json:"text" yaml:"text"`
-	Type string `json:"type" yaml:"type"`
+	Action *struct {
+		Destination *string `json:"destination,omitempty"`
+		Endpoint    *string `json:"endpoint,omitempty"`
+		Message     *string `json:"message,omitempty"`
+		Title       *string `json:"title,omitempty"`
+		Type        string  `json:"type"`
+	} `json:"action,omitempty"`
+	AlwaysActive           bool    `json:"alwaysActive"`
+	BorderColor            *string `json:"borderColor,omitempty"`
+	DisableBackgroundColor string  `json:"disableBackgroundColor"`
+	EnableBackgroundColor  string  `json:"enableBackgroundColor"`
+	ID                     string  `json:"id"`
+	Title                  struct {
+		Meta struct {
+			Text          string `json:"text"`
+			TextAlignment string `json:"textAlignment"`
+			TextColor     string `json:"textColor"`
+			TextSize      int    `json:"textSize"`
+			WeightFont    string `json:"weightFont"`
+		} `json:"meta"`
+	} `json:"title"`
+	Type string `json:"type"`
 }
 
 func (button ButtonTemplate) ToMap() map[string]any {

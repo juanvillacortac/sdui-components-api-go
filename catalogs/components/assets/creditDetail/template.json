@@ -1,0 +1,131 @@
+{
+  ">labelIconList?": [],
+  "checked": true,
+  "collection": [
+    [
+      {
+        "description": {
+          "meta": {
+            "text": "36 meses",
+            "textAlignment": "center",
+            "textColor": "#003865",
+            "textSize": 16,
+            "weightFont": "bold"
+          }
+        },
+        "title": {
+          "meta": {
+            "text": "Plazo",
+            "textAlignment": "center",
+            "textColor": "#373939",
+            "textSize": 16,
+            "weightFont": "regular"
+          }
+        }
+      },
+      {
+        "description": {
+          "meta": {
+            "text": "Q2,604.21",
+            "textAlignment": "center",
+            "textColor": "#003865",
+            "textSize": 16,
+            "weightFont": "bold"
+          }
+        },
+        "title": {
+          "meta": {
+            "text": "Cuota",
+            "textAlignment": "center",
+            "textColor": "#373939",
+            "textSize": 16,
+            "weightFont": "regular"
+          }
+        }
+      }
+    ]
+  ],
+  "type": "summaryQuotation",
+  "id": "summaryQuotation",
+  "idSummary": 1,
+  "showRadioButton": true,
+  "header": {
+    "amount": {
+      "meta": {
+        "text": "Q 50,000.00",
+        "textAlignment": "center",
+        "textColor": "#003865",
+        "textSize": 28,
+        "weightFont": "bold"
+      }
+    },
+    "options": {
+      "download": {
+        "action": "download_quotation",
+        "icon": "https://media.corporacionbi.com/Imagenes/root/ConsumerCredit/descargar.png",
+        "url?": ""
+      },
+      "share": {
+        "action": "share_quotation",
+        "icon": "https://media.corporacionbi.com/Imagenes/root/ConsumerCredit/correo.png",
+        "url?": ""
+      }
+    },
+    "status": {
+      "color": "#BBF7DC",
+      "dotColor": "#41BB72",
+      "text": "Aprobada"
+    },
+    "title": {
+      "meta": {
+        "text": "Tu cotización",
+        "textAlignment": "center",
+        "textColor": "#00C1D4",
+        "textSize": 16,
+        "weightFont": "bold"
+      }
+    }
+  },
+  ">summary?": [
+    {
+      "summaryLine": {
+        "title": {
+          "meta": {
+            "text": "Desglose de gastos",
+            "textSize": 10,
+            "weightFont": "bold",
+            "textAlignment": "center",
+            "textColor": "#000000"
+          }
+        },
+        "bottomSheet?": {}
+      }
+    },
+    {
+      "summaryLine": {
+        "title": {
+          "meta": {
+            "text": "Intereses anticipados",
+            "textSize": 10,
+            "weightFont": "normal",
+            "textAlignment": "center",
+            "textColor": "#000000"
+          }
+        },
+        "description?": {
+          "meta": {
+            "text": "Q 250.00",
+            "textSize": 10,
+            "weightFont": "normal",
+            "textAlignment": "center",
+            "textColor": "#000000"
+          }
+        },
+        "separator?": {
+          "height": 5,
+          "foregroundColor": "#007AFF"
+        }
+      }
+    }
+  ]
+}

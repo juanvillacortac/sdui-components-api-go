@@ -1,0 +1,9 @@
+{
+  "id": "statusChip",
+  "status": {
+    "color": "#34C759",
+    "dotColor": "#418872",
+    "text": "Aprobada"
+  },
+  "type": "statusChip"
+}

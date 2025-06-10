@@ -1,0 +1,85 @@
+{
+  ">singleValidation?": [
+    {
+      "id": "errorRegex",
+      "regexInline": "^([a-zA-Z0-9 ]+)$",
+      "text": "$parse:locales.yaml?.errorRegex.(lang)"
+    },
+    {
+      "id": "emptyError",
+      "text": "$parse:locales.yaml?.emptyError.(lang)"
+    }
+  ],
+  "autocapitalizationType?": "none",
+  "errorLabel": {
+    "meta": {
+      "textColor": "#F13852",
+      "textSize": 12,
+      "weightFont": "regular"
+    }
+  },
+  "id": "interactiveTextField",
+  "isEnable": true,
+  "keyboardType": "ALPHA",
+  "customBorderColor?": "#B2C3D2",
+  "maxLength": 50,
+  "minLength": 5,
+  "multipleValidation?": [
+    {
+      "id": "errorMaxLength",
+      "regexInline": "[a-zA-Z0-9_-]",
+      "text": "$parse:locales.yaml?.errorMaxLength.(lang)"
+    },
+    {
+      "id": "errorMinLength",
+      "text": "$parse:locales.yaml?.errorMinLength.(lang)"
+    }
+  ],
+  "regex": "^([a-zA-Z0-9 ]+)$",
+  "required": true,
+  "textField": {
+    "meta": {
+      "text": "",
+      "textColor": "#003865",
+      "textSize": 16,
+      "weightFont": "bold"
+    },
+    "placeHolder": {
+      "meta": {
+        "text": "",
+        "textColor": "#829DB4",
+        "textSize": 16,
+        "weightFont": "regular"
+      }
+    }
+  },
+  "title": {
+    "meta": {
+      "text": "",
+      "textColor": "#003865",
+      "textSize": 14,
+      "weightFont": "regular",
+      "textAlignment?": "left"
+    }
+  },
+  ">subtitle?": {
+    "meta": {
+      "text": "",
+      "textSize": 10,
+      "weightFont": "regular",
+      "textColor": "#c6c6c6",
+      "textAlignment?": "left"
+    }
+  },
+  ">helpIcon?": {
+    "subtitleInfo": {
+      "meta": {
+        "text": "",
+        "textSize": 10,
+        "weightFont": "regular",
+        "textColor": "#c6c6c6"
+      }
+    }
+  },
+  "type": "interactiveTextField"
+}

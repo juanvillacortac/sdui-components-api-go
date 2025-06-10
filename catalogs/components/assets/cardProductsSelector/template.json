@@ -1,0 +1,146 @@
+{
+  "id": "cardProductsSelector",
+  "productItems?": [
+    {
+      "bodyDescription": {
+        "meta": {
+          "text": "Por Q.15.00 tienes Bi Móvil y Tarjeta de Débito",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "bodySubtitle": {
+        "meta": {
+          "text": "Quetzales GTQ",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "bodyTitle": {
+        "meta": {
+          "text": "Cuenta de Monetaria",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "headerSubtitle": {
+        "meta": {
+          "text": "Presiona para añadir",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "headerSubtitleSelected": {
+        "meta": {
+          "text": "Presiona para quitar",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "headerTitle": {
+        "meta": {
+          "text": "¿Te interesa esta cuenta?",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "headerTitleSelected": {
+        "meta": {
+          "text": "¡Cuenta añadida!",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "icon": {
+        "meta": {
+          "icon": "http://icon.com"
+        }
+      },
+      "id": "monetaryAccount",
+      "informativeHeadband": {
+        "content": {
+          "labelList": {
+            "labels": [
+              {
+                "id": "label",
+                "label": {
+                  "meta": {
+                    "text": "Activación inmediata",
+                    "textAlignment": "center",
+                    "textColor": "#000000",
+                    "textSize": 10,
+                    "weightFont": "bold"
+                  }
+                },
+                "type": "label"
+              },
+              {
+                "id": "label",
+                "label": {
+                  "meta": {
+                    "text": "Cobra tus remesas facilmente",
+                    "textAlignment": "center",
+                    "textColor": "#000000",
+                    "textSize": 10,
+                    "weightFont": "bold"
+                  }
+                },
+                "type": "label"
+              }
+            ],
+            "symbol": "•",
+            "symbolColor": "#000000"
+          },
+          "subtitle": {
+            "meta": {
+              "text": "Beneficios de cuenta Monetaria y de Ahorro",
+              "textAlignment": "left",
+              "textColor": "#c6c6c6",
+              "textSize": 10,
+              "weightFont": "regular"
+            }
+          },
+          "title": {
+            "meta": {
+              "text": "Cuenta en Quetzales",
+              "textAlignment": "left",
+              "textColor": "#c6c6c6",
+              "textSize": 10,
+              "weightFont": "regular"
+            }
+          }
+        },
+        "icon": {
+          "meta": {
+            "icon": "http://icon.com"
+          }
+        },
+        "label": {
+          "meta": {
+            "text": "Presiona para conocer más beneficios",
+            "textAlignment": "left",
+            "textColor": "#c6c6c6",
+            "textSize": 10,
+            "weightFont": "regular"
+          }
+        }
+      },
+      "isSelected": true
+    }
+  ],
+  "type": "cardProductsSelector"
+}

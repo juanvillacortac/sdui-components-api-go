@@ -1,0 +1,30 @@
+{
+  "bottomSheet?": {},
+  "id": "radioButtonGroup",
+  "options": [
+    {
+      "id": "tigoOption",
+      "label": {
+        "meta": {
+          "text": "",
+          "textAlignment": "left",
+          "textColor": "#00C1D4",
+          "textSize": 14,
+          "weightFont": "regular"
+        }
+      }
+    }
+  ],
+  "required": true,
+  "selectedValue?": "",
+  "title": {
+    "meta": {
+      "text": "Radio button text",
+      "textAlignment": "left",
+      "textColor": "#003865",
+      "textSize": 14,
+      "weightFont": "regular"
+    }
+  },
+  "type": "radioButtonGroup"
+}

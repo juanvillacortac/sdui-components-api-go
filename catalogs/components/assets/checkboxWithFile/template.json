@@ -1,0 +1,21 @@
+{
+  "type": "checkboxWithFile",
+  "id": "termsAndConditionsCheckboxWithFile",
+  "required": true,
+  "titleWithFile": {
+    "meta": {
+      "text": "He leído y acepto los términos y condiciones de mi solicitud de crédito y firma digital.",
+      "textSize": 10,
+      "weightFont": "bold",
+      "textAlignment": "center",
+      "textColor": "#000000",
+      "linkText": "términos y condiciones",
+      "linkColor": "#1D9AFF",
+      "base64PdfFile": "mcfmkekjckcjkcmcle",
+      "fileName": "Términos y condiciones"
+    }
+  },
+  "selectedValue": true,
+  "defaultValue": false,
+  "isEnabled": true
+}

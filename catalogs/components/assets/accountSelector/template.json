@@ -1,0 +1,58 @@
+{
+  "type": "accountSelector",
+  "id": "accountSelector",
+  "required": true,
+  "title": {
+    "meta": {
+      "text": "Debitar de",
+      "textSize": 10,
+      "weightFont": "regular",
+      "textAlignment": "center",
+      "textColor": "#c6c6c6"
+    }
+  },
+  "accountPicker": {
+    "id": "accountPickerId",
+    "title": {
+      "meta": {
+        "text": "Cuenta a debitar",
+        "textSize": 10,
+        "weightFont": "bold",
+        "textAlignment": "center",
+        "textColor": "#000000"
+      }
+    },
+    "subTitle": {
+      "meta": {
+        "text": "Selecciona una cuenta",
+        "textSize": 10,
+        "weightFont": "bold",
+        "textAlignment": "center",
+        "textColor": "#000000"
+      }
+    },
+    "leftIcon": {
+      "icon": {
+        "defaultTintColor": "#BBF7DC",
+        "inactiveTintColor": "",
+        "activeTintColor": "",
+        "defaultIcon": "http://icon.com",
+        "inactiveIcon": "",
+        "activeIcon": ""
+      }
+    },
+    "rightIcon": {
+      "icon": {
+        "defaultTintColor": "#BBF7DC",
+        "inactiveTintColor": "",
+        "activeTintColor": "",
+        "defaultIcon": "http://icon.com",
+        "inactiveIcon": "",
+        "activeIcon": ""
+      }
+    },
+    "accounts": [],
+    "selectedValue": {}
+  },
+  "bottomSheet": {}
+}

@@ -41,7 +41,7 @@ func (c *componentsRepoImpl) GetComponents(ctx context.Context, keys []string) (
 		}
 	}
 
-	baseComponents, err := c.GetComponents(ctx, baseComponentsKeys)
+	baseComponents, err := c.baseRepo.GetComponents(ctx, baseComponentsKeys)
 	if err != nil {
 		return nil, err
 	}

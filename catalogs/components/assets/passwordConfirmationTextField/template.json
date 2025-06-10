@@ -1,0 +1,181 @@
+{
+  "type": "passwordConfirmationTextField",
+  "id": "passwordConfirmationTextField",
+  "required": true,
+  "passwordTextField": {
+    "type": "passwordTextField",
+    "id": "password",
+    "required": true,
+    "passwordField": {
+      "required": true,
+      "isEnable": true,
+      "customBorderColor?": "#000000",
+      "title": {
+        "meta": {
+          "text": "Nueva contraseña",
+          "textSize": 12,
+          "weightFont": "regular",
+          "textColor": "#003865"
+        }
+      },
+      "textField": {
+        "meta": {
+          "text": "",
+          "textSize": 12,
+          "weightFont": "regular",
+          "textColor": "#000000"
+        },
+        "placeHolder": {
+          "meta": {
+            "text": "Contraseña",
+            "textSize": 12,
+            "weightFont": "regular",
+            "textColor": "#c6c6c6"
+          }
+        }
+      },
+      "errorLabel": {
+        "meta": {
+          "text": "",
+          "textSize": 12,
+          "weightFont": "regular",
+          "textColor": "#8E1B24"
+        }
+      },
+      "iconRight": {
+        "meta": {
+          "icon": "http://icon.com"
+        }
+      },
+      "singleValidation": [
+        {
+          "id": "errorLongitud",
+          "text": "Mínimo 8 caracteres"
+        },
+        {
+          "id": "errorLongitud",
+          "text": "Máximo 30 caracteres"
+        },
+        {
+          "id": "errorRegex",
+          "text": "Revisa tu información en este campo.",
+          "regexInline": "^(?=[^A-Z]*$)(?=[^a-z]*$)[^@#$%;:?!.]*$"
+        },
+        {
+          "id": "emptyError",
+          "text": "No olvides llenar este campo."
+        }
+      ],
+      "multipleValidation": [
+        {
+          "id": "errorLongitud",
+          "text": "Mínimo 8 caracteres"
+        },
+        {
+          "id": "errorLongitud",
+          "text": "Máximo 30 caracteres"
+        },
+        {
+          "id": "errorRegex",
+          "text": "Revisa tu información en este campo.",
+          "regexInline": "^(?=[^A-Z]*$)(?=[^a-z]*$)[^@#$%;:?!.]*$"
+        }
+      ],
+      "minLength": 8,
+      "maxLength": 30,
+      "keyboardType": "PASSWORD"
+    }
+  },
+  "confirmationPasswordTextField": {
+    "type": "passwordTextField",
+    "id": "confirmationPassword",
+    "required": true,
+    "informativeLabel": {
+      "meta": {
+        "text": "*Tu nueva contraseña debe incluir mínimo 8 caracteres, una letra mayúscula y símbolos como @ # $ % ; : ? ! etc.",
+        "textSize": 10,
+        "weightFont": "regular",
+        "textColor": "#003865"
+      }
+    },
+    "passwordField": {
+      "required": true,
+      "isEnable": true,
+      "customBorderColor?": "#000000",
+      "title": {
+        "meta": {
+          "text": "Confirmar contraseña",
+          "textSize": 12,
+          "weightFont": "regular",
+          "textColor": "#003865"
+        }
+      },
+      "textField": {
+        "meta": {
+          "text": "",
+          "textSize": 12,
+          "weightFont": "regular",
+          "textColor": "#000000"
+        },
+        "placeHolder": {
+          "meta": {
+            "text": "Contraseña",
+            "textSize": 12,
+            "weightFont": "regular",
+            "textColor": "#c6c6c6"
+          }
+        }
+      },
+      "errorLabel": {
+        "meta": {
+          "text": "",
+          "textSize": 12,
+          "weightFont": "regular",
+          "textColor": "#8E1B24"
+        }
+      },
+      "iconRight": {
+        "meta": {
+          "icon": "http://icon.com"
+        }
+      },
+      "singleValidation": [
+        {
+          "id": "errorLongitud",
+          "text": "Mínimo 8 caracteres"
+        },
+        {
+          "id": "errorLongitud",
+          "text": "Máximo 30 caracteres"
+        },
+        {
+          "id": "errorRegex",
+          "text": "Revisa tu información en este campo.",
+          "regexInline": "^(?=[^A-Z]*$)(?=[^a-z]*$)[^@#$%;:?!.]*$"
+        },
+        {
+          "id": "emptyError",
+          "text": "No olvides llenar este campo."
+        }
+      ],
+      "multipleValidation": [
+        {
+          "id": "errorLongitud",
+          "text": "Mínimo 8 caracteres"
+        },
+        {
+          "id": "errorLongitud",
+          "text": "Máximo 30 caracteres"
+        },
+        {
+          "id": "errorRegex",
+          "text": "Revisa tu información en este campo.",
+          "regexInline": "^(?=[^A-Z]*$)(?=[^a-z]*$)[^@#$%;:?!.]*$"
+        }
+      ],
+      "minLength": 8,
+      "maxLength": 30,
+      "keyboardType": "PASSWORD"
+    }
+  }
+}

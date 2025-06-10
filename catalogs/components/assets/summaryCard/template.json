@@ -1,0 +1,24 @@
+{
+  "id": "summaryCard",
+  "type": "summaryCard",
+  "summaryCard": {
+    "title": {},
+    "summary": {
+      "account": {
+        "icon": {
+          "meta": {
+            "icon": ""
+          }
+        },
+        "title": {},
+        "accountName": {},
+        "accountDetail": {}
+      },
+      "content": []
+    },
+    "footer": {
+      "title": {},
+      "description": {}
+    }
+  }
+}

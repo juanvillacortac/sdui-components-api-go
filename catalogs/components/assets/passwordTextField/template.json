@@ -1,0 +1,75 @@
+{
+  "type": "passwordTextField",
+  "id": "password",
+  "required": true,
+  "isEnable": true,
+  "customBorderColor?": "#000000",
+  "title": {
+    "meta": {
+      "text": "Nueva contraseña",
+      "textSize": 14,
+      "weightFont": "regular",
+      "textColor": "#c6c6c6"
+    }
+  },
+  "textField": {
+    "meta": {
+      "text": "",
+      "textSize": 16,
+      "weightFont": "bold",
+      "textColor": "#003865"
+    },
+    "placeHolder": {
+      "meta": {
+        "text": "Contraseña",
+        "textSize": 16,
+        "weightFont": "regular",
+        "textColor": "#8CA5BA"
+      }
+    }
+  },
+  "errorLabel": {
+    "meta": {
+      "textColor": "#F13852",
+      "textSize": 12,
+      "weightFont": "regular"
+    }
+  },
+  "informativeLabel": {
+    "meta": {
+      "text": "*Tu nueva contraseña debe incluir mínimo 8 caracteres",
+      "textSize": 14,
+      "weightFont": "regular",
+      "textColor": "#c6c6c6"
+    }
+  },
+  "rightIcon": {
+    "meta": {
+      "icon": ""
+    }
+  },
+  "singleValidation": [
+    {
+      "id": "errorRegex",
+      "text": "Revisa tu información en este campo.",
+      "regexInline": "[a-zA-Z0-9[:punct:]]"
+    },
+    {
+      "id": "emptyError",
+      "text": "No olvides llenar este campo."
+    }
+  ],
+  "multipleValidation": [
+    {
+      "id": "errorLongitud",
+      "text": "Más de 5 caracteres"
+    },
+    {
+      "id": "errorLongitud",
+      "text": "Menos de 10 caracteres"
+    }
+  ],
+  "minLength": 5,
+  "maxLength": 50,
+  "keyboardType": "PASSWORD"
+}

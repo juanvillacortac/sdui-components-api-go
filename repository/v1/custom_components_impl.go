@@ -160,22 +160,36 @@ func (r *SQLCustomComponentsRepository) ListCustomComponentsByOrganization(orgId
 
 // UpdateCustomComponent
 func (r *SQLCustomComponentsRepository) UpdateCustomComponent(orgId string, data UpdateCustomComponentData) (*CustomComponent, error) {
-	inputDataJSON, err := json.Marshal(data.InputData)
-	if err != nil {
-		return nil, err
-	}
-	templateDataJSON, err := json.Marshal(data.TemplateData)
-	if err != nil {
-		return nil, err
+	setMap := map[string]any{
+		"updated_at": sq.Expr("NOW()"),
 	}
 
-	setMap := map[string]any{
-		"name":          data.Name,
-		"description":   data.Description,
-		"active":        data.Active,
-		"input_data":    inputDataJSON,
-		"template_data": templateDataJSON,
-		"updated_at":    sq.Expr("NOW()"),
+	if data.Name != nil {
+		setMap["name"] = *data.Name
+	}
+
+	if data.Description != nil {
+		setMap["description"] = *data.Description
+	}
+
+	if data.Active != nil {
+		setMap["active"] = *data.Active
+	}
+
+	if data.InputData != nil {
+		jsonData, err := json.Marshal(data.InputData)
+		if err != nil {
+			return nil, err
+		}
+		setMap["input_data"] = jsonData
+	}
+
+	if data.TemplateData != nil {
+		jsonData, err := json.Marshal(data.TemplateData)
+		if err != nil {
+			return nil, err
+		}
+		setMap["template_data"] = jsonData
 	}
 
 	query := dbpq.QueryBuilder().
@@ -190,7 +204,7 @@ func (r *SQLCustomComponentsRepository) UpdateCustomComponent(orgId string, data
 	component := &CustomComponent{}
 	var inputDataRaw, templateDataRaw json.RawMessage
 
-	err = query.RunWith(r.db).QueryRow().Scan(
+	if err := query.RunWith(r.db).QueryRow().Scan(
 		&component.OrganizationID,
 		&component.ComponentKey,
 		&component.Name,
@@ -200,9 +214,7 @@ func (r *SQLCustomComponentsRepository) UpdateCustomComponent(orgId string, data
 		&templateDataRaw,
 		&component.CreatedAt,
 		&component.UpdatedAt,
-	)
-
-	if err != nil {
+	); err != nil {
 		if err == sql.ErrNoRows {
 			return nil, nil // O un error específico de "no encontrado"
 		}

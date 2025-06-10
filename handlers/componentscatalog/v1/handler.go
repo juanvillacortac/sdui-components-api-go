@@ -2,6 +2,7 @@ package componentscatalogv1handler
 
 import (
 	"context"
+	"embed"
 	_ "embed"
 	"encoding/json"
 	"fmt"
@@ -17,9 +18,10 @@ import (
 	"bitbucket.org/bakingthecookie/sdui-components-api-go/proto/generated/services/componentscatalog/v1/componentscatalogv1connect"
 	repositoryv1 "bitbucket.org/bakingthecookie/sdui-components-api-go/repository/v1"
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/api"
+	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/config"
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages"
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages/engine/componentinput"
-	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/genai"
+	ai "bitbucket.org/bakingthecookie/sdui-core-go/pkg/genai"
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/modules"
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/modules/actions"
 	"bitbucket.org/bakingthecookie/sdui-iam-api-go/client"
@@ -286,25 +288,29 @@ func (h *handlerImpl) UpdateCustomComponent(ctx context.Context, req *connect.Re
 		return nil, err
 	}
 	repo := repositoryv1.NewSQLCustomComponentsRepository(database.Instance())
-	inputSchemaJson, err := req.Msg.InputSchema.MarshalJSON()
-	if err != nil {
-		return nil, err
-	}
-	templateDataJson, err := req.Msg.TemplateData.MarshalJSON()
-	if err != nil {
-		return nil, err
-	}
 	data := repositoryv1.UpdateCustomComponentData{
 		ComponentKey: strings.TrimPrefix(req.Msg.ComponentKey, catalogs.CustomComponentsKeyPrefix),
 		Name:         req.Msg.Name,
 		Description:  req.Msg.Description,
 		Active:       req.Msg.Active,
 	}
-	if err := json.Unmarshal(inputSchemaJson, &data.InputData); err != nil {
-		return nil, err
+	if req.Msg.InputSchema != nil {
+		dataJson, err := req.Msg.InputSchema.MarshalJSON()
+		if err != nil {
+			return nil, err
+		}
+		if err := json.Unmarshal(dataJson, &data.InputData); err != nil {
+			return nil, err
+		}
 	}
-	if err := json.Unmarshal(templateDataJson, &data.TemplateData); err != nil {
-		return nil, err
+	if req.Msg.TemplateData != nil {
+		dataJson, err := req.Msg.TemplateData.MarshalJSON()
+		if err != nil {
+			return nil, err
+		}
+		if err := json.Unmarshal(dataJson, &data.TemplateData); err != nil {
+			return nil, err
+		}
 	}
 	component, err := repo.UpdateCustomComponent(orgId, data)
 	if err != nil {
@@ -316,15 +322,8 @@ func (h *handlerImpl) UpdateCustomComponent(ctx context.Context, req *connect.Re
 	return connect.NewResponse(response), nil
 }
 
-//go:embed prompts/export_component.txt
-var generateComponentPrompt string
-
-//go:embed prompts/suggest_component.txt
-var suggestComponentPrompt string
-
-const (
-	defaultModelName = "gemini-2.5-flash-preview-05-20" // O "gemini-1.5-pro-latest" para mejor inferencia
-)
+//go:embed prompts
+var promptsFs embed.FS
 
 func (h *handlerImpl) GenerateNativeCustomComponent(ctx context.Context, req *connect.Request[componentscatalogv1.GenerateNativeCustomComponentRequest]) (*connect.Response[componentscatalogv1.GenerateNativeCustomComponentResponse], error) {
 	// Validate request
@@ -357,7 +356,7 @@ func (h *handlerImpl) GenerateNativeCustomComponent(ctx context.Context, req *co
 		template = component.TemplateData
 	}
 
-	client, err := genai.NewGenAIClient(defaultModelName)
+	client, err := ai.NewGenAIClient(config.GetString("genai.models.components"))
 	if err != nil {
 		return nil, err
 	}
@@ -371,26 +370,30 @@ func (h *handlerImpl) GenerateNativeCustomComponent(ctx context.Context, req *co
 		lang = "español"
 	}
 
-	fullPrompt := strings.Replace(generateComponentPrompt, "{{USER_HTML}}", template.HTMLCode, 1)
-	fullPrompt = strings.Replace(fullPrompt, "{{USER_CSS}}", template.CSSCode, 1)
-	fullPrompt = strings.ReplaceAll(fullPrompt, "{{LANGUAGE}}", lang)
-
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
 	defer cancel()
+
+	prompt, err := promptsFs.ReadFile(fmt.Sprintf("prompts/export/%s.txt", req.Msg.GetTarget()))
+	if err != nil {
+		api.UpdateResponseInfoMessage("Unknown platform", req.Header())
+		return nil, err
+	}
+
+	fullPrompt := strings.Replace(string(prompt), "{{USER_HTML}}", template.HTMLCode, 1)
+	fullPrompt = strings.Replace(fullPrompt, "{{USER_CSS}}", template.CSSCode, 1)
+	fullPrompt = strings.ReplaceAll(fullPrompt, "{{LANGUAGE}}", lang)
 
 	rawGeneratedOutput, err := client.GenerateTextContent(ctx, fullPrompt)
 	if err != nil {
 		return nil, err
 	}
 
-	kotlinCode, tempOutput := genai.ExtractTextContent(rawGeneratedOutput, "--- KOTLIN CODE START ---", "--- KOTLIN CODE END ---")
-	swiftCode, explanations := genai.ExtractTextContent(tempOutput, "--- SWIFT CODE START ---", "--- SWIFT CODE END ---")
+	code, explanations := ai.ExtractTextContent(rawGeneratedOutput, "--- CODE START ---", "--- CODE END ---")
 
 	explanations = strings.TrimSpace(regexp.MustCompile(`\n{3,}`).ReplaceAllString(explanations, "\n\n"))
 
 	response := &componentscatalogv1.GenerateNativeCustomComponentResponse{
-		KotlinSource:   kotlinCode,
-		SwiftSource:    swiftCode,
+		Source:         code,
 		Considerations: explanations,
 	}
 	return connect.NewResponse(response), nil
@@ -410,23 +413,32 @@ func (h *handlerImpl) SuggestCustomComponent(ctx context.Context, req *connect.R
 		return nil, err
 	}
 
-	client, err := genai.NewGenAIClient(defaultModelName)
+	client, err := ai.NewGenAIClient(config.GetString("genai.models.components"))
 	if err != nil {
 		return nil, err
 	}
 
-	fullPrompt := strings.Replace(suggestComponentPrompt, "{{USER_REQUIREMENT}}", req.Msg.GetRequirement(), 1)
+	prompt, err := promptsFs.ReadFile("prompts/suggest_component.txt")
+	if err != nil {
+		return nil, err
+	}
+
+	fullPrompt := strings.Replace(string(prompt), "{{USER_REQUIREMENT}}", req.Msg.GetRequirement(), 1)
 
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
 	defer cancel()
 
 	rawGeneratedOutput, err := client.GenerateTextContent(ctx, fullPrompt)
 	if err != nil {
-		return nil, err
+		return nil, api.UpdateResponseInfoErrorMessage(err, req.Header())
 	}
 
-	htmlCode, tempOutput := genai.ExtractTextContent(rawGeneratedOutput, "--- HTML_COMPONENT_START ---", "--- HTML_COMPONENT_END ---")
-	cssCode, explanations := genai.ExtractTextContent(tempOutput, "--- CUSTOM_CSS_START ---", "--- CUSTOM_CSS_END ---")
+	htmlCode, tempOutput := ai.ExtractTextContent(rawGeneratedOutput, "--- HTML_COMPONENT_START ---", "--- HTML_COMPONENT_END ---")
+	cssCode, explanations := ai.ExtractTextContent(tempOutput, "--- CUSTOM_CSS_START ---", "--- CUSTOM_CSS_END ---")
+
+	if strings.EqualFold(strings.TrimSpace(cssCode), "N/A") {
+		cssCode = ""
+	}
 
 	explanations = strings.TrimSpace(regexp.MustCompile(`\n{3,}`).ReplaceAllString(explanations, "\n\n"))
 

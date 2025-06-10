@@ -1,0 +1,148 @@
+{
+  "bottomSheet": {
+    "content": [
+      {
+        "description": {
+          "meta": {
+            "text": "Autorizo (amos) a los representantes legales, gerentes, mandatarios,funcionarios y/o empleados de BANCO INDUSTRIAL, S.A., y las demás empresas que forman parte del Grupo Financiero Corporación BI, para:",
+            "textAlignment": "left",
+            "textColor": "#373939",
+            "textSize": 16,
+            "weightFont": "regular"
+          }
+        }
+      },
+      {
+        "description": {
+          "meta": {
+            "text": "Que puedan corroborar la veracidad de toda la información, por cualquier medio legal, incluyendo la lectura del dispositivo incorporado en mi (nuestro) documento personal de identificación, autorización escrita que entrego (amos) en este acto, reconociéndome (nos) responsable (s) civil o penalmente en caso que se llegara a constatar que la información relacionada es falsa parcial o totalmente.",
+            "textAlignment": "left",
+            "textColor": "#373939",
+            "textSize": 16,
+            "weightFont": "regular"
+          }
+        },
+        "title": {
+          "meta": {
+            "text": "1. Veracidad.",
+            "textAlignment": "left",
+            "textColor": "#20626F",
+            "textSize": 16,
+            "weightFont": "bold"
+          }
+        }
+      },
+      {
+        "description": {
+          "meta": {
+            "text": "A que la información recopilada o proporcionada por entidades públicas o privadas y la generada de relaciones contractuales, crediticias o comerciales, sea reportada a centrales de riesgo o burós de crédito para ser tratada, almacenada o transferida.",
+            "textAlignment": "left",
+            "textColor": "#373939",
+            "textSize": 16,
+            "weightFont": "regular"
+          }
+        },
+        "title": {
+          "meta": {
+            "text": "2. Información recopilada.",
+            "textAlignment": "left",
+            "textColor": "#20626F",
+            "textSize": 16,
+            "weightFont": "bold"
+          }
+        }
+      },
+      {
+        "description": {
+          "meta": {
+            "text": "Autorizo (amos) expresamente a las centrales de riesgo y burós de crédito a recopilar, suministrar y comercializar información sobre mi persona.",
+            "textAlignment": "left",
+            "textColor": "#373939",
+            "textSize": 16,
+            "weightFont": "regular"
+          }
+        },
+        "title": {
+          "meta": {
+            "text": "3. Información sobre mi persona.",
+            "textAlignment": "left",
+            "textColor": "#20626F",
+            "textSize": 16,
+            "weightFont": "bold"
+          }
+        }
+      },
+      {
+        "description": {
+          "meta": {
+            "text": "Declaro(amos) que mi domicilio y lugar para recibir notificaciones es el que consigno(amos) oportunamente en los canales electrónicos, en el espacio correspondiente, y que además es una dirección verídica, existente y fidedigna.",
+            "textAlignment": "left",
+            "textColor": "#373939",
+            "textSize": 16,
+            "weightFont": "regular"
+          }
+        },
+        "title": {
+          "meta": {
+            "text": "4. Domicilio.",
+            "textAlignment": "left",
+            "textColor": "#20626F",
+            "textSize": 16,
+            "weightFont": "bold"
+          }
+        }
+      },
+      {
+        "description": {
+          "meta": {
+            "text": "Por su parte, BANCO INDUSTRIAL, S.A., se obliga a no hacer pública a terceros, toda aquella información que sea del tipo a que se refiere el artículo cincuenta y ocho (58) y al artículo sesenta y tres (63) de la Ley de Bancos y Grupos Financieros (Decreto 19-2002) de la República de Guatemala.",
+            "textAlignment": "left",
+            "textColor": "#373939",
+            "textSize": 16,
+            "weightFont": "regular"
+          }
+        }
+      },
+      {
+        "title": {
+          "meta": {
+            "text": "Ver más",
+            "textAlignment": "left",
+            "textColor": "#003865",
+            "textSize": 16,
+            "underline": true,
+            "url": "https://www.corporacionbi.com/gt/bancoindustrial/terminos-y-condiciones-solicitudes-de-credito-bel-app/",
+            "weightFont": "bold"
+          }
+        }
+      }
+    ],
+    "title": {
+      "meta": {
+        "text": "Términos y condiciones",
+        "textAlignment": "left",
+        "textColor": "#003865",
+        "textSize": 16,
+        "weightFont": "bold"
+      }
+    }
+  },
+  "defaultValue": false,
+  "id": "termsAndConditionsCheckboxWithLink",
+  "isEnabled": true,
+  "required": true,
+  "selectedValue": true,
+  "titleWithLink": {
+    "meta": {
+      "linkText": "términos y condiciones",
+      "text": "He leído y acepto los términos y condiciones de mi solicitud de crédito y firma digital.",
+      "textAlignment": "left",
+      "textColor": "#000000",
+      "textSize": 14,
+      "linkColor?": "",
+      "url": "",
+      "weightFont": "regular"
+    }
+  },
+  "type": "checkboxWithLink"
+}

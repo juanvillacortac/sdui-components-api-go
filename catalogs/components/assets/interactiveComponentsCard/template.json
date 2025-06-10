@@ -1,0 +1,64 @@
+{
+  "id": "interactiveComponentCard",
+  "type": "interactiveComponentCard",
+  "componentCard": {
+    "isCollapsed": true,
+    "title": {
+      "meta": {
+        "text": "Ingresos adicionales",
+        "textSize": 12,
+        "weightFont": "regular",
+        "textColor": "#c6c6c6",
+        "textAlignment": "left"
+      }
+    },
+    "subtitleCollapsed?": {
+      "meta": {
+        "text": "Si aplica, elige una o dos opciones",
+        "textSize": 10,
+        "weightFont": "regular",
+        "textColor": "#c6c6c6",
+        "textAlignment": "left"
+      }
+    },
+    "subtitleExpandable?": {
+      "meta": {
+        "text": "Presional el botón de ayuda para conocer más.",
+        "textSize": 10,
+        "weightFont": "regular",
+        "textColor": "#c6c6c6",
+        "textAlignment": "left"
+      }
+    },
+    "helpIcon?": {
+      "subtitleInfo": {
+        "meta": {
+          "text": "Si todos aquellos ingresos que obtiene...",
+          "textSize": 10,
+          "weightFont": "regular",
+          "textColor": "#c6c6c6",
+          "textAlignment": "left"
+        }
+      }
+    },
+    "errorTitle": {
+      "meta": {
+        "text": "Algo salió mal...",
+        "textSize": 12,
+        "weightFont": "regular",
+        "textColor": "#c6c6c6",
+        "textAlignment": "left"
+      }
+    },
+    "errorSubtitle": {
+      "meta": {
+        "text": "Revisa tus datos personales.",
+        "textSize": 10,
+        "weightFont": "regular",
+        "textColor": "#c6c6c6",
+        "textAlignment": "left"
+      }
+    },
+    "components": []
+  }
+}

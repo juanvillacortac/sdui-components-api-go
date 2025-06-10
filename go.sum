@@ -1,7 +1,5 @@
-bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20250521174807-12ff08424901 h1:6zy6zCfc7YWME8ywl/l0YJC79/gCDfCV2Bc6WC8oKFQ=
-bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20250521174807-12ff08424901/go.mod h1:FH2gVve7Z2CkK2SFTLCaRmIfIGVsT6bGAz1bFo2pphQ=
-bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20250521175043-826b38b6e825 h1:48U7SLIea3nxZN8qvJCKOAnJg/UlkKrn0qLKJ3oFsu8=
-bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20250521175043-826b38b6e825/go.mod h1:FH2gVve7Z2CkK2SFTLCaRmIfIGVsT6bGAz1bFo2pphQ=
+bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20250610222909-30d1018b97ac h1:D4wZA7D6Jc5VtPiWK0GFMz2tJXujcA+OJugX5WZ/35s=
+bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20250610222909-30d1018b97ac/go.mod h1:wWbd/FWLyVmPtN89shSR87jZM9yqS58zShOy5or0/XA=
 bitbucket.org/bakingthecookie/sdui-iam-api-go v0.0.0-20250516125016-055007f57683 h1:oxQAbNUMAI7U+Eb9b/8Blq5n8UBQNqbDuBDmFwAESnI=
 bitbucket.org/bakingthecookie/sdui-iam-api-go v0.0.0-20250516125016-055007f57683/go.mod h1:GS3ZFFVZhcI0QCnWHNs2mPDV4sYMbS8cVHVsrl0nZiI=
 buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.6-20250425153114-8976f5be98c1.1 h1:YhMSc48s25kr7kv31Z8vf7sPUIq5YJva9z1mn/hAt0M=
@@ -61,6 +59,10 @@ github.com/go-logr/stdr v1.2.2/go.mod h1:mMo/vtBO5dYbehREoey6XUKy/eSumjCCveDpRre
 github.com/go-sql-driver/mysql v1.8.1/go.mod h1:wEBSXgmK//2ZFJyE+qWnIsVGmvmEKlqwuVSjsCm7DZg=
 github.com/go-sql-driver/mysql v1.9.0 h1:Y0zIbQXhQKmQgTp44Y1dp3wTXcn804QoTptLZT1vtvo=
 github.com/go-sql-driver/mysql v1.9.0/go.mod h1:pDetrLJeA3oMujJuvXc8RJoasr589B6A9fwzD3QMrqw=
+github.com/goccy/go-json v0.10.5 h1:Fq85nIqj+gXn/S5ahsiTlK3TmC85qgirsdTP/+DeaC4=
+github.com/goccy/go-json v0.10.5/go.mod h1:oq7eo15ShAhp70Anwd5lgX2pLfOS3QCiwU/PULtXL6M=
+github.com/goccy/go-reflect v1.2.0 h1:O0T8rZCuNmGXewnATuKYnkL0xm6o8UNOJZd/gOkb9ms=
+github.com/goccy/go-reflect v1.2.0/go.mod h1:n0oYZn8VcV2CkWTxi8B9QjkCoq6GTtCEdfmR66YhFtE=
 github.com/golang-jwt/jwt/v5 v5.2.1 h1:OuVbFODueb089Lh128TAcimifWaLhJwVflnrgM17wHk=
 github.com/golang-jwt/jwt/v5 v5.2.1/go.mod h1:pqrtFR0X4osieyHYxtmOUWsAWrfe1Q5UVIyoH402zdk=
 github.com/golang/protobuf v1.5.4 h1:i7eJL8qZTpSEXOPTxNKhASYpMn+8e5Q6AdndVa1dWek=

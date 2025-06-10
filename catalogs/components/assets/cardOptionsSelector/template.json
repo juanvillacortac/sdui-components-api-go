@@ -1,0 +1,213 @@
+{
+  "id": "cardOptionsSelector",
+  "optionItems?": [
+    {
+      "description": {
+        "meta": {
+          "secondaryTextColor": "#000000",
+          "secondaryTexts?": [
+            "Agencia de Banco Industrial",
+            "tarjeta de débito"
+          ],
+          "secondaryWeightFont": "bold",
+          "text": "Elige esta opción si eres colaborador activo...",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "icon": {
+        "meta": {
+          "icon": "http://icon.com"
+        }
+      },
+      "id": "workInCompany",
+      "isSelected": false,
+      "subtitle": {
+        "meta": {
+          "secondaryTextColor": "#000000",
+          "secondaryTexts?": [
+            "Agencia de Banco Industrial",
+            "tarjeta de débito"
+          ],
+          "secondaryWeightFont": "bold",
+          "text": "Presiona para elegir",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "subtitleSelected": {
+        "meta": {
+          "secondaryTextColor": "#000000",
+          "secondaryTexts?": [
+            "Agencia de Banco Industrial",
+            "tarjeta de débito"
+          ],
+          "secondaryWeightFont": "bold",
+          "text": "Presiona para elegir",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "title": {
+        "meta": {
+          "secondaryTextColor": "#000000",
+          "secondaryTexts?": [
+            "Agencia de Banco Industrial",
+            "tarjeta de débito"
+          ],
+          "secondaryWeightFont": "bold",
+          "text": "Trabajo en una empresa",
+          "textAlignment": "left",
+          "textColor": "#000000",
+          "textSize": 16,
+          "weightFont": "bold"
+        }
+      }
+    },
+    {
+      "description": {
+        "meta": {
+          "secondaryTextColor": "#000000",
+          "secondaryTexts?": [
+            "Agencia de Banco Industrial",
+            "tarjeta de débito"
+          ],
+          "secondaryWeightFont": "bold",
+          "text": "Elige esta opción si eres propietario de un negocio propio...",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "icon": {
+        "meta": {
+          "icon": "http://icon.com"
+        }
+      },
+      "id": "ownBussiness",
+      "isSelected": false,
+      "subtitle": {
+        "meta": {
+          "secondaryTextColor": "#000000",
+          "secondaryTexts?": [
+            "Agencia de Banco Industrial",
+            "tarjeta de débito"
+          ],
+          "secondaryWeightFont": "bold",
+          "text": "Presiona para elegir",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "subtitleSelected": {
+        "meta": {
+          "secondaryTextColor": "#000000",
+          "secondaryTexts?": [
+            "Agencia de Banco Industrial",
+            "tarjeta de débito"
+          ],
+          "secondaryWeightFont": "bold",
+          "text": "Presiona para elegir",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "title": {
+        "meta": {
+          "secondaryTextColor": "#000000",
+          "secondaryTexts?": [
+            "Agencia de Banco Industrial",
+            "tarjeta de débito"
+          ],
+          "secondaryWeightFont": "bold",
+          "text": "Tengo un negocio propio",
+          "textAlignment": "left",
+          "textColor": "#000000",
+          "textSize": 16,
+          "weightFont": "bold"
+        }
+      }
+    },
+    {
+      "description": {
+        "meta": {
+          "secondaryTextColor": "#000000",
+          "secondaryTexts?": [
+            "Agencia de Banco Industrial",
+            "tarjeta de débito"
+          ],
+          "secondaryWeightFont": "bold",
+          "text": "Elige esta opción si recibes ingresos de fuentes como...",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "icon": {
+        "meta": {
+          "icon": "http://icon.com"
+        }
+      },
+      "id": "otherOptions",
+      "isSelected": false,
+      "subtitle": {
+        "meta": {
+          "secondaryTextColor": "#000000",
+          "secondaryTexts?": [
+            "Agencia de Banco Industrial",
+            "tarjeta de débito"
+          ],
+          "secondaryWeightFont": "bold",
+          "text": "Presiona para elegir",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "subtitleSelected": {
+        "meta": {
+          "secondaryTextColor": "#000000",
+          "secondaryTexts?": [
+            "Agencia de Banco Industrial",
+            "tarjeta de débito"
+          ],
+          "secondaryWeightFont": "bold",
+          "text": "Presiona para elegir",
+          "textAlignment": "left",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      },
+      "title": {
+        "meta": {
+          "secondaryTextColor": "#000000",
+          "secondaryTexts?": [
+            "Agencia de Banco Industrial",
+            "tarjeta de débito"
+          ],
+          "secondaryWeightFont": "bold",
+          "text": "Otras fuentes",
+          "textAlignment": "left",
+          "textColor": "#000000",
+          "textSize": 16,
+          "weightFont": "bold"
+        }
+      }
+    }
+  ],
+  "type": "cardOptionsSelector"
+}

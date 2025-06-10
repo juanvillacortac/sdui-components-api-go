@@ -1,0 +1,8 @@
+{
+  "id": "brandSelectionCards",
+  "type": "brandSelectionCards",
+  "required": true,
+  "brandCards": [],
+  "labelListCard?": {},
+  "labelIconCard?": {}
+}

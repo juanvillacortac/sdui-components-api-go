@@ -1,0 +1,34 @@
+{
+  "bottomSheet?": {},
+  "checkboxAlignment": "left",
+  "defaultValue": false,
+  "id": "checkbox",
+  "isEnabled": true,
+  "required": true,
+  "selectedValue": true,
+  "title": {
+    "meta": {
+      "secondaryText?": [
+        "Agencia de Banco Industrial",
+        "tarjeta de débito"
+      ],
+      "secondaryTextColor": "#000000",
+      "secondaryWeightFont": "bold",
+      "text": "¡Estoy de acuerdo2!",
+      "textAlignment": "center",
+      "textColor": "#000000",
+      "textSize": 10,
+      "weightFont": "bold"
+    }
+  },
+  "titleHelp?": {
+    "meta": {
+      "text": "Recibe información de tu producto",
+      "textAlignment": "left",
+      "textColor": "#c6c6c6",
+      "textSize": 10,
+      "weightFont": "bold"
+    }
+  },
+  "type": "checkbox"
+}

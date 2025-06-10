@@ -1,0 +1,40 @@
+{
+  "id": "labelListCard",
+  "type": "labelListCard",
+  "icon?": {
+    "meta": {
+      "icon": "http://icon.com"
+    }
+  },
+  "componentCard": {
+    "isCollapsed": true,
+    "title": {
+      "meta": {
+        "text": "Requisitos de tarjeta",
+        "textSize": 14,
+        "weightFont": "bold",
+        "textColor": "#003865",
+        "textAlignment": "left"
+      }
+    },
+    "subtitleCollapsed": {
+      "meta": {
+        "text": "Presiona y conócelos",
+        "textSize": 12,
+        "weightFont": "regular",
+        "textColor": "#8E9292",
+        "textAlignment": "left"
+      }
+    },
+    "subtitleExpandable": {
+      "meta": {
+        "text": "Necesitamos que poseas los siguientes datos",
+        "textSize": 12,
+        "weightFont": "regular",
+        "textColor": "#8E9292",
+        "textAlignment": "left"
+      }
+    },
+    "labelList": {}
+  }
+}

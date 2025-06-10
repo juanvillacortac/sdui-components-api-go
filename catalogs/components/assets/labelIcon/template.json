@@ -1,0 +1,24 @@
+{
+  "type": "labelIcon",
+  "id": "labelIcon",
+  "labelIcon": {
+    "paddingLeft?": 10,
+    "paddingRight?": 10,
+    "label": {
+      "meta": {
+        "text": "Toca la tarjeta para girarla",
+        "textAlignment": "left",
+        "textColor": "#007AFF",
+        "textSize": 14,
+        "weightFont": "regular"
+      }
+    },
+    "icon": {
+      "meta": {
+        "foregroundColor": "#007AFF",
+        "gravity": "left",
+        "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Icons8_flat_refresh.svg/512px-Icons8_flat_refresh.svg.png?20160307113646"
+      }
+    }
+  }
+}

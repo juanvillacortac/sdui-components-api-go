@@ -1,0 +1,12 @@
+{
+  "type": "accountSelectorItem",
+  "id": "",
+   "name": "",
+   "formattedAccount": "",
+   "type": "",
+   "currency": "",
+   "maximumAmount": 0.5,
+   "minimumAmount": 0.5,
+   "balance": "",
+   "icon": ""
+}

@@ -29,12 +29,12 @@ type CustomComponentTemplate struct {
 // UpdateCustomComponentData define los datos para actualizar un componente personalizado.
 // ComponentKey identifica el componente a actualizar.
 type UpdateCustomComponentData struct {
-	ComponentKey string                              `json:"component_key"`
-	Name         string                              `json:"name"`
-	Description  string                              `json:"description,omitempty"`
-	Active       bool                                `json:"active"`
-	InputData    componentinput.ComponentInputSchema `json:"input_data"`
-	TemplateData CustomComponentTemplate             `json:"template_data"`
+	ComponentKey string                               `json:"component_key"`
+	Name         *string                              `json:"name"`
+	Description  *string                              `json:"description,omitempty"`
+	Active       *bool                                `json:"active"`
+	InputData    *componentinput.ComponentInputSchema `json:"input_data"`
+	TemplateData *CustomComponentTemplate             `json:"template_data"`
 }
 
 // CustomComponent representa un componente personalizado en la base de datos.

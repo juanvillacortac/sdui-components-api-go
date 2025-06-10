@@ -1,0 +1,15 @@
+{
+  "type": "labelLink",
+  "id": "labelLink",
+  "meta": {
+    "text": "En este momento no podemos brindarte un crédito...",
+    "textSize": 10,
+    "weightFont": "bold",
+    "textAlignment": "center",
+    "textColor": "#000000",
+    "linkText": "Salud financiera",
+    "linkColor": "#1D9AFF",
+    "url": "http://"
+  },
+  "isInternalDisplay": true
+}

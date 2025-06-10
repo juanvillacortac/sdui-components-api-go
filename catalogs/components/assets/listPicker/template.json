@@ -1,0 +1,115 @@
+{
+  "contentFields?": [],
+  "customBorderColor?": "#B2C3D2",
+  "errorText": {
+    "meta": {
+      "text": "No olvides seleccionar una opción",
+      "textAlignment": "left",
+      "textColor": "#003865",
+      "textSize": 12,
+      "weightFont": "normal"
+    }
+  },
+  "id": "listPicker",
+  "isEnable": true,
+  "isVisible?": true,
+  "leftIcon": {
+    "icon": {
+      "activeIcon?": "",
+      "activeTintColor": "#1EC771",
+      "defaultIcon?": "https://firebasestorage.googleapis.com/v0/b/legendarios-tdg.appspot.com/o/assetscc%2Flocation.png?alt=media&token=72605a27-1028-44e6-811b-dfd580b3f86b",
+      "defaultTintColor": "#00C1D4",
+      "inactiveIcon": "https://firebasestorage.googleapis.com/v0/b/legendarios-tdg.appspot.com/o/assetscc%2FVectorerror.png?alt=media&token=b7e6670f-238b-4202-9ef7-fea9cb527729",
+      "inactiveTintColor": "#F13852"
+    }
+  },
+  "listPicker": {
+    ">searchText?": {
+      "meta": {
+        "text": "Buscar...",
+        "textAlignment": "left",
+        "textColor": "#003865",
+        "textSize": 16,
+        "weightFont": "bold"
+      },
+      "placeHolder": {
+        "meta": {
+          "text": "Presiona para buscar",
+          "textColor": "#829DB4",
+          "textSize": 16,
+          "weightFont": "normal"
+        }
+      }
+    },
+    "childId": "",
+    "items?": [
+      {
+        "id": 1,
+        "value": "Guatemala"
+      },
+      {
+        "id": 2,
+        "value": "Escuintla"
+      },
+      {
+        "id": 3,
+        "value": "San Marcos"
+      }
+    ],
+    "parentId": "",
+    "selectedValue?": {
+      "id": 1,
+      "value": "Guatemala"
+    },
+    "title": {
+      "meta": {
+        "text": "",
+        "textAlignment": "left",
+        "textColor": "#003865",
+        "textSize": 14,
+        "weightFont": "bold"
+      }
+    },
+    "url?": "/api/address/v3/departments"
+  },
+  "otherField?": {},
+  "required": true,
+  "rightIcon": {
+    "icon": {
+      "activeIcon?": "",
+      "activeTintColor": "#1EC771",
+      "defaultIcon": "https://firebasestorage.googleapis.com/v0/b/legendarios-tdg.appspot.com/o/assetscc%2FVectorright.png?alt=media&token=64a3a612-ca78-4f61-ad0f-cbb67b2f2a56",
+      "defaultTintColor": "#00C1D4",
+      "inactiveIcon": "https://firebasestorage.googleapis.com/v0/b/legendarios-tdg.appspot.com/o/assetscc%2FVectorerror.png?alt=media&token=b7e6670f-238b-4202-9ef7-fea9cb527729",
+      "inactiveTintColor": "#F13852"
+    }
+  },
+  "selectedText": {
+    "meta": {
+      "text": "",
+      "textAlignment": "left",
+      "textColor": "#003865",
+      "textSize": 14,
+      "weightFont": "bold"
+    }
+  },
+  "subTitle": {
+    "meta": {
+      "text": "Presiona para continuar",
+      "textAlignment": "left",
+      "textColor": "#003865",
+      "textSize": 12,
+      "weightFont": "normal"
+    }
+  },
+  "title": {
+    "meta": {
+      "text": "Selecciona tu departamento",
+      "textAlignment": "left",
+      "textColor": "#003865",
+      "textSize": 14,
+      "weightFont": "bold"
+    }
+  },
+  "type": "listPicker"
+}

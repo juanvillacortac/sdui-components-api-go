@@ -1,0 +1,23 @@
+{
+  "id": "brandCard",
+  "type": "brandCard",
+  "isChecked": false,
+  "image": {
+    "meta": {
+      "scaleType": "centerCrop",
+      "icon": "",
+      "width": 300,
+      "height": 400
+    }
+  },
+  "title": {
+    "meta": {
+      "text": "",
+      "textSize": 15,
+      "weightFont": "bold",
+      "textColor": "#003865",
+      "textAlignment": "center"
+    }
+  },
+  "labelList": {}
+}

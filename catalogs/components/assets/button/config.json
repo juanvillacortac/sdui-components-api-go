@@ -1,7 +1,6 @@
 {
-  "collection": "",
   "editor": {
-    "name": "Botón",
+    "name": "button",
     "visible": true
   },
   "defaultMeta": {}

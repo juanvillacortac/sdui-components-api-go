@@ -1,0 +1,38 @@
+{
+  "id": "BottomSheetLabelList",
+  "type": "BottomSheetLabelList",
+  "icon": "http://icon.com",
+  "title": {
+    "meta": {
+      "text": "Beneficios Tarjeta de Crédito",
+      "textSize": 10,
+      "weightFont": "regular",
+      "textAlignment": "center",
+      "textColor": "#c6c6c6"
+    }
+  },
+  "labelIconList": [
+    {
+      "type": "labelIcon",
+      "id": "labelIcon",
+      "labelIcon": {
+        "label": {
+          "meta": {
+            "text": "Compra al instante sin usar efectivo",
+            "textSize": 14,
+            "weightFont": "regular",
+            "textAlignment": "left",
+            "textColor": "#007AFF"
+          }
+        },
+        "icon": {
+          "meta": {
+            "gravity": "left",
+            "foregroundColor": "#007AFF",
+            "icon": "http://icon.com"
+          }
+        }
+      }
+    }
+  ]
+}

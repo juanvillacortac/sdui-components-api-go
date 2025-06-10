@@ -1,0 +1,57 @@
+package button
+
+func (template *ButtonTemplate) applyMetaValues(meta Meta) {
+	if meta.BorderColor != nil {
+		template.BorderColor = meta.BorderColor
+	}
+	if meta.ID != "" {
+		template.ID = meta.ID
+	}
+	if meta.EnableBackgroundColor != "" {
+		template.EnableBackgroundColor = meta.EnableBackgroundColor
+	}
+	if meta.DisableBackgroundColor != "" {
+		template.DisableBackgroundColor = meta.DisableBackgroundColor
+	}
+	if meta.Text.Value != "" {
+		template.Title.Meta.Text = meta.Text.Value
+	}
+	if meta.Text.Size != nil {
+		template.Title.Meta.TextSize = *meta.Text.Size
+	}
+	if meta.Text.Color != "" {
+		template.Title.Meta.TextColor = meta.Text.Color
+	}
+	if meta.Text.WeightFont != "" {
+		template.Title.Meta.WeightFont = meta.Text.WeightFont
+	}
+	if meta.Text.Alignment != "" {
+		template.Title.Meta.TextAlignment = meta.Text.Alignment
+	}
+	if meta.Action != nil {
+		action := Action{
+			Type: "navigate",
+		}
+		if meta.Action.Destination != "" {
+			action.Destination = &meta.Action.Destination
+		}
+		if meta.Action.Endpoint != "" {
+			action.Endpoint = &meta.Action.Endpoint
+		}
+		if meta.Action.Type != "" {
+			action.Type = meta.Action.Type
+		}
+
+		if meta.Action.Message != nil {
+			action.Message = meta.Action.Message
+		}
+		if meta.Action.Title != nil {
+			action.Title = meta.Action.Title
+		}
+
+		template.Action = &action
+	}
+	if meta.AlwaysActive != nil {
+		template.AlwaysActive = *meta.AlwaysActive
+	}
+}

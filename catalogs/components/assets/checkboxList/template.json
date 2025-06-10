@@ -1,0 +1,15 @@
+{
+  "type": "checkboxList",
+  "id": "checkboxList",
+  "required": true,
+  "title": {
+    "meta": {
+      "text": "Marca el enunciado que aplica para ti:",
+      "textSize": 16,
+      "weightFont": "normal",
+      "textAlignment": "center",
+      "textColor": "#000000"
+    }
+  },
+  "checkboxList": []
+}

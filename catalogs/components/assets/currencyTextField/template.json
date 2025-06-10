@@ -1,0 +1,63 @@
+{
+  "type": "currencyTextField",
+  "id": "currencyTextField",
+  "required": true,
+  "customBorderColor?": "#B2C3D2",
+  "isEnable": true,
+  "title": {
+    "meta": {
+      "text": "",
+      "textSize": 10,
+      "weightFont": "regular",
+      "textColor": "#c6c6c6"
+    }
+  },
+  "textField": {
+    "meta": {
+      "text": "",
+      "textSize": 10,
+      "weightFont": "regular",
+      "textColor": "#000000"
+    },
+    "placeHolder": {
+      "meta": {
+        "text": "ej: 2000.00",
+        "textSize": 10,
+        "weightFont": "regular",
+        "textColor": "#c6c6c6"
+      }
+    },
+    "prefixText": {
+      "meta": {
+        "text": "GTQ",
+        "textSize": 10,
+        "weightFont": "regular",
+        "textAlignment": "center",
+        "textColor": "#c6c6c6"
+      }
+    }
+  },
+  "errorLabel": {
+    "meta": {
+      "text": "",
+      "textSize": 10,
+      "weightFont": "regular",
+      "textColor": "#FF0000"
+    }
+  },
+  "singleValidation": [
+    {
+      "id": "errorRegex",
+      "text": "Monto inválido.",
+      "regexInline": "[0-9]"
+    },
+    {
+      "id": "emptyError",
+      "text": "No olvides llenar este campo."
+    }
+  ],
+  "minLength": 8,
+  "maxLength": 15,
+  "keyboardType": "DECIMAL",
+  "bottomSheet?": {}
+}

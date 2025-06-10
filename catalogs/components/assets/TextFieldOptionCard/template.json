@@ -1,0 +1,67 @@
+{
+  "type": "textFieldOptionCard",
+  "id": "textFieldOptionCard",
+  "required": true,
+  "isEnable": true,
+  "title": {
+    "meta": {
+      "text": "No. Corporativo de colaborador Bi",
+      "textSize": 12,
+      "weightFont": "bold",
+      "textColor": "#c6c6c6"
+    }
+  },
+  "subtitle": {
+    "meta": {
+      "text": "Presional el botón de ayuda para conocer más.",
+      "textSize": 10,
+      "weightFont": "regular",
+      "textColor": "#c6c6c6"
+    }
+  },
+  "helpIcon?": {
+    "subtitleInfo": {
+      "meta": {
+        "text": "El número corporativo es el código de identificación...",
+        "textSize": 10,
+        "weightFont": "regular",
+        "textColor": "#c6c6c6"
+      }
+    }
+  },
+  "interactiveTextField": {
+        "textField": {
+          "placeHolder": {
+            "meta": {
+              "text": "ej. 900018",
+              "textSize": 10,
+              "weightFont": "regular",
+              "textColor": "#c6c6c6"
+            }
+          }
+        },
+        "errorLabel": {
+          "meta": {
+            "textSize": 10,
+            "weightFont": "regular",
+            "textColor": "#c6c6c6"
+          }
+        },
+        "singleValidation": [
+          {
+            "id": "errorRegex",
+            "text": "Revisa la numeración de tu DPI.",
+            "regexInline": "[a-zA-Z0-9_-]"
+          },
+          {
+            "id": "emptyError",
+            "text": "No olvides llenar este campo."
+          }
+        ],
+        "value": "",
+        "minLength": 5,
+        "maxLength": 25,
+        "keyboardType": "alphanumeric",
+        "regex": "[a-zA-Z0-9_-]"
+  }
+}

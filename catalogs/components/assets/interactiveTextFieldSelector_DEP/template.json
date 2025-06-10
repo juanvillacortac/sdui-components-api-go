@@ -1,0 +1,213 @@
+{
+  "id": "interactiveTextFieldSelector_DEP",
+  "interactiveSelector": {
+    "hasSingleSelection": false,
+    "items": [
+      {
+        "icon": "http://icon.com",
+        "id": "employmentRelation",
+        "isEnabled": false,
+        "isSelected": true,
+        "label": {
+          "meta": {
+            "secondaryText": "demora de 3 a 5 minutos.",
+            "secondaryTextColor": "#000000",
+            "text": "Relación de dependencia",
+            "textAlignment": "center",
+            "textColor": "#000000",
+            "textSize": 10,
+            "weightFont": "bold"
+          }
+        }
+      },
+      {
+        "icon": "http://icon.com",
+        "id": "ownBusiness",
+        "interactiveTextField": {
+          "bottomSheet": {
+            "content": [
+              {
+                "description": {
+                  "meta": {
+                    "text": "Establecimiento comercial, que tiene como objetivo satisfacer las necesidades...",
+                    "textAlignment": "right",
+                    "textColor": "#003865",
+                    "textSize": 16,
+                    "weightFont": "normal"
+                  }
+                }
+              }
+            ],
+            "title": {
+              "meta": {
+                "text": "Negocio propio",
+                "textAlignment": "left",
+                "textColor": "#003865",
+                "textSize": 16,
+                "weightFont": "bold"
+              }
+            }
+          },
+          "customBorderColor?": "#B2C3D2",
+          "errorLabel": {
+            "meta": {
+              "textColor": "#c6c6c6",
+              "textSize": 10,
+              "weightFont": "regular"
+            }
+          },
+          "id": "businessNameTextField",
+          "isEnable": true,
+          "keyboardType": "alphanumeric",
+          "maxLength": 50,
+          "minLength": 5,
+          "required": true,
+          "singleValidation": [
+            {
+              "id": "errorRegex",
+              "regexInline": "[a-zA-Z0-9_-]",
+              "text": "Revisa tu información en este campo."
+            },
+            {
+              "id": "emptyError",
+              "text": "No olvides llenar este campo."
+            }
+          ],
+          "textField": {
+            "meta": {
+              "text": "",
+              "textColor": "#000000",
+              "textSize": 10,
+              "weightFont": "bold"
+            },
+            "placeHolder": {
+              "meta": {
+                "text": "ej. Nombre comercial",
+                "textColor": "#c6c6c6",
+                "textSize": 10,
+                "weightFont": "regular"
+              }
+            }
+          },
+          "title": {
+            "meta": {
+              "text": "Negocio propio",
+              "textColor": "#c6c6c6",
+              "textSize": 10,
+              "weightFont": "regular"
+            }
+          },
+          "type": "interactiveTextField"
+        },
+        "isEnabled": true,
+        "isSelected": false,
+        "label": {
+          "meta": {
+            "secondaryText": "demora de 3 a 5 minutos.",
+            "secondaryTextColor": "#000000",
+            "text": "Negocio propio",
+            "textAlignment": "center",
+            "textColor": "#000000",
+            "textSize": 10,
+            "weightFont": "bold"
+          }
+        }
+      },
+      {
+        "icon": "http://icon.com",
+        "id": "otherSources",
+        "interactiveTextField": {
+          "bottomSheet": {
+            "content": [
+              {
+                "description": {
+                  "meta": {
+                    "text": "Cualquier fuente de ingreso o beneficio económico...",
+                    "textAlignment": "right",
+                    "textColor": "#003865",
+                    "textSize": 16,
+                    "weightFont": "normal"
+                  }
+                }
+              }
+            ],
+            "title": {
+              "meta": {
+                "text": "Otras fuentes",
+                "textAlignment": "left",
+                "textColor": "#003865",
+                "textSize": 16,
+                "weightFont": "bold"
+              }
+            }
+          },
+          "customBorderColor?": "#B2C3D2",
+          "errorLabel": {
+            "meta": {
+              "textColor": "#c6c6c6",
+              "textSize": 10,
+              "weightFont": "regular"
+            }
+          },
+          "id": "otherSourcesTextField",
+          "isEnable": true,
+          "keyboardType": "alphanumeric",
+          "maxLength": 50,
+          "minLength": 5,
+          "required": true,
+          "singleValidation": [
+            {
+              "id": "errorRegex",
+              "regexInline": "[a-zA-Z0-9_-]",
+              "text": "Revisa tu información en este campo."
+            },
+            {
+              "id": "emptyError",
+              "text": "No olvides llenar este campo."
+            }
+          ],
+          "textField": {
+            "meta": {
+              "text": "",
+              "textColor": "#000000",
+              "textSize": 10,
+              "weightFont": "bold"
+            },
+            "placeHolder": {
+              "meta": {
+                "text": "ej. Renta, actividades profesionales, etc",
+                "textColor": "#c6c6c6",
+                "textSize": 10,
+                "weightFont": "regular"
+              }
+            }
+          },
+          "title": {
+            "meta": {
+              "text": "Otras fuentes",
+              "textColor": "#c6c6c6",
+              "textSize": 10,
+              "weightFont": "regular"
+            }
+          },
+          "type": "interactiveTextField"
+        },
+        "isEnabled": true,
+        "isSelected": false,
+        "label": {
+          "meta": {
+            "secondaryText": "demora de 3 a 5 minutos.",
+            "secondaryTextColor": "#000000",
+            "text": "Otras fuentes",
+            "textAlignment": "center",
+            "textColor": "#000000",
+            "textSize": 10,
+            "weightFont": "bold"
+          }
+        }
+      }
+    ]
+  },
+  "required": true,
+  "type": "interactiveTextFieldSelector"
+}

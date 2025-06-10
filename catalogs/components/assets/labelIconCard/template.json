@@ -1,0 +1,134 @@
+{
+    "id": "labelIconCard",
+    "type": "labelIconCard",
+    "componentCard": {
+      "title": {
+        "meta": {
+          "text": "Requisitos de tarjeta",
+          "textSize": 14,
+          "weightFont": "bold",
+          "textColor": "#003865"
+        }
+      },
+      "subtitleExpandable": {
+        "meta": {
+          "text": "Necesitamos que poseas los siguientes datos",
+          "textSize": 12,
+          "weightFont": "regular",
+          "textColor": "#6F7171"
+        }
+      },
+      "labelIconList": [
+        {
+          "type": "labelIcon",
+          "id": "labelIcon",
+          "labelIcon": {
+            "label": {
+              "meta": {
+                "text": "Correo electrónico activo",
+                "textSize": 14,
+                "weightFont": "regular",
+                "textAlignment": "left",
+                "textColor": "#007AFF"
+              }
+            },
+            "icon": {
+              "meta": {
+                "gravity": "left",
+                "foregroundColor": "#007AFF",
+                "icon": "http://icon.com"
+              }
+            }
+          }
+        },
+        {
+          "type": "labelIcon",
+          "id": "labelIcon",
+          "labelIcon": {
+            "label": {
+              "meta": {
+                "text": "Número de teléfono activo en Guatemala",
+                "textSize": 14,
+                "weightFont": "regular",
+                "textAlignment": "left",
+                "textColor": "#007AFF"
+              }
+            },
+            "icon": {
+              "meta": {
+                "gravity": "left",
+                "foregroundColor": "#007AFF",
+                "icon": "http://icon.com"
+              }
+            }
+          }
+        },
+        {
+          "type": "labelIcon",
+          "id": "labelIcon",
+          "labelIcon": {
+            "label": {
+              "meta": {
+                "text": "Número de teléfono activo en Guatemala",
+                "textSize": 14,
+                "weightFont": "regular",
+                "textAlignment": "left",
+                "textColor": "#007AFF"
+              }
+            },
+            "icon": {
+              "meta": {
+                "gravity": "left",
+                "foregroundColor": "#007AFF",
+                "icon": "http://icon.com"
+              }
+            }
+          }
+        },
+        {
+          "type": "labelIcon",
+          "id": "labelIcon",
+          "labelIcon": {
+            "label": {
+              "meta": {
+                "text": "Número de teléfono activo en Guatemala",
+                "textSize": 14,
+                "weightFont": "regular",
+                "textAlignment": "left",
+                "textColor": "#007AFF"
+              }
+            },
+            "icon": {
+              "meta": {
+                "gravity": "left",
+                "foregroundColor": "#007AFF",
+                "icon": "http://icon.com"
+              }
+            }
+          }
+        },
+        {
+          "type": "labelIcon",
+          "id": "labelIcon",
+          "labelIcon": {
+            "label": {
+              "meta": {
+                "text": "Número de teléfono activo en Guatemala",
+                "textSize": 14,
+                "weightFont": "regular",
+                "textAlignment": "left",
+                "textColor": "#007AFF"
+              }
+            },
+            "icon": {
+              "meta": {
+                "gravity": "left",
+                "foregroundColor": "#007AFF",
+                "icon": "http://icon.com"
+              }
+            }
+          }
+        }
+      ]
+    }
+  }

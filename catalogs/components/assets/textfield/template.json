@@ -1,0 +1,27 @@
+{
+  "id": "textField",
+  "isEnable": true,
+  "keyboardType": "alphanumeric",
+  "maxLength": 50,
+  "minLength": 5,
+  "regex": "[a-zA-Z0-9_-]",
+  "regexInline": "[a-zA-Z0-9_-]",
+  "required": true,
+  "textField": {
+    "meta": {
+      "text": "",
+      "textColor": "#003865",
+      "textSize": 10,
+      "weightFont": "bold"
+    },
+    "placeHolder": {
+      "meta": {
+        "text": "",
+        "textColor": "#829DB4",
+        "textSize": 10,
+        "weightFont": "regular"
+      }
+    }
+  },
+  "type": "textField"
+}

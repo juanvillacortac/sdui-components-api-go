@@ -1,0 +1,46 @@
+{
+  "type": "informativeCard",
+  "id": "informativeCard",
+  "data": [
+    {
+      "title": {
+        "meta": {
+          "text": "Código",
+          "textSize": 14,
+          "weightFont": "bold",
+          "textAlignment": "center",
+          "textColor": "#003865"
+        }
+      },
+      "subtitle": {
+        "meta": {
+          "text": "2035413",
+          "textSize": 14,
+          "weightFont": "regular",
+          "textAlignment": "center",
+          "textColor": "#4F5151"
+        }
+      }
+    },
+    {
+      "title": {
+        "meta": {
+          "text": "Usuario",
+          "textSize": 14,
+          "weightFont": "bold",
+          "textAlignment": "center",
+          "textColor": "#003865"
+        }
+      },
+      "subtitle": {
+        "meta": {
+          "text": "Strouh",
+          "textSize": 14,
+          "weightFont": "regular",
+          "textAlignment": "center",
+          "textColor": "#4F5151"
+        }
+      }
+    }
+  ]
+}

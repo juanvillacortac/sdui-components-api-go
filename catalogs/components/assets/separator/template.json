@@ -1,0 +1,8 @@
+{
+  "id": "separator",
+  "type": "separator",
+  "separator": {
+    "height": 5,
+    "foregroundColor": "#007AFF"
+  }
+}

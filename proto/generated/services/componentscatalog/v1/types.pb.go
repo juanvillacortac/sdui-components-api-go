@@ -156,11 +156,11 @@ type UpdateCustomComponentRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
 	ComponentKey   string                 `protobuf:"bytes,2,opt,name=component_key,json=componentKey,proto3" json:"component_key,omitempty"`
-	Name           string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
-	Description    string                 `protobuf:"bytes,4,opt,name=description,proto3" json:"description,omitempty"`
-	Active         bool                   `protobuf:"varint,5,opt,name=active,proto3" json:"active,omitempty"`
-	InputSchema    *structpb.Struct       `protobuf:"bytes,6,opt,name=input_schema,json=inputSchema,proto3" json:"input_schema,omitempty"`
-	TemplateData   *structpb.Struct       `protobuf:"bytes,7,opt,name=template_data,json=templateData,proto3" json:"template_data,omitempty"`
+	Name           *string                `protobuf:"bytes,3,opt,name=name,proto3,oneof" json:"name,omitempty"`
+	Description    *string                `protobuf:"bytes,4,opt,name=description,proto3,oneof" json:"description,omitempty"`
+	Active         *bool                  `protobuf:"varint,5,opt,name=active,proto3,oneof" json:"active,omitempty"`
+	InputSchema    *structpb.Struct       `protobuf:"bytes,6,opt,name=input_schema,json=inputSchema,proto3,oneof" json:"input_schema,omitempty"`
+	TemplateData   *structpb.Struct       `protobuf:"bytes,7,opt,name=template_data,json=templateData,proto3,oneof" json:"template_data,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -210,22 +210,22 @@ func (x *UpdateCustomComponentRequest) GetComponentKey() string {
 }
 
 func (x *UpdateCustomComponentRequest) GetName() string {
-	if x != nil {
-		return x.Name
+	if x != nil && x.Name != nil {
+		return *x.Name
 	}
 	return ""
 }
 
 func (x *UpdateCustomComponentRequest) GetDescription() string {
-	if x != nil {
-		return x.Description
+	if x != nil && x.Description != nil {
+		return *x.Description
 	}
 	return ""
 }
 
 func (x *UpdateCustomComponentRequest) GetActive() bool {
-	if x != nil {
-		return x.Active
+	if x != nil && x.Active != nil {
+		return *x.Active
 	}
 	return false
 }
@@ -1083,6 +1083,7 @@ func (x *SuggestCustomComponentResponse) GetConsiderations() string {
 type GenerateNativeCustomComponentRequest struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
 	OrganizationId string                 `protobuf:"bytes,1,opt,name=organization_id,json=organizationId,proto3" json:"organization_id,omitempty"`
+	Target         string                 `protobuf:"bytes,2,opt,name=target,proto3" json:"target,omitempty"`
 	// Types that are valid to be assigned to Payload:
 	//
 	//	*GenerateNativeCustomComponentRequest_ComponentKey
@@ -1129,6 +1130,13 @@ func (x *GenerateNativeCustomComponentRequest) GetOrganizationId() string {
 	return ""
 }
 
+func (x *GenerateNativeCustomComponentRequest) GetTarget() string {
+	if x != nil {
+		return x.Target
+	}
+	return ""
+}
+
 func (x *GenerateNativeCustomComponentRequest) GetPayload() isGenerateNativeCustomComponentRequest_Payload {
 	if x != nil {
 		return x.Payload
@@ -1159,11 +1167,11 @@ type isGenerateNativeCustomComponentRequest_Payload interface {
 }
 
 type GenerateNativeCustomComponentRequest_ComponentKey struct {
-	ComponentKey string `protobuf:"bytes,2,opt,name=component_key,json=componentKey,proto3,oneof"`
+	ComponentKey string `protobuf:"bytes,3,opt,name=component_key,json=componentKey,proto3,oneof"`
 }
 
 type GenerateNativeCustomComponentRequest_Template struct {
-	Template *NativeCustomComponentPayload `protobuf:"bytes,3,opt,name=template,proto3,oneof"`
+	Template *NativeCustomComponentPayload `protobuf:"bytes,4,opt,name=template,proto3,oneof"`
 }
 
 func (*GenerateNativeCustomComponentRequest_ComponentKey) isGenerateNativeCustomComponentRequest_Payload() {
@@ -1234,9 +1242,8 @@ func (x *NativeCustomComponentPayload) GetInputSchema() string {
 
 type GenerateNativeCustomComponentResponse struct {
 	state          protoimpl.MessageState `protogen:"open.v1"`
-	KotlinSource   string                 `protobuf:"bytes,1,opt,name=kotlin_source,json=kotlinSource,proto3" json:"kotlin_source,omitempty"`
-	SwiftSource    string                 `protobuf:"bytes,2,opt,name=swift_source,json=swiftSource,proto3" json:"swift_source,omitempty"`
-	Considerations string                 `protobuf:"bytes,3,opt,name=considerations,proto3" json:"considerations,omitempty"`
+	Source         string                 `protobuf:"bytes,1,opt,name=source,proto3" json:"source,omitempty"`
+	Considerations string                 `protobuf:"bytes,2,opt,name=considerations,proto3" json:"considerations,omitempty"`
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -1271,16 +1278,9 @@ func (*GenerateNativeCustomComponentResponse) Descriptor() ([]byte, []int) {
 	return file_services_componentscatalog_v1_types_proto_rawDescGZIP(), []int{20}
 }
 
-func (x *GenerateNativeCustomComponentResponse) GetKotlinSource() string {
+func (x *GenerateNativeCustomComponentResponse) GetSource() string {
 	if x != nil {
-		return x.KotlinSource
-	}
-	return ""
-}
-
-func (x *GenerateNativeCustomComponentResponse) GetSwiftSource() string {
-	if x != nil {
-		return x.SwiftSource
+		return x.Source
 	}
 	return ""
 }
@@ -1305,15 +1305,20 @@ const file_services_componentscatalog_v1_types_proto_rawDesc = "" +
 	"\finput_schema\x18\x05 \x01(\v2\x17.google.protobuf.StructR\vinputSchema\x12<\n" +
 	"\rtemplate_data\x18\x06 \x01(\v2\x17.google.protobuf.StructR\ftemplateData\"g\n" +
 	"\x1dCreateCustomComponentResponse\x12F\n" +
-	"\tcomponent\x18\x01 \x01(\v2(.services.componentscatalog.v1.ComponentR\tcomponent\"\xc4\x02\n" +
+	"\tcomponent\x18\x01 \x01(\v2(.services.componentscatalog.v1.ComponentR\tcomponent\"\xa4\x03\n" +
 	"\x1cUpdateCustomComponentRequest\x12/\n" +
 	"\x0forganization_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0eorganizationId\x12+\n" +
-	"\rcomponent_key\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fcomponentKey\x12\x12\n" +
-	"\x04name\x18\x03 \x01(\tR\x04name\x12 \n" +
-	"\vdescription\x18\x04 \x01(\tR\vdescription\x12\x16\n" +
-	"\x06active\x18\x05 \x01(\bR\x06active\x12:\n" +
-	"\finput_schema\x18\x06 \x01(\v2\x17.google.protobuf.StructR\vinputSchema\x12<\n" +
-	"\rtemplate_data\x18\a \x01(\v2\x17.google.protobuf.StructR\ftemplateData\"g\n" +
+	"\rcomponent_key\x18\x02 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\fcomponentKey\x12\x17\n" +
+	"\x04name\x18\x03 \x01(\tH\x00R\x04name\x88\x01\x01\x12%\n" +
+	"\vdescription\x18\x04 \x01(\tH\x01R\vdescription\x88\x01\x01\x12\x1b\n" +
+	"\x06active\x18\x05 \x01(\bH\x02R\x06active\x88\x01\x01\x12?\n" +
+	"\finput_schema\x18\x06 \x01(\v2\x17.google.protobuf.StructH\x03R\vinputSchema\x88\x01\x01\x12A\n" +
+	"\rtemplate_data\x18\a \x01(\v2\x17.google.protobuf.StructH\x04R\ftemplateData\x88\x01\x01B\a\n" +
+	"\x05_nameB\x0e\n" +
+	"\f_descriptionB\t\n" +
+	"\a_activeB\x0f\n" +
+	"\r_input_schemaB\x10\n" +
+	"\x0e_template_data\"g\n" +
 	"\x1dUpdateCustomComponentResponse\x12F\n" +
 	"\tcomponent\x18\x01 \x01(\v2(.services.componentscatalog.v1.ComponentR\tcomponent\"y\n" +
 	"\x19GetCustomComponentRequest\x12/\n" +
@@ -1380,20 +1385,20 @@ const file_services_componentscatalog_v1_types_proto_rawDesc = "" +
 	"\x1eSuggestCustomComponentResponse\x12\x12\n" +
 	"\x04html\x18\x01 \x01(\tR\x04html\x12\x10\n" +
 	"\x03css\x18\x02 \x01(\tR\x03css\x12&\n" +
-	"\x0econsiderations\x18\x03 \x01(\tR\x0econsiderations\"\xe4\x01\n" +
+	"\x0econsiderations\x18\x03 \x01(\tR\x0econsiderations\"\xfc\x01\n" +
 	"$GenerateNativeCustomComponentRequest\x12/\n" +
-	"\x0forganization_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0eorganizationId\x12%\n" +
-	"\rcomponent_key\x18\x02 \x01(\tH\x00R\fcomponentKey\x12Y\n" +
-	"\btemplate\x18\x03 \x01(\v2;.services.componentscatalog.v1.NativeCustomComponentPayloadH\x00R\btemplateB\t\n" +
+	"\x0forganization_id\x18\x01 \x01(\tB\x06\xbaH\x03\xc8\x01\x01R\x0eorganizationId\x12\x16\n" +
+	"\x06target\x18\x02 \x01(\tR\x06target\x12%\n" +
+	"\rcomponent_key\x18\x03 \x01(\tH\x00R\fcomponentKey\x12Y\n" +
+	"\btemplate\x18\x04 \x01(\v2;.services.componentscatalog.v1.NativeCustomComponentPayloadH\x00R\btemplateB\t\n" +
 	"\apayload\"g\n" +
 	"\x1cNativeCustomComponentPayload\x12\x12\n" +
 	"\x04html\x18\x01 \x01(\tR\x04html\x12\x10\n" +
 	"\x03css\x18\x02 \x01(\tR\x03css\x12!\n" +
-	"\finput_schema\x18\x03 \x01(\tR\vinputSchema\"\x97\x01\n" +
-	"%GenerateNativeCustomComponentResponse\x12#\n" +
-	"\rkotlin_source\x18\x01 \x01(\tR\fkotlinSource\x12!\n" +
-	"\fswift_source\x18\x02 \x01(\tR\vswiftSource\x12&\n" +
-	"\x0econsiderations\x18\x03 \x01(\tR\x0econsiderationsB\xbd\x02\n" +
+	"\finput_schema\x18\x03 \x01(\tR\vinputSchema\"g\n" +
+	"%GenerateNativeCustomComponentResponse\x12\x16\n" +
+	"\x06source\x18\x01 \x01(\tR\x06source\x12&\n" +
+	"\x0econsiderations\x18\x02 \x01(\tR\x0econsiderationsB\xbd\x02\n" +
 	"!com.services.componentscatalog.v1B\n" +
 	"TypesProtoP\x01Zvbitbucket.org/bakingthecookie/sdui-components-api-go/proto/generated/services/componentscatalog/v1;componentscatalogv1\xa2\x02\x03SCX\xaa\x02\x1dServices.Componentscatalog.V1\xca\x02\x1dServices\\Componentscatalog\\V1\xe2\x02)Services\\Componentscatalog\\V1\\GPBMetadata\xea\x02\x1fServices::Componentscatalog::V1b\x06proto3"
 
@@ -1466,6 +1471,7 @@ func file_services_componentscatalog_v1_types_proto_init() {
 	if File_services_componentscatalog_v1_types_proto != nil {
 		return
 	}
+	file_services_componentscatalog_v1_types_proto_msgTypes[2].OneofWrappers = []any{}
 	file_services_componentscatalog_v1_types_proto_msgTypes[5].OneofWrappers = []any{}
 	file_services_componentscatalog_v1_types_proto_msgTypes[7].OneofWrappers = []any{}
 	file_services_componentscatalog_v1_types_proto_msgTypes[13].OneofWrappers = []any{}

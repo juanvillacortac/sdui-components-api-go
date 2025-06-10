@@ -1,0 +1,77 @@
+{
+  "type": "interactiveCard",
+  "id": "biCreditCardInteractive",
+  "labelIcon": {
+    "label": {
+      "meta": {
+        "text": "Toca la tarjeta para girarla",
+        "textAlignment": "left",
+        "textColor": "#373939",
+        "textSize": 14,
+        "weightFont": "regular"
+      }
+    },
+    "icon": {
+      "meta": {
+        "foregroundColor": "#007AFF",
+        "gravity": "left",
+        "icon": "http://icon.com"
+      }
+    }
+  },
+  "card": {
+    "id": "cardOrientation",
+    "vertical": {
+      "isDefault": true,
+      "image": "http://icon.com"
+    },
+    "horizontal": {
+      "isDefault": false,
+      "image": "http://icon.com"
+    }
+  },
+  "interactiveTextField": {
+    "title": {
+      "meta": {
+        "text": "Coloca tu alias",
+        "textSize": 14,
+        "weightFont": "regular",
+        "textColor": "#003865"
+      }
+    },
+    "textField": {
+      "meta": {
+        "text": "",
+        "textSize": 14,
+        "weightFont": "regular",
+        "textColor": "#003865"
+      },
+      "placeHolder": {
+        "meta": {
+          "text": "ej. José",
+          "textSize": 10,
+          "weightFont": "regular",
+          "textColor": "#c6c6c6"
+        }
+      }
+    },
+    "errorLabel": {
+      "meta": {
+        "textSize": 10,
+        "weightFont": "regular",
+        "textColor": "#c6c6c6"
+      }
+    },
+    "singleValidation": [
+    ],
+    "id": "Alias",
+    "isEnable": true,
+    "value": "",
+    "minLength": 5,
+    "maxLength": 25,
+    "keyboardType": "alphanumeric",
+    "regex": "^[a-zA-Z0-9]+$",
+    "required": false,
+    "type": "interactiveTextField"
+  }
+}

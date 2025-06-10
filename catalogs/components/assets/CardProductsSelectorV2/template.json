@@ -1,0 +1,132 @@
+{
+  "id": "cardProductsSelectorV2",
+  "type": "cardProductsSelectorV2",
+  "hasSingleSelection": true,
+  "productItems": [
+     {
+        "id": "visa",
+        "isSelected": true,
+        "headerTitle": {
+           "meta": {
+              "text": "¿Te interesa este producto?",
+              "textSize": 10,
+              "weightFont": "regular",
+              "textAlignment": "left",
+              "textColor": "#c6c6c6"
+           }
+        },
+        "headerTitleSelected": {
+           "meta": {
+              "text": "Tarjeta seleccionada",
+              "textSize": 10,
+              "weightFont": "regular",
+              "textAlignment": "left",
+              "textColor": "#c6c6c6"
+           }
+        },
+        "headerSubtitle": {
+           "meta": {
+              "text": "Presiona para añadir",
+              "textSize": 10,
+              "weightFont": "regular",
+              "textAlignment": "left",
+              "textColor": "#c6c6c6"
+           }
+        },
+        "headerSubtitleSelected": {
+           "meta": {
+              "text": "Presiona para quitar",
+              "textSize": 10,
+              "weightFont": "regular",
+              "textAlignment": "left",
+              "textColor": "#c6c6c6"
+           }
+        },
+        "icon": {
+           "meta": {
+              "icon": "http://icon.com"
+           }
+        },
+        "bodyTitle": {
+           "meta": {
+              "text": "VISA",
+              "textSize": 10,
+              "weightFont": "regular",
+              "textAlignment": "left",
+              "textColor": "#c6c6c6"
+           }
+        },
+        "bodySubtitle": {
+           "meta": {
+              "text": "Tarjeta de crédito",
+              "textSize": 10,
+              "weightFont": "regular",
+              "textAlignment": "left",
+              "textColor": "#c6c6c6"
+           }
+        },
+        "bodyDescription": {
+           "meta": {
+              "text": "Acumula puntos canjeables",
+              "textSize": 10,
+              "weightFont": "regular",
+              "textAlignment": "left",
+              "textColor": "#c6c6c6"
+           }
+        },
+        "informativeHeadband": {
+           "label": {
+              "meta": {
+                 "text": "Presiona para conocer más beneficios",
+                 "textSize": 10,
+                 "weightFont": "regular",
+                 "textAlignment": "left",
+                 "textColor": "#c6c6c6"
+              }
+           },
+           "icon": {
+               "meta": {
+               "foregroundColor": "#007AFF",
+               "gravity": "left",
+               "icon": "https://upload.wikimedia.org/wikipedia/commons/thumb/3/34/Icons8_flat_refresh.svg/512px-Icons8_flat_refresh.svg.png?20160307113646"
+               }
+            },
+           "bottomSheetLabelList": {
+              "title": {
+                 "meta": {
+                    "text": "Beneficios con tu tarjeta de credito",
+                    "textSize": 10,
+                    "weightFont": "regular",
+                    "textAlignment": "left",
+                    "textColor": "#c6c6c6"
+                 }
+              },
+              "labelIconList": [
+                 {
+                    "type": "labelIcon",
+                    "id": "labelIcon",
+                    "labelIcon": {
+                       "label": {
+                          "meta": {
+                             "text": "Compra al instante sin usar efectivo",
+                             "textSize": 14,
+                             "weightFont": "regular",
+                             "textAlignment": "left",
+                             "textColor": "#007AFF"
+                          }
+                       },
+                       "icon": {
+                          "meta": {
+                             "gravity": "left",
+                             "foregroundColor": "#007AFF",
+                             "icon": "http://icon.com"
+                          }
+                       }
+                    }
+                 }
+              ]
+           }
+        }
+     }
+  ]
+}

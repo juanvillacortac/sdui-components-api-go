@@ -1,0 +1,40 @@
+{
+  "cardContent": {
+    "labelList?": {
+      "labels": [],
+      "symbol": "•",
+      "symbolColor": "#000000"
+    },
+    "options": [],
+    "title": {
+      "meta": {
+        "text": "",
+        "textAlignment": "left",
+        "textColor": "#000000",
+        "textSize": 16,
+        "weightFont": "bold"
+      }
+    },
+    ">bottomSheet?": {
+      "content": [],
+      "title": {
+        "meta": {
+          "text": "",
+          "textAlignment": "left",
+          "textColor": "#003865",
+          "textSize": 16,
+          "weightFont": "bold"
+        }
+      }
+    },
+    ">icon?": {
+      "meta": {
+        "foregroundColor": "#00c1d4",
+        "icon": ""
+      }
+    }
+  },
+  "id": "radioButtonsCard",
+  "required": false,
+  "type": "radioButtonsCardV2"
+}

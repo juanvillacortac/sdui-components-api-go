@@ -1,0 +1,58 @@
+properties:
+  - key: text
+    label: Texto
+    description: El texto a mostrar en el label.
+    type: string
+    required: true
+    bindable: true
+
+  - key: color
+    label: Color
+    description: El color del texto del label.
+    type: color
+    defaultValue: "#000000"
+    required: true
+    bindable: false
+
+  - key: fontSize
+    label: Tamaño de la fuente
+    description: El tamaño de la fuente (en pixeles)
+    type: number
+    defaultValue: 12
+    required: false
+    bindable: false
+    validationRules:
+      - type: minNumericValue
+        value: 6
+        message: El valor debe ser mayor o igual a 6 pixeles
+      - type: maxNumericValue
+        value: 72
+        message: El valor debe ser menor o igual a 72 pixeles
+
+  - key: alignment
+    label: Alineación
+    description: Alineación del texto del label.
+    type: select
+    defaultValue: left
+    required: true
+    bindable: false
+    selectOptions:
+      - label: Izquierda
+        value: left
+      - label: Centro
+        value: center
+      - label: Derecha
+        value: right
+
+  - key: fontWeight
+    label: Peso de la fuente
+    description: Peso de la fuente del label.
+    type: select
+    defaultValue: left
+    required: true
+    bindable: false
+    selectOptions:
+      - label: Bold
+        value: bold
+      - label: Regular
+        value: regular

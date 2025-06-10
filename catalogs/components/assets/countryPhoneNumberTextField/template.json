@@ -1,0 +1,277 @@
+{
+  "id": "countryPhoneTextField",
+  "type": "countryPhoneNumberTextField",
+  "required": true,
+  "isEnable": true,
+  "title": {
+    "meta": {
+      "text": "País y número de teléfono",
+      "textSize": 14,
+      "weightFont": "regular",
+      "textAlignment": "left",
+      "textColor": "#003865"
+    }
+  },
+  "textField": {
+    "type": "interactiveTextField",
+    "id": "phoneNumberField",
+    "required": true,
+    "isEnable": true,
+    "title": {
+      "meta": {
+        "text": "",
+        "textSize": 14,
+        "weightFont": "regular",
+        "textAlignment": "left",
+        "textColor": "#003865"
+      }
+    },
+    "textField": {
+      "meta": {
+        "text": "",
+        "textSize": 16,
+        "weightFont": "bold",
+        "textColor": "#003865"
+      },
+      "placeHolder": {
+        "meta": {
+          "text": "ej. 5536 9123",
+          "textSize": 16,
+          "weightFont": "regular",
+          "textAlignment": "left",
+          "textColor": "#8CA5BA"
+        }
+      }
+    },
+    "errorLabel": {
+      "meta": {
+        "text": "",
+        "textSize": 14,
+        "weightFont": "regular",
+        "textAlignment": "left",
+        "textColor": "#CB2533"
+      }
+    },
+    "singleValidation": [
+      {
+        "id": "errorRegex",
+        "text": "Formato de número inválido.",
+        "regexInline": "^(\\\\+?[0-9]{1,4})?[ -]?[0-9]{8,15}$"
+      },
+      {
+        "id": "emptyError",
+        "text": "No olvides llenar este campo."
+      },
+      {
+        "id": "errorMinLength",
+        "text": "El número no puede ser menos de 8 dígitos."
+      }
+    ],
+    "customBorderColor": "#D9D9D9",
+    "keyboardType": "PHONE",
+    "minLength": 8,
+    "maxLength": 10
+  },
+  "countryPhonePicker": {
+    "title": {
+      "meta": {
+        "text": "Selecciona un pais",
+        "textSize": 16,
+        "weightFont": "regular",
+        "textAlignment": "left",
+        "textColor": "#003865"
+      }
+    },
+    "options": [
+      {
+        "id": 1,
+        "icon": "https://media.corporacionbi.com/Imagenes/root/LoginApp/GT-default-29px.png",
+        "title": "Guatemala",
+        "value": "+502",
+        "detail": {
+          "meta": {
+            "text": "El número no puede ser menor de 8 dígitos.",
+            "textSize": 12,
+            "weightFont": "regular",
+            "textAlignment": "left",
+            "textColor": "#003865"
+          }
+        },
+        "minLength": 8,
+        "additionalInformation": {
+          "meta": {
+            "text": "Utilizar este número de celular para enviar tokens y notificaciones SMS",
+            "textSize": 14,
+            "weightFont": "normal",
+            "color": "#101010",
+            "alignment": "left"
+          }
+        },
+        "singleValidation": [
+          {
+            "id": "errorRegex",
+            "text": "Formato de número inválido.",
+            "regexInline": "^(\\\\+?[0-9]{1,4})?[ -]?[0-9]{8,15}$"
+          },
+          {
+            "id": "emptyError",
+            "text": "No olvides llenar este campo."
+          },
+          {
+            "id": "errorMinLength",
+            "text": "El número no puede ser menos de 8 dígitos."
+          }
+        ],
+        "linkedRadioGroup": {
+          "type": "radioButtons",
+          "id": "radioButtons",
+          "title": {
+            "meta": {
+              "text": "Selecciona tu compañía telefónica",
+              "textSize": 14,
+              "weightFont": "regular",
+              "textAlignment": "left",
+              "textColor": "#003865"
+            }
+          },
+          "options": [
+            {
+              "id": "tigoOption",
+              "label": {
+                "meta": {
+                  "text": "Tigo",
+                  "textSize": 14,
+                  "weightFont": "bold",
+                  "textAlignment": "left",
+                  "textColor": "#00C1D4"
+                }
+              }
+            },
+            {
+              "id": "claroOption",
+              "label": {
+                "meta": {
+                  "text": "Claro",
+                  "textSize": 14,
+                  "weightFont": "bold",
+                  "textAlignment": "left",
+                  "textColor": "#00C1D4"
+                }
+              }
+            }
+          ]
+        }
+      },
+      {
+        "id": 2,
+        "icon": "https://media.corporacionbi.com/Imagenes/root/LoginApp/USA-default-29px.png",
+        "title": "Estados Unidos (+1)",
+        "value": "+1",
+        "detail": {
+          "meta": {
+            "text": "El número no puede ser menor de 10 dígitos. \n *Recuerda incluir el código de área de tu estado antes del \n número de teléfono.",
+            "textSize": 12,
+            "weightFont": "regular",
+            "textAlignment": "left",
+            "textColor": "#003865"
+          }
+        },
+        "minLength": 10,
+        "singleValidation": [
+          {
+            "id": "errorRegex",
+            "text": "Formato de número inválido.",
+            "regexInline": "^(\\\\+?[0-9]{1,4})?[ -]?[0-9]{8,15}$"
+          },
+          {
+            "id": "emptyError",
+            "text": "No olvides llenar este campo."
+          },
+          {
+            "id": "errorMinLength",
+            "text": "El número no puede ser menos de 10 dígitos."
+          }
+        ]
+      }
+    ]
+  },
+  "selectedValue": {
+    "id": 1,
+    "icon": "https://media.corporacionbi.com/Imagenes/root/LoginApp/GT-default-29px.png",
+    "title": "Guatemala",
+    "value": "+502",
+    "detail": {
+      "meta": {
+        "text": "El número no puede ser menor de 8 dígitos.",
+        "textSize": 12,
+        "weightFont": "regular",
+        "textAlignment": "left",
+        "textColor": "#003865"
+      }
+    },
+    "minLength": 8,
+    "additionalInformation": {
+      "meta": {
+        "text": "Utilizar este número de celular para enviar tokens y notificaciones SMS",
+        "textSize": 14,
+        "weightFont": "regular",
+        "textAlignment": "left",
+        "textColor": "#003865"
+      }
+    },
+    "singleValidation": [
+      {
+        "id": "errorRegex",
+        "text": "Formato de número inválido.",
+        "regexInline": "^(\\\\+?[0-9]{1,4})?[ -]?[0-9]{8,15}$"
+      },
+      {
+        "id": "emptyError",
+        "text": "No olvides llenar este campo."
+      },
+      {
+        "id": "errorMinLength",
+        "text": "El número no puede ser menos de 8 dígitos."
+      }
+    ],
+    "linkedRadioGroup": {
+      "type": "radioButtons",
+      "id": "radioButtons",
+      "title": {
+        "meta": {
+          "text": "Selecciona tu compañía telefónica",
+          "textSize": 14,
+          "weightFont": "regular",
+          "textAlignment": "left",
+          "textColor": "#003865"
+        }
+      },
+      "options": [
+        {
+          "id": "tigoOption",
+          "label": {
+            "meta": {
+              "text": "Tigo",
+              "textSize": 14,
+              "weightFont": "bold",
+              "textAlignment": "left",
+              "textColor": "#00C1D4"
+            }
+          }
+        },
+        {
+          "id": "claroOption",
+          "label": {
+            "meta": {
+              "text": "Claro",
+              "textSize": 14,
+              "weightFont": "bold",
+              "textAlignment": "left",
+              "textColor": "#00C1D4"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "id": "containerExpandable",
+  "isEnable": true,
+  "required": true,
+  "sections": [
+    {
+      "container": [],
+      "description": "Personales"
+    }
+  ],
+  "type": "containerExpandable"
+}

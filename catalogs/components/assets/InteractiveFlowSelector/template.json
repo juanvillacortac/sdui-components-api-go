@@ -1,0 +1,67 @@
+{
+  "type": "interactiveFlowSelector",
+  "id": "interactiveFlowSelector",
+  "interactiveSelector": {
+    "hasSingleSelection": false,
+    "items": [
+      {
+        "id": "employmentRelation",
+        "icon": "http://icon.com",
+        "label": {
+          "meta": {
+            "text": "Relación de dependencia",
+            "textSize": 10,
+            "weightFont": "bold",
+            "textAlignment": "center",
+            "textColor": "#000000",
+            "secondaryTextColor": "#000000",
+            "secondaryText": "demora de 3 a 5 minutos.",
+            "disabledTextColor": "#003865"
+          }
+        },
+        "isSelected": true,
+        "isEnabled": false,
+        "disabledColor": "#D3D5D5"
+      },
+      {
+        "id": "ownBusiness",
+        "icon": "http://icon.com",
+        "label": {
+          "meta": {
+            "text": "Negocio propio",
+            "textSize": 10,
+            "weightFont": "bold",
+            "textAlignment": "center",
+            "textColor": "#000000",
+            "secondaryTextColor": "#000000",
+            "secondaryText": "demora de 3 a 5 minutos.",
+            "disabledTextColor": "#003865"
+          }
+        },
+        "isSelected": false,
+        "isEnabled": true,
+        "disabledColor": "#D3D5D5"
+      },
+      {
+        "id": "otherSources",
+        "icon": "http://icon.com",
+        "label": {
+          "meta": {
+            "text": "Otras fuentes",
+            "textSize": 10,
+            "weightFont": "bold",
+            "textAlignment": "center",
+            "textColor": "#000000",
+            "secondaryTextColor": "#000000",
+            "secondaryText": "demora de 3 a 5 minutos.",
+            "disabledTextColor": "#003865"
+          }
+        },
+        "isSelected": false,
+        "isEnabled": true,
+        "disabledColor": "#D3D5D5"
+      }
+    ]
+  },
+  "required": true
+}

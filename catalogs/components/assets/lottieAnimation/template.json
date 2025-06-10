@@ -1,0 +1,14 @@
+{
+  "id": "lottie",
+  "lottieAnimation": {
+    "meta": {
+      "animationSpeed": 0.5,
+      "animationURL": "https://",
+      "height": 400,
+      "loopMode": true,
+      "width": 300
+    }
+  },
+  "required": false,
+  "type": "lottieAnimation"
+}

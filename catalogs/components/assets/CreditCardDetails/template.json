@@ -1,0 +1,51 @@
+{
+  "type": "creditCardDetails",
+  "id": "biCreditCardInfo",
+  "cardImage": "http://icon.com",
+  "cardDetails": [
+    [
+      {
+        "title": {
+          "meta": {
+            "text": "Categoría",
+            "textSize": 12,
+            "weightFont": "normal",
+            "textAlignment": "left",
+            "textColor": "#003865"
+          }
+        },
+        "description": {
+          "meta": {
+            "text": "Visa Clásica",
+            "textSize": 14,
+            "weightFont": "bold",
+            "textAlignment": "right",
+            "textColor": "#003865"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "title": {
+          "meta": {
+            "text": "Límite preautorizado:",
+            "textSize": 12,
+            "weightFont": "normal",
+            "textAlignment": "left",
+            "textColor": "#003865"
+          }
+        },
+        "description": {
+          "meta": {
+            "text": "Q 5400 | US$ 600",
+            "textSize": 14,
+            "weightFont": "bold",
+            "textAlignment": "right",
+            "textColor": "#003865"
+          }
+        }
+      }
+    ]
+  ]
+}

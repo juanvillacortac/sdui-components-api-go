@@ -1,4 +1,24 @@
 {
-  "type": "button",
-  "text": "Hello world"
+  "action?": {
+    "destination?": "",
+    "endpoint?": "",
+    "message?": "Estas a punto de salir. Si continuas...",
+    "title?": "Alerta!",
+    "type": "navigate"
+  },
+  "alwaysActive": false,
+  "borderColor?": "",
+  "disableBackgroundColor": "#829DB4",
+  "enableBackgroundColor": "#003865",
+  "id": "button",
+  "title": {
+    "meta": {
+      "text": "$parse:locales.yaml?.text.(lang)",
+      "textAlignment": "center",
+      "textColor": "#ffffff",
+      "textSize": 10,
+      "weightFont": "bold"
+    }
+  },
+  "type": "button"
 }

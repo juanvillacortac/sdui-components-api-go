@@ -1,0 +1,24 @@
+{
+  "type": "radioButtonItem",
+  "id": "radioButtonItem",
+  "checked": false,
+  "title": {
+    "meta": {
+      "text": "",
+      "textSize": 12,
+      "weightFont": "bold",
+      "textAlignment": "left",
+      "textColor": "#003865"
+    }
+  },
+  "subtitle?": {
+    "meta": {
+      "text": "",
+      "textSize": 12,
+      "weightFont": "regular",
+      "textAlignment": "left",
+      "textColor": "#373939"
+    }
+  },
+  "interactiveTextField?": {}
+}

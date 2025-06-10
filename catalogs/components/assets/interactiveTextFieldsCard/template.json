@@ -1,0 +1,80 @@
+{
+  "type": "InteractiveTextFieldsCard",
+  "id": "interactiveTextFieldsCard",
+  "required": true,
+  "isEnable": true,
+  "icon?": {
+    "meta": {
+      "icon": "http://icon.com"
+    }
+  },
+  "expandableCard": {
+    "title": {
+      "meta": {
+        "text": "Asigna un beneficiario para tu cuenta",
+        "textSize": 14,
+        "weightFont": "bold",
+        "textColor": "#003865"
+      }
+    },
+    "successTitle": {
+      "meta": {
+        "text": "¡Todo listo!",
+        "textSize": 14,
+        "weightFont": "regular",
+        "textColor": "#003865"
+      }
+    },
+    "errorTitle": {
+      "meta": {
+        "text": "Algo salió mal...",
+        "textSize": 14,
+        "weightFont": "regular",
+        "textColor": "#003865"
+      }
+    },
+    "subtitleExpandable": {
+      "meta": {
+        "text": "Presional el botón de ayuda para conocer más.",
+        "textSize": 12,
+        "weightFont": "regular",
+        "textColor": "#003865"
+      }
+    },
+    "subtitleCollapsed": {
+      "meta": {
+        "text": "Presiona para llenar los datos",
+        "textSize": 12,
+        "weightFont": "regular",
+        "textColor": "#003865"
+      }
+    },
+    "successSubtitle": {
+      "meta": {
+        "text": "Presiona para ver tu beneficiario",
+        "textSize": 12,
+        "weightFont": "regular",
+        "textColor": "#003865"
+      }
+    },
+    "errorSubtitle": {
+      "meta": {
+        "text": "Revisa los datos de tu beneficiario",
+        "textSize": 12,
+        "weightFont": "regular",
+        "textColor": "#003865"
+      }
+    },
+    ">helpIcon?": {
+      "subtitleInfo": {
+        "meta": {
+          "text": "Esta una larga descripción para colocar información...",
+          "textSize": 12,
+          "weightFont": "regular",
+          "textColor": "#003865"
+        }
+      }
+    },
+    "optionsEditText?": []
+  }
+}

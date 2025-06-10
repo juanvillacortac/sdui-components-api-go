@@ -1,0 +1,105 @@
+{
+  "bottomSheet": {
+    "content": [
+      {
+        "description": {
+          "meta": {
+            "text": "En este campo debes ingresar la fecha de inicio de labores, contando con estabilidad laboral. Recuerda que la estabilidad se refiere a meses continuos sin interrupciones de tiempo. No afectará si cambiaste de empresa siempre que el cambio haya sido continuo y tu salario lo recibas con Banco Industrial.",
+            "textAlignment": "left",
+            "textColor": "#373939",
+            "textSize": 16,
+            "weightFont": "regular"
+          }
+        },
+        "title": {
+          "meta": {
+            "text": "",
+            "textAlignment": "left",
+            "textColor": "#003865",
+            "textSize": 16,
+            "weightFont": "bold"
+          }
+        }
+      }
+    ],
+    "title": {
+      "meta": {
+        "text": "Fecha de inicio",
+        "textAlignment": "left",
+        "textColor": "#003865",
+        "textSize": 16,
+        "weightFont": "bold"
+      }
+    }
+  },
+  "dateFormat": "dd/MM/yyyy",
+  "errorLabel": {
+    "meta": {
+      "textColor": "#F13852",
+      "textSize": 12,
+      "weightFont": "regular"
+    }
+  },
+  "iconRight?": {
+    "meta": {
+      "icon": "http://icon.com"
+    }
+  },
+  "id": "interactiveDateTextField",
+  "isEnable": true,
+  "keyboardType": "DATE",
+  "maxDate": 1706298654,
+  "maxLength": 10,
+  "customBorderColor?": "#B2C3D2",
+  "minDate": -2208988800000,
+  "minLength": 0,
+  "multipleValidation": [],
+  "required": true,
+  "singleValidation": [
+    {
+      "id": "errorRegex",
+      "regexInline": "$parse:regex.yaml?.dateRegex",
+      "text": "$parse:locales.yaml?.errorRegex.(lang)"
+    },
+    {
+      "id": "emptyError",
+      "text": "$parse:locales.yaml?.emptyError.(lang)"
+    }
+  ],
+  "textField": {
+    "meta": {
+      "text": "",
+      "textColor": "#003865",
+      "textSize": 16,
+      "weightFont": "bold"
+    },
+    "placeHolder": {
+      "meta": {
+        "text": "ej. 12/05/2020",
+        "textColor": "#829DB4",
+        "textSize": 16,
+        "weightFont": "regular"
+      }
+    }
+  },
+  "title": {
+    "meta": {
+      "text": "",
+      "textColor": "#003865",
+      "textSize": 12,
+      "weightFont": "regular"
+    }
+  },
+  "type": "interactiveDateTextField",
+  "validationErrors": [
+    {
+      "id": "errorRegex",
+      "regexInline": "$parse:regex.yaml?.dateRegex",
+      "text": "$parse:locales.yaml?.errorRegex.(lang)"
+    },
+    {
+      "id": "emptyError",
+      "text": "$parse:locales.yaml?.emptyError.(lang)"
+    }
+  ]
+}

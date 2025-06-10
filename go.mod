@@ -3,7 +3,7 @@ module bitbucket.org/bakingthecookie/sdui-components-api-go
 go 1.23.4
 
 require (
-	bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20250521175043-826b38b6e825
+	bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20250610222909-30d1018b97ac
 	bitbucket.org/bakingthecookie/sdui-iam-api-go v0.0.0-20250516125016-055007f57683
 	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.6-20250425153114-8976f5be98c1.1
 	buf.build/go/protovalidate v0.12.0
@@ -37,6 +37,8 @@ require (
 	github.com/go-errors/errors v1.4.2 // indirect
 	github.com/go-logr/logr v1.4.2 // indirect
 	github.com/go-logr/stdr v1.2.2 // indirect
+	github.com/goccy/go-json v0.10.5 // indirect
+	github.com/goccy/go-reflect v1.2.0 // indirect
 	github.com/golang-jwt/jwt/v5 v5.2.1 // indirect
 	github.com/google/cel-go v0.25.0 // indirect
 	github.com/google/generative-ai-go v0.20.1 // indirect

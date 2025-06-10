@@ -1,0 +1,22 @@
+{
+  "id": "progressbar",
+  "progressbar": {
+    "meta": {
+      "barBackgroundColor": "#AAE4EA",
+      "barColor": "#00C1D4",
+      "step": 1,
+      "totalSteps": 10
+    },
+    "title": {
+      "meta": {
+        "text": "Hola",
+        "textAlignment": "center",
+        "textColor": "#003865",
+        "textSize": 22,
+        "weightFont": "bold"
+      }
+    }
+  },
+  "required": true,
+  "type": "progressbar"
+}

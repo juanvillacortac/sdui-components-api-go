@@ -1,0 +1,19 @@
+{
+  "type": "bottomSheet",
+  "id": "bottomSheet",
+  "bottomSheet": {
+    "titleAction?": {},
+    "iconAction": {
+      "meta": {
+        "icon": "http://icon.com"
+      }
+    },
+    "title": {},
+    "content?": [
+      {
+        "title?": {},
+        "description?": {}
+      }
+    ]
+  }
+}

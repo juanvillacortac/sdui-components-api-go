@@ -1,0 +1,9 @@
+{
+  "type": "labelList",
+  "id": "labelList",
+  "labelList": {
+    "symbolColor": "#4F5151",
+    "symbol": "•",
+    "labels": []
+  }
+}

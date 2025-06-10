@@ -1,0 +1,55 @@
+{
+  "type": "bottomSheet",
+  "id": "bottomSheet",
+  "bottomSheet": {
+    "titleAction": {
+      "meta": {
+        "text": "¿Sabes qué es fuentes de ingresos?",
+        "textSize": 16,
+        "weightFont": "bold",
+        "textAlignment": "left",
+        "textColor": "#000000"
+      }
+    },
+    "iconAction": {
+      "meta": {
+        "icon": "http://icon.com"
+      }
+    },
+    "title": {
+      "meta": {
+        "text": "Desglose de gastos",
+        "textSize": 16,
+        "weightFont": "bold",
+        "textAlignment": "left",
+        "textColor": "#000000"
+      }
+    },
+    "content?": [
+      {
+        "title?": {
+          "meta": {
+            "text": "Ver más",
+            "textSize": 16,
+            "weightFont": "bold",
+            "textAlignment": "left",
+            "textColor": "#000000",
+            "underline": true,
+            "url?": "http://"
+          }
+        },
+        "description?": {
+          "meta": {
+            "text": "Ver más",
+            "textSize": 16,
+            "weightFont": "bold",
+            "textAlignment": "left",
+            "textColor": "#000000",
+            "underline": true,
+            "url?": "http://"
+          }
+        }
+      }
+    ]
+  }
+}

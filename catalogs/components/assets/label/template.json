@@ -1,0 +1,19 @@
+{
+  "id": "label",
+  "label": {
+    "paddingLeft?": 10,
+    "paddingRight?": 10,
+    "meta": {
+      "secondaryText?": "",
+      "secondaryTextColor?": "",
+      "secondaryWeightFont?": "",
+      "text": "Texto del label",
+      "textAlignment": "center",
+      "textColor": "",
+      "textSize": 10,
+      "weightFont": "bold"
+    }
+  },
+  "required": false,
+  "type": "label"
+}

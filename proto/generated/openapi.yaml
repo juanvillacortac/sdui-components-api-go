@@ -349,6 +349,8 @@ components:
             properties:
                 organizationId:
                     type: string
+                target:
+                    type: string
                 componentKey:
                     type: string
                 template:
@@ -356,9 +358,7 @@ components:
         GenerateNativeCustomComponentResponse:
             type: object
             properties:
-                kotlinSource:
-                    type: string
-                swiftSource:
+                source:
                     type: string
                 considerations:
                     type: string

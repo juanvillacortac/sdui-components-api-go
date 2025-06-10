@@ -1,0 +1,117 @@
+{
+  "type": "interactiveOptionsCard",
+  "id": "interactiveOptionsCard",
+  "required": true,
+  "isEnabled": true,
+  "expandableCard": {
+    "rightIcon": {
+      "meta": {
+        "icon": "https://media.corporacionbi.com/Imagenes/root/CreditCard/PQF8/alerta-bi-aqua.png"
+      }
+    },
+    "leftIcon": {
+      "meta": {
+        "icon": "https://media.corporacionbi.com/Imagenes/root/CreditCard/PQF8/alerta-bi-aqua.png"
+      }
+    },
+    "title": {
+      "meta": {
+        "text": "Alertas Bi Móvil",
+        "textSize": 12,
+        "weightFont": "bold",
+        "textColor": "#003865",
+        "textAlignment": "left"
+      }
+    },
+    "successTitle": {
+      "meta": {
+        "text": "¡Todo listo!",
+        "textSize": 12,
+        "weightFont": "bold",
+        "textColor": "#003865",
+        "textAlignment": "left"
+      }
+    },
+    "subtitleCollapsed": {
+      "meta": {
+        "text": "Presiona para activar Bi Móvil",
+        "textSize": 11,
+        "weightFont": "regular",
+        "textColor": "#4F5151",
+        "textAlignment": "left"
+      }
+    },
+    "subtitleExpandable": {
+      "meta": {
+        "text": "Presiona el botón ayuda para conocer más",
+        "textSize": 11,
+        "weightFont": "regular",
+        "textColor": "#4F5151",
+        "textAlignment": "left"
+      }
+    },
+    "successSubtitle": {
+      "meta": {
+        "text": "Presiona para desactivar Bi Móvil",
+        "textSize": 11,
+        "weightFont": "regular",
+        "textColor": "#4F5151",
+        "textAlignment": "left"
+      }
+    },
+    "helpIcon": {
+      "subtitleInfo": {
+        "meta": {
+          "text": "Con Bi Móvil recibirás mensajes SMS y notificaciones push para estar al tanto de todos los movimientos de tus cuentas",
+          "textSize": 11,
+          "weightFont": "regular",
+          "textColor": "#4F5151"
+        }
+      }
+    },
+    "optionsTitle": {
+      "meta": {
+        "text": "¿Deseas activar el servicio de Bi Móvil?",
+        "textSize": 14,
+        "weightFont": "regular",
+        "textAlignment": "left",
+        "textColor": "#003865"
+      }
+    },
+    "options": [
+      {
+        "id": "yesOption",
+        "label": {
+          "meta": {
+            "text": "Si",
+            "textSize": 14,
+            "weightFont": "bold",
+            "textAlignment": "left",
+            "textColor": "#00C1D4"
+          }
+        }
+      },
+      {
+        "id": "noOption",
+        "label": {
+          "meta": {
+            "text": "No",
+            "textSize": 14,
+            "weightFont": "bold",
+            "textAlignment": "left",
+            "textColor": "#00C1D4"
+          }
+        }
+      }
+    ],
+    "description": {
+      "meta": {
+        "text": "Este servicio tiene un costo de Q15.00 después de tres meses. Si ya posees un cobro de servicio de Bi Móvil o manejo de cuenta no tendrás un cargo adicionall",
+        "textSize": 11,
+        "weightFont": "regular",
+        "textAlignment": "left",
+        "textColor": "#4F5151"
+      }
+    }
+  }
+}

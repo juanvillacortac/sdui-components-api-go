@@ -1,0 +1,279 @@
+{
+  "bottomSheet": {
+    "content": [
+      {
+        "description": {
+          "meta": {
+            "text": "Este cálculo no es final, es una proyección aproximada de tus pagos. Ten presente que el resultado de tu solicitud, dependerá del monto solicitado y tu capacidad de pago.",
+            "textAlignment": "left",
+            "textColor": "#373939",
+            "textSize": 16,
+            "weightFont": "normal"
+          }
+        }
+      },
+      {
+        "description": {
+          "meta": {
+            "text": "Consiste en que el valor de tu cuota mensual será la misma cada mes durante toda la vigencia de tu préstamo. Es decir en cada cuota pagas una parte de intereses y abonas una parte al capital.",
+            "textAlignment": "left",
+            "textColor": "#373939",
+            "textSize": 16,
+            "weightFont": "normal"
+          }
+        },
+        "title": {
+          "meta": {
+            "text": "Cuota nivelada",
+            "textAlignment": "left",
+            "textColor": "#20626F",
+            "textSize": 16,
+            "underline": false,
+            "weightFont": "bold"
+          }
+        }
+      }
+    ],
+    "title": {
+      "meta": {
+        "text": "¡Recuerda!",
+        "textSize": 16,
+        "weightFont": "bold",
+        "textAlignment": "left",
+        "textColor": "#003865"
+      }
+    },
+    "titleAction": {
+      "meta": {
+        "text": "Detalles importantes",
+        "textSize": 14,
+        "weightFont": "bold",
+        "textAlignment": "left",
+        "textColor": "#003865"
+      }
+    },
+    "iconAction": {
+      "meta": {
+        "icon": "https://media.corporacionbi.com/Imagenes/root/Onboarding/Vector.png"
+      }
+    }
+  },
+  "collection": [
+    [
+      {
+        "description": {
+          "id": "quoteValue",
+          "meta": {
+            "text": "Q 4,166,66",
+            "textAlignment": "center",
+            "textColor": "#003865",
+            "textSize": 16,
+            "weightFont": "bold"
+          }
+        },
+        "title": {
+          "id": "quoteTitle",
+          "meta": {
+            "text": "Cuota",
+            "textAlignment": "center",
+            "textColor": "#373939",
+            "textSize": 16,
+            "weightFont": "normal"
+          }
+        }
+      },
+      {
+        "description": {
+          "id": "interestValue",
+          "meta": {
+            "text": "18%",
+            "textAlignment": "center",
+            "textColor": "#003865",
+            "textSize": 16,
+            "weightFont": "bold"
+          }
+        },
+        "title": {
+          "id": "interestTitle",
+          "meta": {
+            "text": "Interés mensual",
+            "textAlignment": "center",
+            "textColor": "#373939",
+            "textSize": 16,
+            "weightFont": "normal"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "description": {
+          "id": "quoteTypeValue",
+          "meta": {
+            "text": "Nivelada",
+            "textAlignment": "center",
+            "textColor": "#003865",
+            "textSize": 16,
+            "weightFont": "bold"
+          }
+        },
+        "title": {
+          "id": "quoteTypeTitle",
+          "meta": {
+            "text": "Tipo de cuota",
+            "textAlignment": "center",
+            "textColor": "#373939",
+            "textSize": 16,
+            "weightFont": "normal"
+          }
+        }
+      },
+      {
+        "description": {
+          "id": "payValue",
+          "meta": {
+            "text": "16 de Agosto",
+            "textAlignment": "center",
+            "textColor": "#003865",
+            "textSize": 16,
+            "weightFont": "bold"
+          }
+        },
+        "title": {
+          "id": "payTitle",
+          "meta": {
+            "text": "Primer pago",
+            "textAlignment": "center",
+            "textColor": "#373939",
+            "textSize": 16,
+            "weightFont": "normal"
+          }
+        }
+      }
+    ]
+  ],
+  "id": "calculator",
+  "isEnable": true,
+  "listPicker": {
+    "items": [
+      {
+        "id": 1,
+        "value": "12 meses"
+      },
+      {
+        "id": 2,
+        "value": "18 meses"
+      },
+      {
+        "id": 3,
+        "value": "24 meses"
+      },
+      {
+        "id": 4,
+        "value": "30 meses"
+      },
+      {
+        "id": 5,
+        "value": "36 meses"
+      },
+      {
+        "id": 6,
+        "value": "42 meses"
+      },
+      {
+        "id": 7,
+        "value": "48 meses"
+      },
+      {
+        "id": 8,
+        "value": "54 meses"
+      },
+      {
+        "id": 9,
+        "value": "60 meses"
+      }
+    ],
+    "parentId": "monthPickerCalculator",
+    "selectedValue": {
+      "id": 9,
+      "value": "60 meses"
+    },
+    "title": {
+      "meta": {
+        "text": "¿En cuántos meses deseas pagarlo?",
+        "textAlignment": "center",
+        "textColor": "#373939",
+        "textSize": 16,
+        "weightFont": "regular"
+      }
+    }
+  },
+  "required": true,
+  "sliderAmount": {
+    "id": "amountCalculator",
+    "isEditable": false,
+    "maxAmountTitle": {
+      "meta": {
+        "text": "Máx Q500,000.00",
+        "textAlignment": "right",
+        "textColor": "#575959",
+        "textSize": 12,
+        "weightFont": "regular"
+      }
+    },
+    "meta": {
+      "initialAmount": 5000,
+      "maxAmount": 500000,
+      "maxTrackTint": "#E0EEF0",
+      "minAmount": 5000,
+      "minTrackTint": "#2D8C9E",
+      "range": 5000
+    },
+    "minAmountTitle": {
+      "meta": {
+        "text": "Mín Q5,000.00",
+        "textAlignment": "left",
+        "textColor": "#575959",
+        "textSize": 12,
+        "weightFont": "regular"
+      }
+    },
+    "quotationAmount": {
+      "currency": {
+        "meta": {
+          "text": "Q",
+          "textAlignment": "center",
+          "textColor": "#003865",
+          "textSize": 28,
+          "weightFont": "bold"
+        }
+      },
+      "meta": {
+        "text": "",
+        "textAlignment": "center",
+        "textColor": "#000000",
+        "textSize": 10,
+        "weightFont": "regular"
+      },
+      "placeHolder": {
+        "meta": {
+          "text": "Ingresos totales mensuales",
+          "textAlignment": "center",
+          "textColor": "#c6c6c6",
+          "textSize": 10,
+          "weightFont": "regular"
+        }
+      }
+    },
+    "title": {
+      "meta": {
+        "text": "Monto a cotizar",
+        "textAlignment": "center",
+        "textColor": "#2D8C9E",
+        "textSize": 16,
+        "weightFont": "bold"
+      }
+    }
+  },
+  "type": "calculator"
+}

@@ -1,16 +1,12 @@
 package button
 
-import (
-	"context"
+import "bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages"
 
-	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages"
-)
-
-func ComponentHandler(ctx context.Context, req dynpages.ComponentHandlerRequest) (any, error) {
+func ComponentHandler(req dynpages.ComponentHandlerRequest) (any, error) {
 	meta := NewMetaFromMap(req.Meta)
 	template := NewButtonTemplateFromMap(req.Template)
-	if meta.Text != "" {
-		template.Text = meta.Text
-	}
+
+	template.applyMetaValues(meta)
+
 	return template, nil
 }

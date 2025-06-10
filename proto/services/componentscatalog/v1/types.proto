@@ -23,11 +23,11 @@ message CreateCustomComponentResponse {
 message UpdateCustomComponentRequest {
   string organization_id = 1 [(buf.validate.field).required = true];
   string component_key = 2 [(buf.validate.field).required = true];
-  string name = 3;
-  string description = 4;
-  bool active = 5;
-  google.protobuf.Struct input_schema = 6;
-  google.protobuf.Struct template_data = 7;
+  optional string name = 3;
+  optional string description = 4;
+  optional bool active = 5;
+  optional google.protobuf.Struct input_schema = 6;
+  optional google.protobuf.Struct template_data = 7;
 }
 
 message UpdateCustomComponentResponse {
@@ -114,9 +114,10 @@ message SuggestCustomComponentResponse {
 
 message GenerateNativeCustomComponentRequest {
   string organization_id = 1 [(buf.validate.field).required = true];
+  string target = 2;
   oneof payload {
-    string component_key = 2;
-    NativeCustomComponentPayload template = 3;
+    string component_key = 3;
+    NativeCustomComponentPayload template = 4;
   }
 }
 
@@ -127,7 +128,6 @@ message NativeCustomComponentPayload {
 }
 
 message GenerateNativeCustomComponentResponse {
-  string kotlin_source = 1;
-  string swift_source = 2;
-  string considerations = 3;
+  string source = 1;
+  string considerations = 2;
 }

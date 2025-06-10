@@ -1,0 +1,8 @@
+{
+  "id": "summaryQuotationCards",
+  "type": "summaryQuotationCards",
+  "required": true,
+  "summaryQuotationCards": [],
+  "checkbox?": {},
+  "checkboxWithLink?": {}
+}

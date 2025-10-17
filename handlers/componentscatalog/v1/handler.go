@@ -189,29 +189,35 @@ func (h *handlerImpl) GetComponentsList(ctx context.Context, req *connect.Reques
 		if !component.Active {
 			continue
 		}
-		response.Components = append(response.Components, component.ToSlimProtoMessage(true))
+		response.Components = append(response.Components, component.ToProtoMessage(true))
 	}
 	baseComponentsKeys, err := components.Repository.GetComponentKeys(ctx)
 	if err != nil {
 		return nil, err
 	}
 	componentsMap, _ := components.Repository.GetComponents(ctx, baseComponentsKeys)
+
 	for _, key := range baseComponentsKeys {
 		if v, ok := componentsMap[key]; ok && v.Options.Editor.Visible {
 			name := v.Options.Editor.Name
 			if name == "" {
 				name = v.Key
 			}
-			component := &componentscatalogv1.SlimComponent{
+			inputSchema, _ := dynpages.ToMap(v.InputSchema)
+			inputSchemaStruct, _ := structpb.NewStruct(inputSchema)
+			exampleMetaStruct, _ := structpb.NewStruct(v.InputSchema.ToMeta(true))
+			component := &componentscatalogv1.Component{
 				Active:         true,
 				OrganizationId: orgId,
 				ComponentKey:   v.Key,
 				Name:           name,
+				InputSchema:    inputSchemaStruct,
+				ExampleMeta:    exampleMetaStruct,
 			}
 			response.Components = append(response.Components, component)
 		}
 	}
-	slices.SortFunc(response.Components, func(a, b *componentscatalogv1.SlimComponent) int {
+	slices.SortFunc(response.Components, func(a, b *componentscatalogv1.Component) int {
 		return strings.Compare(a.Name, b.Name)
 	})
 	return connect.NewResponse(response), nil

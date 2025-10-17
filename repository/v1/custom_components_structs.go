@@ -55,6 +55,7 @@ func (component CustomComponent) ToProtoMessage(addPrefix bool) *componentscatal
 	templateData, _ := dynpages.ToMap(component.TemplateData)
 	inputSchemaStruct, _ := structpb.NewStruct(inputSchema)
 	templateDataStruct, _ := structpb.NewStruct(templateData)
+	exampleMetaStruct, _ := structpb.NewStruct(component.InputData.ToMeta(true))
 	key := component.ComponentKey
 	if addPrefix {
 		key = catalogs.CustomComponentsKeyPrefix + component.ComponentKey
@@ -66,6 +67,7 @@ func (component CustomComponent) ToProtoMessage(addPrefix bool) *componentscatal
 		Description:    component.Description,
 		Active:         component.Active,
 		IsCustom:       true,
+		ExampleMeta:    exampleMetaStruct,
 		InputSchema:    inputSchemaStruct,
 		TemplateData:   templateDataStruct,
 		CreatedAt:      timestamppb.New(component.CreatedAt),

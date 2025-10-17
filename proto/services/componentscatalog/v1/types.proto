@@ -65,7 +65,7 @@ message GetComponentsListRequest {
 }
 
 message GetComponentsListResponse {
-  repeated SlimComponent components = 1;
+  repeated Component components = 1;
 }
 
 message DeleteCustomComponentRequest {
@@ -83,6 +83,7 @@ message Component {
   string name = 3;
   string description = 4;
   bool active = 5;
+  google.protobuf.Struct example_meta = 11;
   google.protobuf.Struct input_schema = 6;
   google.protobuf.Struct template_data = 7;
   google.protobuf.Timestamp created_at = 8;

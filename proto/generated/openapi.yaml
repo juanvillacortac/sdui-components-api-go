@@ -282,6 +282,8 @@ components:
                     type: string
                 active:
                     type: boolean
+                exampleMeta:
+                    type: object
                 inputSchema:
                     type: object
                 templateData:
@@ -385,7 +387,7 @@ components:
                 components:
                     type: array
                     items:
-                        $ref: '#/components/schemas/SlimComponent'
+                        $ref: '#/components/schemas/Component'
         GetCustomComponentRequest:
             type: object
             properties:

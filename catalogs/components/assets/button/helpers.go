@@ -1,6 +1,6 @@
 package button
 
-func (template *ButtonTemplate) applyMetaValues(meta Meta) {
+func (template *ButtonTemplate) applyMetaValues(meta Meta, currentPage string) {
 	if meta.BorderColor != nil {
 		template.BorderColor = meta.BorderColor
 	}
@@ -40,6 +40,11 @@ func (template *ButtonTemplate) applyMetaValues(meta Meta) {
 		}
 		if meta.Action.Type != "" {
 			action.Type = meta.Action.Type
+		}
+		if meta.Action.Type == "flow" {
+			action.Type = "navigate"
+			str := "__flow_" + currentPage
+			action.Destination = &str
 		}
 
 		if meta.Action.Message != nil {

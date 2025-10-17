@@ -1,0 +1,129 @@
+properties:
+  - bindable: true
+    description: Texto del botón
+    key: text
+    label: Texto
+    objectProperties:
+      - bindable: true
+        defaultValue: Siguiente
+        key: value
+        label: Texto
+        type: string
+      - defaultValue: center
+        description: Alinceación del texto
+        key: alignment
+        label: Alineación
+        selectOptions:
+          - label: Izquierda
+            value: left
+          - label: Centro
+            value: center
+          - label: Derecha
+            value: right
+        type: select
+      - defaultValue: '#ffffff'
+        description: Color del texto
+        key: color
+        label: Color
+        type: color
+      - defaultValue: 16
+        description: Color del texto
+        key: size
+        label: Tamaño de la fuente (en pixeles)
+        type: number
+        validationRules:
+          - message: El valor debe ser mayor o igual a 6 pixeles
+            type: minNumericValue
+            value: 6
+          - message: El valor debe ser menor o igual a 72 pixeles
+            type: maxNumericValue
+            value: 72
+      - defaultValue: bold
+        key: weightFont
+        label: Peso de la fuente
+        selectOptions:
+          - label: Regular
+            value: regular
+          - label: Bold
+            value: bold
+        type: select
+    type: object
+  - defaultValue: false
+    key: alwaysActive
+    label: ¿Siempre activo?
+    objectProperties:
+      - bindable: true
+        defaultValue: Siguiente
+        key: value
+        label: Texto
+        type: string
+      - defaultValue: center
+        description: Alinceación del texto
+        key: alignment
+        label: Alineación
+        selectOptions:
+          - label: Izquierda
+            value: left
+          - label: Centro
+            value: center
+          - label: Derecha
+            value: right
+        type: select
+      - defaultValue: '#ffffff'
+        description: Color del texto
+        key: color
+        label: Color
+        type: color
+      - defaultValue: 16
+        description: Color del texto
+        key: size
+        label: Tamaño de la fuente (en pixeles)
+        type: number
+        validationRules:
+          - message: El valor debe ser mayor o igual a 6 pixeles
+            type: minNumericValue
+            value: 6
+          - message: El valor debe ser menor o igual a 72 pixeles
+            type: maxNumericValue
+            value: 72
+      - defaultValue: bold
+        key: weightFont
+        label: Peso de la fuente
+        selectOptions:
+          - label: Regular
+            value: regular
+          - label: Bold
+            value: bold
+        type: select
+    type: boolean
+  - description: Acción del botón
+    key: action
+    label: ''
+    objectProperties:
+      - defaultValue: ''
+        description: Acción que realizará el botón al ser presionado
+        key: type
+        label: Tipo de acción
+        selectOptions:
+          - label: No hacer nada
+            value: none
+          - label: Navegar a otra página
+            value: navigate
+          - label: Ejecutar flujo
+            value: flow
+        type: select
+      - description: Key de la página para la cual se navegará al presionar el botón
+        key: destination
+        label: Destino de navegación
+        type: string
+    type: object
+  - defaultValue: '#333333'
+    description: Color de fondo del botón
+    key: enableBackgroundColor
+    label: Color
+    type: color
+  - defaultValue: '#666666'
+    description: Color de fondo del botón cuando esté deshabilitado
+    key: disableBackgroundColor
+    label: Color del fondo del botón (deshabilitado)
+    type: color

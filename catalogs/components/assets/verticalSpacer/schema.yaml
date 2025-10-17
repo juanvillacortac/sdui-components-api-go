@@ -1,7 +1,7 @@
 properties:
-  - key: text
-    label: Texto del componente
-    description: El texto que se mostrará en el componente.
-    type: string
+  - defaultValue: 16
+    description: 'Altura para el espaciador vertical, en pixeles.'
+    key: height
+    label: Altura en pixeles
     required: true
-    bindable: true
+    type: number

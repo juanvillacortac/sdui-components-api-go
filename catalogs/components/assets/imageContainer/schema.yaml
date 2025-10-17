@@ -1,0 +1,24 @@
+
+properties:
+  - description: Propiedades de la imagen
+    key: image
+    label: Contenedor de imagen
+    objectProperties:
+      - defaultValue: >-
+          https://wallpapers.com/images/hd/placeholder-image-icon-xnza9huzqnpnrpyd.png
+        key: icon
+        label: URL de la imagen
+        required: true
+        type: string
+      - defaultValue: 320
+        key: width
+        label: Ancho en pixeles de la imagen
+        required: true
+        type: number
+      - defaultValue: 320
+        key: height
+        label: Alto en pixeles de la imagen
+        required: true
+        type: number
+    required: true
+    type: object

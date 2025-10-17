@@ -1,0 +1,215 @@
+properties:
+  - description: Id único del componente (para los parámetros)
+    key: id
+    label: Id del componente
+    required: true
+    type: string
+  - defaultValue: false
+    description: Indica si es obligatorio llenar este campo para pasar a otra página
+    key: required
+    label: Es un campo obligatorio
+    type: boolean
+  - defaultValue: 8
+    key: minLength
+    label: Mínimo de caracteres
+    type: number
+  - defaultValue: 8
+    key: maxLength
+    label: Máximo de caracteres
+    type: number
+  - bindable: true
+    key: title
+    label: Título
+    objectProperties:
+      - bindable: true
+        defaultValue: Título del campo
+        key: text
+        label: Texto
+        type: string
+      - defaultValue: left
+        description: Alinceación del texto
+        key: alignment
+        label: Alineación
+        selectOptions:
+          - label: Izquierda
+            value: left
+          - label: Centro
+            value: center
+          - label: Derecha
+            value: right
+        type: select
+      - defaultValue: '#000000'
+        description: Color del texto
+        key: color
+        label: Color
+        type: color
+      - defaultValue: 16
+        description: Color del texto
+        key: size
+        label: Tamaño de la fuente (en pixeles)
+        type: number
+        validationRules:
+          - message: El valor debe ser mayor o igual a 6 pixeles
+            type: minNumericValue
+            value: 6
+          - message: El valor debe ser menor o igual a 72 pixeles
+            type: maxNumericValue
+            value: 72
+      - defaultValue: bold
+        key: weightFont
+        label: Peso de la fuente
+        selectOptions:
+          - label: Regular
+            value: regular
+          - label: Bold
+            value: bold
+        type: select
+    required: true
+    type: object
+  - bindable: true
+    description: Texto del campo de texto
+    key: content
+    label: Texto
+    objectProperties:
+      - bindable: true
+        defaultValue: ''
+        key: text
+        label: Texto
+        type: string
+      - defaultValue: left
+        description: Alinceación del texto
+        key: alignment
+        label: Alineación
+        selectOptions:
+          - label: Izquierda
+            value: left
+          - label: Centro
+            value: center
+          - label: Derecha
+            value: right
+        type: select
+      - defaultValue: '#222222'
+        description: Color del texto
+        key: color
+        label: Color
+        type: color
+      - defaultValue: 14
+        description: Color del texto
+        key: size
+        label: Tamaño de la fuente (en pixeles)
+        type: number
+        validationRules:
+          - message: El valor debe ser mayor o igual a 6 pixeles
+            type: minNumericValue
+            value: 6
+          - message: El valor debe ser menor o igual a 72 pixeles
+            type: maxNumericValue
+            value: 72
+      - defaultValue: bold
+        key: weightFont
+        label: Peso de la fuente
+        selectOptions:
+          - label: Regular
+            value: regular
+          - label: Bold
+            value: bold
+        type: select
+    type: object
+  - bindable: true
+    key: prefixText
+    label: Prefijo de la moneda
+    objectProperties:
+      - bindable: true
+        defaultValue: GTQ
+        key: text
+        label: Texto
+        type: string
+      - defaultValue: left
+        description: Alinceación del texto
+        key: alignment
+        label: Alineación
+        selectOptions:
+          - label: Izquierda
+            value: left
+          - label: Centro
+            value: center
+          - label: Derecha
+            value: right
+        type: select
+      - defaultValue: '#829DB4'
+        description: Color del texto
+        key: color
+        label: Color
+        type: color
+      - defaultValue: 14
+        description: Color del texto
+        key: size
+        label: Tamaño de la fuente (en pixeles)
+        type: number
+        validationRules:
+          - message: El valor debe ser mayor o igual a 6 pixeles
+            type: minNumericValue
+            value: 6
+          - message: El valor debe ser menor o igual a 72 pixeles
+            type: maxNumericValue
+            value: 72
+      - defaultValue: bold
+        key: weightFont
+        label: Peso de la fuente
+        selectOptions:
+          - label: Regular
+            value: regular
+          - label: Bold
+            value: bold
+        type: select
+    required: true
+    type: object
+  - bindable: true
+    description: Placeholder del campo de texto
+    key: placeholder
+    label: Placeholder
+    objectProperties:
+      - bindable: true
+        defaultValue: 'ej: 2000.00'
+        key: text
+        label: Texto
+        type: string
+      - defaultValue: left
+        description: Alinceación del texto
+        key: alignment
+        label: Alineación
+        selectOptions:
+          - label: Izquierda
+            value: left
+          - label: Centro
+            value: center
+          - label: Derecha
+            value: right
+        type: select
+      - defaultValue: '#829DB4'
+        description: Color del texto
+        key: color
+        label: Color
+        type: color
+      - defaultValue: 14
+        description: Color del texto
+        key: size
+        label: Tamaño de la fuente (en pixeles)
+        type: number
+        validationRules:
+          - message: El valor debe ser mayor o igual a 6 pixeles
+            type: minNumericValue
+            value: 6
+          - message: El valor debe ser menor o igual a 72 pixeles
+            type: maxNumericValue
+            value: 72
+      - defaultValue: bold
+        key: weightFont
+        label: Peso de la fuente
+        selectOptions:
+          - label: Regular
+            value: regular
+          - label: Bold
+            value: bold
+        type: select
+    type: object

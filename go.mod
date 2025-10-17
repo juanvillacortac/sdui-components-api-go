@@ -3,7 +3,7 @@ module bitbucket.org/bakingthecookie/sdui-components-api-go
 go 1.23.4
 
 require (
-	bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20250610222909-30d1018b97ac
+	bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20251017223253-0b68d26f61a7
 	bitbucket.org/bakingthecookie/sdui-iam-api-go v0.0.0-20250516125016-055007f57683
 	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.6-20250425153114-8976f5be98c1.1
 	buf.build/go/protovalidate v0.12.0
@@ -32,6 +32,7 @@ require (
 	github.com/BurntSushi/toml v0.3.1 // indirect
 	github.com/antlr4-go/antlr/v4 v4.13.0 // indirect
 	github.com/btnguyen2k/consu/checksum v1.1.1 // indirect
+	github.com/expr-lang/expr v1.17.5 // indirect
 	github.com/felixge/httpsnoop v1.0.4 // indirect
 	github.com/go-chi/chi/v5 v5.1.0 // indirect
 	github.com/go-errors/errors v1.4.2 // indirect

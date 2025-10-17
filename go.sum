@@ -1,5 +1,5 @@
-bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20250610222909-30d1018b97ac h1:D4wZA7D6Jc5VtPiWK0GFMz2tJXujcA+OJugX5WZ/35s=
-bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20250610222909-30d1018b97ac/go.mod h1:wWbd/FWLyVmPtN89shSR87jZM9yqS58zShOy5or0/XA=
+bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20251017223253-0b68d26f61a7 h1:squm4EbucLfKB0nnLTB5oiBfjur4rxgXIkQ/JA2Xtls=
+bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20251017223253-0b68d26f61a7/go.mod h1:Eh/XHHAPGKqf78oZjlCbHSqQOa5ArS4QsM8fz1HVaPg=
 bitbucket.org/bakingthecookie/sdui-iam-api-go v0.0.0-20250516125016-055007f57683 h1:oxQAbNUMAI7U+Eb9b/8Blq5n8UBQNqbDuBDmFwAESnI=
 bitbucket.org/bakingthecookie/sdui-iam-api-go v0.0.0-20250516125016-055007f57683/go.mod h1:GS3ZFFVZhcI0QCnWHNs2mPDV4sYMbS8cVHVsrl0nZiI=
 buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.6-20250425153114-8976f5be98c1.1 h1:YhMSc48s25kr7kv31Z8vf7sPUIq5YJva9z1mn/hAt0M=
@@ -42,6 +42,8 @@ github.com/cpuguy83/go-md2man/v2 v2.0.6/go.mod h1:oOW0eioCTA6cOiMLiUPZOpcVxMig6N
 github.com/davecgh/go-spew v1.1.0/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
 github.com/davecgh/go-spew v1.1.1 h1:vj9j/u1bqnvCEfJOwUhtlOARqs3+rkHYY13jYWTU97c=
 github.com/davecgh/go-spew v1.1.1/go.mod h1:J7Y8YcW2NihsgmVo/mv3lAwl/skON4iLHjSsI+c5H38=
+github.com/expr-lang/expr v1.17.5 h1:i1WrMvcdLF249nSNlpQZN1S6NXuW9WaOfF5tPi3aw3k=
+github.com/expr-lang/expr v1.17.5/go.mod h1:8/vRC7+7HBzESEqt5kKpYXxrxkr31SaO8r40VO/1IT4=
 github.com/fatih/camelcase v1.0.0 h1:hxNvNX/xYBp0ovncs8WyWZrOrpBNub/JfaMvbURyft8=
 github.com/fatih/camelcase v1.0.0/go.mod h1:yN2Sb0lFhZJUdVvtELVWefmrXpuZESvPmqwoZc+/fpc=
 github.com/felixge/httpsnoop v1.0.4 h1:NFTV2Zj1bL4mc9sqWACXbQFVBBg2W3GPvqp8/ESS2Wg=

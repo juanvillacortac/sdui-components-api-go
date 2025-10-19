@@ -53,7 +53,7 @@ func (template *ButtonTemplate) applyMetaValues(generalParams api.GeneralParams,
 			switch generalParams.Platform {
 			case api.PlatformWeb:
 			default:
-				destination := path.Join("/api/flows/renderer/v1/render_page", *action.Destination)
+				destination := path.Join("/api/flows/renderer/v1/render_page", *action.Destination+"_"+generalParams.Platform)
 				action.Destination = &destination
 			}
 		}

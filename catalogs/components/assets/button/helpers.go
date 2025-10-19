@@ -45,15 +45,16 @@ func (template *ButtonTemplate) applyMetaValues(generalParams api.GeneralParams,
 			action.Type = meta.Action.Type
 		}
 		if action.Type == "flow" {
-			destination := path.Join("/api/flows/renderer/v1/render_page", "__flow_"+meta.CurrentPage)
+			destination := "__flow_" + meta.CurrentPage
 			action.Destination = &destination
 			action.Type = "navigate"
-		} else if meta.Action.Destination != "" {
+		}
+		if meta.Action.Destination != "" {
 			action.Destination = &meta.Action.Destination
 			switch generalParams.Platform {
 			case api.PlatformWeb:
 			default:
-				destination := path.Join("/api/flows/renderer/v1/render_page", *action.Destination+"_"+generalParams.Platform)
+				destination := path.Join("/api/flows/renderer/v1/render_page", *action.Destination)
 				action.Destination = &destination
 			}
 		}

@@ -6,8 +6,7 @@ func ComponentHandler(req dynpages.ComponentHandlerRequest) (any, error) {
 	meta := NewMetaFromMap(req.Meta)
 	template := NewButtonTemplateFromMap(req.Template)
 
-	currentPage, _ := req.Meta["@currentPage"].(string)
-	template.applyMetaValues(meta, currentPage)
+	template.applyMetaValues(req.GeneralParams, meta)
 
 	return template, nil
 }

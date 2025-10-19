@@ -282,11 +282,11 @@ components:
                     type: string
                 active:
                     type: boolean
-                exampleMeta:
-                    type: object
                 inputSchema:
                     type: object
                 templateData:
+                    type: object
+                exampleMeta:
                     type: object
                 createdAt:
                     type: string
@@ -387,7 +387,7 @@ components:
                 components:
                     type: array
                     items:
-                        $ref: '#/components/schemas/Component'
+                        $ref: '#/components/schemas/SlimComponent'
         GetCustomComponentRequest:
             type: object
             properties:
@@ -449,6 +449,10 @@ components:
                     format: date-time
                 isCustom:
                     type: boolean
+                inputSchema:
+                    type: object
+                exampleMeta:
+                    type: object
         SuggestCustomComponentRequest:
             type: object
             properties:
@@ -462,6 +466,8 @@ components:
                 html:
                     type: string
                 css:
+                    type: string
+                meta:
                     type: string
                 considerations:
                     type: string

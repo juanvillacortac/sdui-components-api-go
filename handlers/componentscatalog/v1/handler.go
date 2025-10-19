@@ -189,35 +189,35 @@ func (h *handlerImpl) GetComponentsList(ctx context.Context, req *connect.Reques
 		if !component.Active {
 			continue
 		}
-		response.Components = append(response.Components, component.ToProtoMessage(true))
+		response.Components = append(response.Components, component.ToSlimProtoMessage(true))
 	}
 	baseComponentsKeys, err := components.Repository.GetComponentKeys(ctx)
 	if err != nil {
 		return nil, err
 	}
 	componentsMap, _ := components.Repository.GetComponents(ctx, baseComponentsKeys)
-
 	for _, key := range baseComponentsKeys {
 		if v, ok := componentsMap[key]; ok && v.Options.Editor.Visible {
 			name := v.Options.Editor.Name
 			if name == "" {
 				name = v.Key
 			}
-			inputSchema, _ := dynpages.ToMap(v.InputSchema)
-			inputSchemaStruct, _ := structpb.NewStruct(inputSchema)
-			exampleMetaStruct, _ := structpb.NewStruct(v.InputSchema.ToMeta(true))
-			component := &componentscatalogv1.Component{
+			component := &componentscatalogv1.SlimComponent{
 				Active:         true,
 				OrganizationId: orgId,
 				ComponentKey:   v.Key,
 				Name:           name,
-				InputSchema:    inputSchemaStruct,
-				ExampleMeta:    exampleMetaStruct,
+			}
+			if v.InputSchema != nil {
+				inputSchemaMap, _ := dynpages.ToMap(v.InputSchema)
+				exampleMetaMap := v.InputSchema.ToMeta(true)
+				component.InputSchema, _ = structpb.NewStruct(inputSchemaMap)
+				component.ExampleMeta, _ = structpb.NewStruct(exampleMetaMap)
 			}
 			response.Components = append(response.Components, component)
 		}
 	}
-	slices.SortFunc(response.Components, func(a, b *componentscatalogv1.Component) int {
+	slices.SortFunc(response.Components, func(a, b *componentscatalogv1.SlimComponent) int {
 		return strings.Compare(a.Name, b.Name)
 	})
 	return connect.NewResponse(response), nil
@@ -440,7 +440,8 @@ func (h *handlerImpl) SuggestCustomComponent(ctx context.Context, req *connect.R
 	}
 
 	htmlCode, tempOutput := ai.ExtractTextContent(rawGeneratedOutput, "--- HTML_COMPONENT_START ---", "--- HTML_COMPONENT_END ---")
-	cssCode, explanations := ai.ExtractTextContent(tempOutput, "--- CUSTOM_CSS_START ---", "--- CUSTOM_CSS_END ---")
+	cssCode, tempOutput := ai.ExtractTextContent(tempOutput, "--- CUSTOM_CSS_START ---", "--- CUSTOM_CSS_END ---")
+	metaCode, explanations := ai.ExtractTextContent(tempOutput, "--- MOCK_PAYLOAD_START ---", "--- MOCK_PAYLOAD_END ---")
 
 	if strings.EqualFold(strings.TrimSpace(cssCode), "N/A") {
 		cssCode = ""
@@ -451,6 +452,7 @@ func (h *handlerImpl) SuggestCustomComponent(ctx context.Context, req *connect.R
 	response := &componentscatalogv1.SuggestCustomComponentResponse{
 		Html:           htmlCode,
 		Css:            cssCode,
+		Meta:           metaCode,
 		Considerations: explanations,
 	}
 	return connect.NewResponse(response), nil

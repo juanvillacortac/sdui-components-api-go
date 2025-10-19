@@ -65,7 +65,7 @@ message GetComponentsListRequest {
 }
 
 message GetComponentsListResponse {
-  repeated Component components = 1;
+  repeated SlimComponent components = 1;
 }
 
 message DeleteCustomComponentRequest {
@@ -83,12 +83,12 @@ message Component {
   string name = 3;
   string description = 4;
   bool active = 5;
-  google.protobuf.Struct example_meta = 11;
   google.protobuf.Struct input_schema = 6;
   google.protobuf.Struct template_data = 7;
-  google.protobuf.Timestamp created_at = 8;
-  google.protobuf.Timestamp updated_at = 9;
-  bool is_custom = 10;
+  google.protobuf.Struct example_meta = 8;
+  google.protobuf.Timestamp created_at = 9;
+  google.protobuf.Timestamp updated_at = 10;
+  bool is_custom = 11;
 }
 
 message SlimComponent {
@@ -100,6 +100,8 @@ message SlimComponent {
   google.protobuf.Timestamp created_at = 6;
   google.protobuf.Timestamp updated_at = 7;
   bool is_custom = 8;
+  google.protobuf.Struct input_schema = 9;
+  google.protobuf.Struct example_meta = 10;
 }
 
 message SuggestCustomComponentRequest {
@@ -110,7 +112,8 @@ message SuggestCustomComponentRequest {
 message SuggestCustomComponentResponse {
   string html = 1;
   string css = 2;
-  string considerations = 3;
+  string meta = 3;
+  string considerations = 4;
 }
 
 message GenerateNativeCustomComponentRequest {

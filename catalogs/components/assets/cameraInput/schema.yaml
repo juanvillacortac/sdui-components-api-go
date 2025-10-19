@@ -1,0 +1,119 @@
+properties:
+    - key: id
+      label: Id del componente
+      description: Id único del componente (para los parámetros)
+      type: string
+      required: true
+      value: null
+      bindable: false
+      componentRef: null
+      objectProperties: []
+      arrayItemSchema: null
+    - key: required
+      label: Es un campo obligatorio
+      description: Indica si es obligatorio llenar este campo para pasar a otra página
+      type: boolean
+      required: false
+      defaultValue: true
+      value: null
+      bindable: false
+      componentRef: null
+      objectProperties: []
+      arrayItemSchema: null
+    - key: title
+      label: Título
+      description: ""
+      type: object
+      required: true
+      value: null
+      bindable: true
+      componentRef: null
+      objectProperties:
+        - key: value
+          label: Texto
+          description: ""
+          type: string
+          required: false
+          defaultValue: Carga una imagen
+          value: null
+          bindable: true
+          componentRef: null
+          objectProperties: []
+          arrayItemSchema: null
+        - key: color
+          label: Color
+          description: Color del texto
+          type: color
+          required: false
+          defaultValue: '#003865'
+          value: null
+          bindable: false
+          componentRef: null
+          objectProperties: []
+          arrayItemSchema: null
+      arrayItemSchema: null
+    - key: subtitle
+      label: Subtítulo
+      description: ""
+      type: object
+      required: true
+      value: null
+      bindable: true
+      componentRef: null
+      objectProperties:
+        - key: value
+          label: Texto
+          description: ""
+          type: string
+          required: false
+          defaultValue: Carga una imagen o toma una fotografía
+          value: null
+          bindable: true
+          componentRef: null
+          objectProperties: []
+          arrayItemSchema: null
+        - key: color
+          label: Color
+          description: Color del texto
+          type: color
+          required: false
+          defaultValue: '#003865'
+          value: null
+          bindable: false
+          componentRef: null
+          objectProperties: []
+          arrayItemSchema: null
+      arrayItemSchema: null
+    - key: success
+      label: Título en caso de estar lleno el campo
+      description: ""
+      type: object
+      required: false
+      value: null
+      bindable: true
+      componentRef: null
+      objectProperties:
+        - key: value
+          label: Texto
+          description: ""
+          type: string
+          required: false
+          defaultValue: ¡Todo listo!
+          value: null
+          bindable: true
+          componentRef: null
+          objectProperties: []
+          arrayItemSchema: null
+        - key: color
+          label: Color
+          description: Color del texto
+          type: color
+          required: false
+          defaultValue: '#003865'
+          value: null
+          bindable: false
+          componentRef: null
+          objectProperties: []
+          arrayItemSchema: null
+      arrayItemSchema: null
+

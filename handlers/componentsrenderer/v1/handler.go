@@ -13,6 +13,9 @@ import (
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages"
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages/engine"
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages/engine/runtimes/vm"
+	// "bitbucket.org/bakingthecookie/sdui-core-go/pkg/modules"
+	// "bitbucket.org/bakingthecookie/sdui-core-go/pkg/modules/actions"
+	// iam "bitbucket.org/bakingthecookie/sdui-iam-api-go/client"
 	"buf.build/go/protovalidate"
 	"connectrpc.com/connect"
 	"google.golang.org/protobuf/types/known/structpb"
@@ -49,6 +52,8 @@ func (h *handlerImpl) ComponentExecutor(ctx context.Context, req *connect.Reques
 	}
 	ctx = context.WithValue(ctx, dynpages.GeneralParamsRenderContextKey, generalParams)
 
+	orgId := req.Msg.GetOrganizationId()
+
 	vm, err := vm.NewVMRuntime(h.engine.GoSymbols)
 	if err != nil {
 		return nil, err
@@ -75,14 +80,22 @@ func (h *handlerImpl) ComponentExecutor(ctx context.Context, req *connect.Reques
 	ctx = context.WithValue(ctx, dynpages.ComponentCollectionRepositoryContextKey, req.Msg.Collection)
 	ctx = context.WithValue(ctx, "organization_id", req.Msg.OrganizationId)
 
+	// var valid bool
 	var componentsToRender []engine.RenderComponentRequest
 	for _, item := range req.Msg.GetBatch() {
 		meta := item.GetMeta().AsMap()
 		componentKey := item.GetComponent()
 		if v, ok := strings.CutPrefix(componentKey, catalogs.CustomComponentsKeyPrefix); ok {
+			// if !valid {
+			// 		if err := iam.CheckAction(generalParams, orgId, modules.ModuleKeys.Flows, actions.Flows.View, actions.Flows.RenderPages); err != nil {
+			// 			return nil, err
+			// 		} else {
+			// 			valid = true
+			// 	}
+			// }
 			componentKey = "custom"
 			meta = map[string]any{
-				"organizationId": req.Msg.OrganizationId,
+				"organizationId": orgId,
 				"key":            v,
 				"data":           meta,
 			}

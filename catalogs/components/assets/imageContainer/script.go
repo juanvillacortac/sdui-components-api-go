@@ -9,6 +9,6 @@ import (
 func ComponentHandler(ctx context.Context, req dynpages.ComponentHandlerRequest) (any, error) {
 	meta := NewMetaFromMap(req.Meta)
 	template := NewImageContainerTemplateFromMap(req.Template)
-	template.applyMetaValues(meta)
+	template.applyMetaValues(req.GeneralParams, meta)
 	return template, nil
 }

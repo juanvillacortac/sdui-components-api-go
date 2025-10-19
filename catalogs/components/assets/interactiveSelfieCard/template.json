@@ -1,0 +1,102 @@
+{
+  "expandableCard": {
+    "description": {
+      "meta": {
+        "text": "$parse:locales.yaml?.description.(lang)",
+        "textAlignment": "center",
+        "textColor": "#003865",
+        "textSize": 12,
+        "weightFont": "normal"
+      }
+    },
+    "errorSubtitle": {
+      "meta": {
+        "text": "Presiona para repetir",
+        "textColor": "#003865",
+        "textSize": 14,
+        "weightFont": "regular"
+      }
+    },
+    "errorSubtitleExpandable": {
+      "meta": {
+        "text": "Presiona el botón para repetir",
+        "textColor": "#003865",
+        "textSize": 14,
+        "weightFont": "regular"
+      }
+    },
+    "errorTitle": {
+      "meta": {
+        "text": "Algo salió mal...",
+        "textColor": "#003865",
+        "textSize": 16,
+        "weightFont": "bold"
+      }
+    },
+    "icon": {
+      "meta": {
+        "icon": "http://icon.com"
+      }
+    },
+    "preview": {
+      "placeHolder?": {
+        "icon": "http://icon.com"
+      },
+      "value?": ""
+    },
+    "subtitleCollapsed": {
+      "meta": {
+        "text": "Presiona para continuar",
+        "textColor": "#003865",
+        "textSize": 14,
+        "weightFont": "regular"
+      }
+    },
+    "subtitleExpandable": {
+      "meta": {
+        "text": "Presiona el botón para continuar",
+        "textColor": "#003865",
+        "textSize": 14,
+        "weightFont": "regular"
+      }
+    },
+    "successSubtitle": {
+      "meta": {
+        "text": "$parse:locales.yaml?.successSubtitle.(lang)",
+        "textColor": "#003865",
+        "textSize": 12,
+        "weightFont": "regular"
+      }
+    },
+    "successSubtitleCollapse": {
+      "meta": {
+        "text": "Presiona para ver tu selfie",
+        "textColor": "#003865",
+        "textSize": 14,
+        "weightFont": "regular"
+      }
+    },
+    "successTitle": {
+      "meta": {
+        "text": "¡Todo listo!",
+        "textColor": "#003865",
+        "textSize": 16,
+        "weightFont": "bold"
+      }
+    },
+    "title": {
+      "meta": {
+        "text": "$parse:locales.yaml?.title.(lang)",
+        "textColor": "#003865",
+        "textSize": 14,
+        "weightFont": "bold"
+      }
+    }
+  },
+  "id": "interactiveSelfieCard",
+  "isEnable": true,
+  "required": true,
+  "shouldRecordVideo?": false,
+  "type": "interactiveSelfieCard",
+  "value": ""
+}

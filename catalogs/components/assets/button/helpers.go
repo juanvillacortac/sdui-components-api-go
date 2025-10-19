@@ -1,6 +1,12 @@
 package button
 
-func (template *ButtonTemplate) applyMetaValues(meta Meta, currentPage string) {
+import (
+	"path"
+
+	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/api"
+)
+
+func (template *ButtonTemplate) applyMetaValues(generalParams api.GeneralParams, meta Meta) {
 	if meta.BorderColor != nil {
 		template.BorderColor = meta.BorderColor
 	}
@@ -32,19 +38,24 @@ func (template *ButtonTemplate) applyMetaValues(meta Meta, currentPage string) {
 		action := Action{
 			Type: "navigate",
 		}
-		if meta.Action.Destination != "" {
-			action.Destination = &meta.Action.Destination
-		}
 		if meta.Action.Endpoint != "" {
 			action.Endpoint = &meta.Action.Endpoint
 		}
 		if meta.Action.Type != "" {
 			action.Type = meta.Action.Type
 		}
-		if meta.Action.Type == "flow" {
+		if action.Type == "flow" {
+			destination := path.Join("/api/flows/renderer/v1/render_page", "__flow_"+meta.CurrentPage)
+			action.Destination = &destination
 			action.Type = "navigate"
-			str := "__flow_" + currentPage
-			action.Destination = &str
+		} else if meta.Action.Destination != "" {
+			action.Destination = &meta.Action.Destination
+			switch generalParams.Platform {
+			case api.PlatformWeb:
+			default:
+				destination := path.Join("/api/flows/renderer/v1/render_page", *action.Destination)
+				action.Destination = &destination
+			}
 		}
 
 		if meta.Action.Message != nil {

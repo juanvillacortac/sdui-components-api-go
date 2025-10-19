@@ -254,6 +254,12 @@ func (template *InteractiveTextFieldTemplate) applyMetaValues(ctx context.Contex
 	}
 	if meta.KeyboardType != "" {
 		template.KeyboardType = meta.KeyboardType
+	} else if meta.Regex != "" {
+		result := AnalyzeRegex(meta.Regex)
+		switch result {
+		case NumericOnly:
+			template.KeyboardType = "DECIMAL"
+		}
 	}
 	if meta.CustomBorderColor != nil {
 		template.CustomBorderColor = meta.CustomBorderColor

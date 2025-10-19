@@ -55,11 +55,11 @@ func (component CustomComponent) ToProtoMessage(addPrefix bool) *componentscatal
 	templateData, _ := dynpages.ToMap(component.TemplateData)
 	inputSchemaStruct, _ := structpb.NewStruct(inputSchema)
 	templateDataStruct, _ := structpb.NewStruct(templateData)
-	exampleMetaStruct, _ := structpb.NewStruct(component.InputData.ToMeta(true))
 	key := component.ComponentKey
 	if addPrefix {
 		key = catalogs.CustomComponentsKeyPrefix + component.ComponentKey
 	}
+	exampleMeta, _ := structpb.NewStruct(component.InputData.ToMeta(true))
 	msg := &componentscatalogv1.Component{
 		OrganizationId: component.OrganizationID,
 		ComponentKey:   key,
@@ -67,9 +67,9 @@ func (component CustomComponent) ToProtoMessage(addPrefix bool) *componentscatal
 		Description:    component.Description,
 		Active:         component.Active,
 		IsCustom:       true,
-		ExampleMeta:    exampleMetaStruct,
 		InputSchema:    inputSchemaStruct,
 		TemplateData:   templateDataStruct,
+		ExampleMeta:    exampleMeta,
 		CreatedAt:      timestamppb.New(component.CreatedAt),
 		UpdatedAt:      timestamppb.New(component.UpdatedAt),
 	}
@@ -91,6 +91,12 @@ func (component CustomComponent) ToSlimProtoMessage(addPrefix bool) *componentsc
 		IsCustom:       true,
 		CreatedAt:      timestamppb.New(component.CreatedAt),
 		UpdatedAt:      timestamppb.New(component.UpdatedAt),
+	}
+	if len(component.InputData.Properties) > 0 {
+		inputSchemaMap, _ := dynpages.ToMap(component.InputData)
+		exampleMetaMap := component.InputData.ToMeta(true)
+		msg.InputSchema, _ = structpb.NewStruct(inputSchemaMap)
+		msg.ExampleMeta, _ = structpb.NewStruct(exampleMetaMap)
 	}
 
 	return msg

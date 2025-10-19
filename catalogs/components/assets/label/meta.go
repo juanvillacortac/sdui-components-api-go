@@ -3,11 +3,14 @@ package label
 import "bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages"
 
 type Meta struct {
-	Text       string `json:"text"`
-	Alignment  string `json:"alignment"`
-	Color      string `json:"color"`
-	FontSize   *int   `json:"fontSize"`
-	FontWeight string `json:"fontWeight"`
+	Text                string `json:"text"`
+	SecondaryText       string `json:"secondaryText"`
+	Alignment           string `json:"alignment"`
+	Color               string `json:"color"`
+	SecondaryColor      string `json:"secondaryColor"`
+	FontSize            *int   `json:"fontSize"`
+	FontWeight          string `json:"fontWeight"`
+	SecondaryFontWeight string `json:"secondaryFontWeight"`
 }
 
 func (meta Meta) ToMap() map[string]any {

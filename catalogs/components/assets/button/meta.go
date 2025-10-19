@@ -12,8 +12,9 @@ type Action = struct {
 
 // You can define your meta properties here
 type Meta struct {
-	ID   string `json:"id"`
-	Text struct {
+	ID          string `json:"id"`
+	CurrentPage string `json:"@currentPage"`
+	Text        struct {
 		Value      string `json:"value"`
 		Alignment  string `json:"alignment"`
 		Color      string `json:"color"`

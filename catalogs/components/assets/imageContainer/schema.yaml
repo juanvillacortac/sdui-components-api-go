@@ -1,24 +1,81 @@
-
 properties:
-  - description: Propiedades de la imagen
-    key: image
+  - key: image
     label: Contenedor de imagen
-    objectProperties:
-      - defaultValue: >-
-          https://wallpapers.com/images/hd/placeholder-image-icon-xnza9huzqnpnrpyd.png
-        key: icon
-        label: URL de la imagen
-        required: true
-        type: string
-      - defaultValue: 320
-        key: width
-        label: Ancho en pixeles de la imagen
-        required: true
-        type: number
-      - defaultValue: 320
-        key: height
-        label: Alto en pixeles de la imagen
-        required: true
-        type: number
-    required: true
+    description: Propiedades de la imagen
     type: object
+    required: true
+    value: null
+    bindable: false
+    componentRef: null
+    objectProperties:
+      - key: icon
+        label: URL de la imagen
+        description: ""
+        type: string
+        required: true
+        defaultValue: https://wallpapers.com/images/hd/placeholder-image-icon-xnza9huzqnpnrpyd.png
+        value: null
+        bindable: false
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+      - key: width
+        label: Ancho en pixeles de la imagen
+        description: ""
+        type: number
+        required: true
+        defaultValue: 320
+        value: null
+        bindable: false
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+      - key: height
+        label: Alto en pixeles de la imagen
+        description: ""
+        type: number
+        required: true
+        defaultValue: 320
+        value: null
+        bindable: false
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+      # - key: alignment
+      #   label: Alineación
+      #   description: Alinceación de la imagen
+      #   type: select
+      #   required: true
+      #   defaultValue: center
+      #   value: null
+      #   bindable: false
+      #   selectOptions:
+      #     - label: Izquierda
+      #       value: left
+      #     - label: Centro
+      #       value: center
+      #     - label: Derecha
+      #       value: right
+      #   componentRef: null
+      #   objectProperties: []
+      #   arrayItemSchema: null
+    #   - key: scaleType
+    #     label: Alineación
+    #     description: Scalado de la imagen
+    #     type: select
+    #     required: false
+    #     defaultValue: fit
+    #     value: null
+    #     bindable: false
+    #     selectOptions:
+    #       - label: Ajustar
+    #         value: fit
+    #       - label: Llenar
+    #         value: fill
+    #       - label: Cortar
+    #         value: crop
+    #     componentRef: null
+    #     objectProperties: []
+    #     arrayItemSchema: null
+    # arrayItemSchema: null
+    #

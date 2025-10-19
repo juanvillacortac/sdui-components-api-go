@@ -2,7 +2,7 @@
   ">singleValidation?": [
     {
       "id": "errorRegex",
-      "regexInline": "^([a-zA-Z0-9 ]+)$",
+      "regexInline": "^.*$",
       "text": "$parse:locales.yaml?.errorRegex.(lang)"
     },
     {
@@ -35,7 +35,7 @@
       "text": "$parse:locales.yaml?.errorMinLength.(lang)"
     }
   ],
-  "regex": "^([a-zA-Z0-9 ]+)$",
+  "regex": "^.*$",
   "required": true,
   "textField": {
     "meta": {

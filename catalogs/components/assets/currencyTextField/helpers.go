@@ -21,7 +21,7 @@ func (template *CurrencyTextFieldTemplate) applyTitleMetaValues(meta TextMeta) {
 	}
 }
 
-func (template *CurrencyTextFieldTemplate) applyTextFieldMetaValues(meta TextFieldMeta) {
+func (template *CurrencyTextFieldTemplate) applyTextFieldMetaValues(meta Meta) {
 	if meta.Content.Text != "" {
 		template.TextField.Meta.Text = meta.Content.Text
 	}
@@ -131,7 +131,7 @@ func (template *CurrencyTextFieldTemplate) applyMetaValues(ctx context.Context, 
 	}
 
 	template.applyTitleMetaValues(meta.Title)
-	template.applyTextFieldMetaValues(meta.TextField)
+	template.applyTextFieldMetaValues(meta)
 	template.applyErrorLabelMetaValues(meta.ErrorLabel)
 	template.applyValidationErrorsMetaValues(meta.ValidationErrors)
 	return nil

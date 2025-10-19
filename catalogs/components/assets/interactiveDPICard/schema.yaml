@@ -1,0 +1,11 @@
+properties:
+  - key: id
+    label: Id del componente
+    description: Id único del componente (para los parámetros, luego puede embeberlo en cualquier propiedad con ${id})
+    type: string
+    required: true
+    value: null
+    bindable: false
+    componentRef: null
+    objectProperties: []
+    arrayItemSchema: null

@@ -1,45 +1,56 @@
 properties:
-  - bindable: true
-    description: El texto a mostrar en el label.
-    exampleValue: Lorem Ipsum
-    key: text
+  - key: text
     label: Texto
-    required: true
+    description: El texto a mostrar en el label.
     type: string
-  - bindable: true
-    key: secondaryText
+    exampleValue: Lorem Ipsum
+    required: true
+    bindable: true
+
+  - key: secondaryText
     label: Texto secundario
     type: string
-  - defaultValue: '#222222'
-    exampleValue: '#222222'
-    key: color
+    bindable: true
+
+  - key: color
     label: Color para el texto
-    required: true
     type: color
-  - defaultValue: '#222222'
-    exampleValue: '#222222'
-    key: secondaryColor
+    defaultValue: "#222222"
+    exampleValue: "#222222"
+    required: true
+    bindable: false
+
+  - key: secondaryColor
     label: Color para el texto secundario
     type: color
-  - defaultValue: 12
-    description: El tamaño de la fuente (en pixeles)
-    exampleValue: 24
-    key: fontSize
+    defaultValue: "#222222"
+    exampleValue: "#222222"
+    bindable: false
+
+  - key: fontSize
     label: Tamaño de la fuente
+    description: El tamaño de la fuente (en pixeles)
     type: number
+    defaultValue: 12
+    exampleValue: 24
+    required: false
+    bindable: false
     validationRules:
-      - message: El valor debe ser mayor o igual a 6 pixeles
-        type: minNumericValue
+      - type: minNumericValue
         value: 6
-      - message: El valor debe ser menor o igual a 72 pixeles
-        type: maxNumericValue
+        message: El valor debe ser mayor o igual a 6 pixeles
+      - type: maxNumericValue
         value: 72
-  - defaultValue: left
-    description: Alineación del texto del label.
-    exampleValue: center
-    key: alignment
+        message: El valor debe ser menor o igual a 72 pixeles
+
+  - key: alignment
     label: Alineación
+    description: Alineación del texto del label.
+    type: select
+    defaultValue: left
+    exampleValue: center
     required: true
+    bindable: false
     selectOptions:
       - label: Izquierda
         value: left
@@ -47,25 +58,28 @@ properties:
         value: center
       - label: Derecha
         value: right
-    type: select
-  - defaultValue: bold
-    description: Peso de la fuente del label.
-    key: fontWeight
+
+  - key: fontWeight
     label: Peso de la fuente
-    required: true
-    selectOptions:
-      - label: Bold
-        value: bold
-      - label: Regular
-        value: regular
-    type: select
-  - defaultValue: bold
     description: Peso de la fuente del label.
-    key: secondaryFontWeight
-    label: Peso de la fuente secundaria
+    type: select
+    defaultValue: bold
+    required: true
+    bindable: false
     selectOptions:
       - label: Bold
         value: bold
       - label: Regular
         value: regular
+
+  - key: secondaryFontWeight
+    label: Peso de la fuente secundaria
+    description: Peso de la fuente del label.
     type: select
+    defaultValue: bold
+    bindable: false
+    selectOptions:
+      - label: Bold
+        value: bold
+      - label: Regular
+        value: regular

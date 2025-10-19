@@ -1,0 +1,48 @@
+{
+  "expandableCard": {
+    "subtitleCollapsed": {
+      "meta": {
+        "text": "${subtitle.value}",
+        "textColor": "${subtitle.color ?? \"#003865\"}",
+        "textSize": 12,
+        "weightFont": "regular"
+      }
+    },
+    "subtitleExpandable": {
+      "meta": {
+        "text": "${subtitle.value}",
+        "textColor": "${subtitle.color ?? \"#003865\"}",
+        "textSize": 12,
+        "weightFont": "regular"
+      }
+    },
+    "successSubtitle": {
+      "meta": {
+        "text": "${subtitle.value}",
+        "textColor": "${subtitle.color ?? \"#003865\"}",
+        "textSize": 12,
+        "weightFont": "regular"
+      }
+    },
+    "successTitle": {
+      "meta": {
+        "text": "${success.value}",
+        "textColor": "${success.color ?? \"#003865\"}",
+        "textSize": 14,
+        "weightFont": "bold"
+      }
+    },
+    "title": {
+      "meta": {
+        "text": "${title.value}",
+        "textColor": "${title.color ?? \"#003865\"}",
+        "textSize": 14,
+        "weightFont": "bold"
+      }
+    }
+  },
+  "id": "${id}",
+  "isEnable": true,
+  "required": true,
+  "type": "cameraInput"
+}

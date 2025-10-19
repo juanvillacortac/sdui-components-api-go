@@ -1,0 +1,16 @@
+errorRegex:
+  es: "Revisa tu información en este campo."
+  en: "Review your information in this field."
+emptyError:
+  es: "No olvides llenar este campo."
+  en: "Don't forget to fill out this field."
+  
+
+errorMinLength:
+  es: "Menos de %v caracteres"
+  en: "Less than %v characters"
+  
+errorMaxLength:
+  es: "Más de %v caracteres"
+  en: "More than %v characters"
+  

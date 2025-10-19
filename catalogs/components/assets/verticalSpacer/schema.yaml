@@ -1,7 +1,8 @@
 properties:
-  - defaultValue: 16
-    description: 'Altura para el espaciador vertical, en pixeles.'
-    key: height
+  - key: height
     label: Altura en pixeles
-    required: true
+    description: Altura para el espaciador vertical, en pixeles.
     type: number
+    required: true
+    bindable: false
+    defaultValue: 16

@@ -1,6 +1,7 @@
 {
+  "collection": "",
   "editor": {
-    "name": "Campo de texto",
+    "name": "Campo para montos",
     "visible": true
   },
   "defaultMeta": {}

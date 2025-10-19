@@ -7,7 +7,7 @@
       "secondaryText?": "",
       "secondaryTextColor?": "",
       "secondaryWeightFont?": "",
-      "text": "Texto del label",
+      "text": "",
       "textAlignment": "center",
       "textColor": "",
       "textSize": 10,

@@ -17,9 +17,6 @@ type ValidationErrorMeta struct {
 }
 
 type TextFieldMeta struct {
-	Content     TextMeta `json:"content"`
-	Placeholder TextMeta `json:"placeholder"`
-	PrefixText  TextMeta `json:"prefixText"`
 }
 
 type TemplateValidationError = struct {
@@ -36,7 +33,9 @@ type Meta struct {
 	MaxLength         *int                  `json:"maxLength"`
 	KeyboardType      string                `json:"keyboardType"`
 	Title             TextMeta              `json:"title"`
-	TextField         TextFieldMeta         `json:"textField"`
+	Content           TextMeta              `json:"content"`
+	Placeholder       TextMeta              `json:"placeholder"`
+	PrefixText        TextMeta              `json:"prefixText"`
 	ErrorLabel        TextMeta              `json:"errorLabel"`
 	CustomBorderColor *string               `json:"customBorderColor,omitempty"`
 	ValidationErrors  []ValidationErrorMeta `json:"validationErrors"`

@@ -17,6 +17,7 @@ import (
 	brandselectioncards "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/brandSelectionCards"
 	button "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/button"
 	calculator "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/calculator"
+	camerainput "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/cameraInput"
 	cardoptionsselector "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/cardOptionsSelector"
 	cardproductsselector "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/cardProductsSelector"
 	checkbox "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/checkbox"
@@ -35,8 +36,10 @@ import (
 	informativecard "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/informativeCard"
 	interactivecard "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/interactiveCard"
 	interactivecomponentscard "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/interactiveComponentsCard"
+	interactivedpicard "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/interactiveDPICard"
 	interactivedatetextfield "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/interactiveDateTextField"
 	interactiveoptionscard "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/interactiveOptionsCard"
+	interactiveselfiecard "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/interactiveSelfieCard"
 	interactivetextfield "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/interactiveTextField"
 	interactivetextfieldselector "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/interactiveTextFieldSelector"
 	interactivetextfieldselectordep "bitbucket.org/bakingthecookie/sdui-components-api-go/catalogs/components/assets/interactiveTextFieldSelector_DEP"
@@ -83,6 +86,7 @@ func init() {
 		"brandSelectionCards":              brandselectioncards.ComponentHandler,
 		"button":                           button.ComponentHandler,
 		"calculator":                       calculator.ComponentHandler,
+		"cameraInput":                      camerainput.ComponentHandler,
 		"cardOptionsSelector":              cardoptionsselector.ComponentHandler,
 		"cardProductsSelector":             cardproductsselector.ComponentHandler,
 		"checkbox":                         checkbox.ComponentHandler,
@@ -101,8 +105,10 @@ func init() {
 		"informativeCard":                  informativecard.ComponentHandler,
 		"interactiveCard":                  interactivecard.ComponentHandler,
 		"interactiveComponentsCard":        interactivecomponentscard.ComponentHandler,
+		"interactiveDPICard":               interactivedpicard.ComponentHandler,
 		"interactiveDateTextField":         interactivedatetextfield.ComponentHandler,
 		"interactiveOptionsCard":           interactiveoptionscard.ComponentHandler,
+		"interactiveSelfieCard":            interactiveselfiecard.ComponentHandler,
 		"interactiveTextField":             interactivetextfield.ComponentHandler,
 		"interactiveTextFieldSelector":     interactivetextfieldselector.ComponentHandler,
 		"interactiveTextFieldSelector_DEP": interactivetextfieldselectordep.ComponentHandler,

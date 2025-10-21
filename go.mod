@@ -3,7 +3,7 @@ module bitbucket.org/bakingthecookie/sdui-components-api-go
 go 1.23.4
 
 require (
-	bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20251017223253-0b68d26f61a7
+	bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20251021174323-57a131c00878
 	bitbucket.org/bakingthecookie/sdui-iam-api-go v0.0.0-20250516125016-055007f57683
 	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.6-20250425153114-8976f5be98c1.1
 	buf.build/go/protovalidate v0.12.0
@@ -18,6 +18,7 @@ require (
 	golang.org/x/net v0.40.0
 	google.golang.org/genproto/googleapis/api v0.0.0-20250218202821-56aae31c358a
 	google.golang.org/protobuf v1.36.6
+	gopkg.in/yaml.v3 v3.0.1
 )
 
 require (
@@ -81,5 +82,4 @@ require (
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20250505200425-f936aa4a68b2 // indirect
 	google.golang.org/grpc v1.72.0 // indirect
 	gopkg.in/yaml.v2 v2.4.0 // indirect
-	gopkg.in/yaml.v3 v3.0.1 // indirect
 )

@@ -3,7 +3,7 @@ module bitbucket.org/bakingthecookie/sdui-components-api-go
 go 1.23.4
 
 require (
-	bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20251021174323-57a131c00878
+	bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20251103225429-3d63640ec8d2
 	bitbucket.org/bakingthecookie/sdui-iam-api-go v0.0.0-20250516125016-055007f57683
 	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.6-20250425153114-8976f5be98c1.1
 	buf.build/go/protovalidate v0.12.0

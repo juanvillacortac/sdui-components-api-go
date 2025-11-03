@@ -1,5 +1,5 @@
-bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20251103225429-3d63640ec8d2 h1:rVULoC5+9TCZXBfoZMoRV54iovvo+olzvi4vYqBvlOg=
-bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20251103225429-3d63640ec8d2/go.mod h1:Eh/XHHAPGKqf78oZjlCbHSqQOa5ArS4QsM8fz1HVaPg=
+bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20251103233240-7c2fc8b811c2 h1:Ug0ROdXRwwQLRIWc6+nLa+kWsK2/qzX0j9a7zOf9ZA0=
+bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20251103233240-7c2fc8b811c2/go.mod h1:Eh/XHHAPGKqf78oZjlCbHSqQOa5ArS4QsM8fz1HVaPg=
 bitbucket.org/bakingthecookie/sdui-iam-api-go v0.0.0-20250516125016-055007f57683 h1:oxQAbNUMAI7U+Eb9b/8Blq5n8UBQNqbDuBDmFwAESnI=
 bitbucket.org/bakingthecookie/sdui-iam-api-go v0.0.0-20250516125016-055007f57683/go.mod h1:GS3ZFFVZhcI0QCnWHNs2mPDV4sYMbS8cVHVsrl0nZiI=
 buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.6-20250425153114-8976f5be98c1.1 h1:YhMSc48s25kr7kv31Z8vf7sPUIq5YJva9z1mn/hAt0M=

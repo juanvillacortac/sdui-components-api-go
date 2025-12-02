@@ -3,12 +3,13 @@ module bitbucket.org/bakingthecookie/sdui-components-api-go
 go 1.23.4
 
 require (
-	bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20251103233240-7c2fc8b811c2
+	bitbucket.org/bakingthecookie/sdui-core-go v0.0.0-20251202212433-4d92e3e3e463
 	bitbucket.org/bakingthecookie/sdui-iam-api-go v0.0.0-20250516125016-055007f57683
+	bitbucket.org/bakingthecookie/sdui-organizations-api-go v0.0.0-20251128181220-7f77eb60734b
 	buf.build/gen/go/bufbuild/protovalidate/protocolbuffers/go v1.36.6-20250425153114-8976f5be98c1.1
 	buf.build/go/protovalidate v0.12.0
-	connectrpc.com/connect v1.17.0
-	connectrpc.com/vanguard v0.3.0
+	connectrpc.com/connect v1.18.1
+	connectrpc.com/vanguard v0.3.1-0.20250909182909-a5d6122b29b4
 	github.com/Masterminds/squirrel v1.5.4
 	github.com/fatih/camelcase v1.0.0
 	github.com/iancoleman/strcase v0.3.0
@@ -16,7 +17,7 @@ require (
 	github.com/spf13/cobra v1.9.1
 	go.mnc.gt/log v1.1.0
 	golang.org/x/net v0.40.0
-	google.golang.org/genproto/googleapis/api v0.0.0-20250218202821-56aae31c358a
+	google.golang.org/genproto/googleapis/api v0.0.0-20250414145226-207652e42e2e
 	google.golang.org/protobuf v1.36.6
 	gopkg.in/yaml.v3 v3.0.1
 )
@@ -55,11 +56,16 @@ require (
 	github.com/lann/builder v0.0.0-20180802200727-47ae307949d0 // indirect
 	github.com/lann/ps v0.0.0-20150810152359-62de8c46ede0 // indirect
 	github.com/lib/pq v1.10.9 // indirect
+	github.com/openai/openai-go/v3 v3.9.0 // indirect
 	github.com/pelletier/go-toml/v2 v2.2.4 // indirect
 	github.com/psanford/memfs v0.0.0-20241019191636-4ef911798f9b // indirect
 	github.com/rogpeppe/go-internal v1.14.1 // indirect
 	github.com/spf13/pflag v1.0.6 // indirect
 	github.com/stoewer/go-strcase v1.3.0 // indirect
+	github.com/tidwall/gjson v1.18.0 // indirect
+	github.com/tidwall/match v1.1.1 // indirect
+	github.com/tidwall/pretty v1.2.1 // indirect
+	github.com/tidwall/sjson v1.2.5 // indirect
 	go.akshayshah.org/connectproto v0.6.0 // indirect
 	go.mnc.gt/errors v1.1.0 // indirect
 	go.opentelemetry.io/auto/sdk v1.1.0 // indirect

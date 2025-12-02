@@ -107,6 +107,8 @@ message SlimComponent {
 message SuggestCustomComponentRequest {
   string organization_id = 1 [(buf.validate.field).required = true];
   string requirement = 2;
+  string organization_ai_configurations_key = 3 [(buf.validate.field).required = true];
+  string model_id = 4 [(buf.validate.field).required = true];
 }
 
 message SuggestCustomComponentResponse {

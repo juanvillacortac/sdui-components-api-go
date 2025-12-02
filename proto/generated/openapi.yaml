@@ -460,6 +460,10 @@ components:
                     type: string
                 requirement:
                     type: string
+                organizationAiConfigurationsKey:
+                    type: string
+                modelId:
+                    type: string
         SuggestCustomComponentResponse:
             type: object
             properties:

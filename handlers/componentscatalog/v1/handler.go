@@ -17,6 +17,7 @@ import (
 	componentscatalogv1 "bitbucket.org/bakingthecookie/sdui-components-api-go/proto/generated/services/componentscatalog/v1"
 	"bitbucket.org/bakingthecookie/sdui-components-api-go/proto/generated/services/componentscatalog/v1/componentscatalogv1connect"
 	repositoryv1 "bitbucket.org/bakingthecookie/sdui-components-api-go/repository/v1"
+	servicesv1 "bitbucket.org/bakingthecookie/sdui-components-api-go/services/v1"
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/api"
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/config"
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/dynpages"
@@ -419,7 +420,22 @@ func (h *handlerImpl) SuggestCustomComponent(ctx context.Context, req *connect.R
 		return nil, err
 	}
 
-	client, err := ai.NewGenAIClient(config.GetString("genai.models.components"))
+	service := servicesv1.NewGrpcOrganizationAIConfigClient()
+	orgAiConfig, err := service.GetAIConfig(ctx, generalParams, orgId, req.Msg.GetOrganizationAiConfigurationsKey())
+	if err != nil {
+		return nil, err
+	}
+	if !orgAiConfig.IsActive {
+		err = connect.NewError(connect.CodeInvalidArgument, fmt.Errorf("the ia config %s is not active", orgAiConfig.ID))
+		return nil, api.UpdateResponseInfoErrorMessage(err, req.Header())
+	}
+	if !orgAiConfig.SupportsModel(req.Msg.GetModelId()) {
+		err = connect.NewError(connect.CodeInvalidArgument, fmt.Errorf("the model %s is not configured in the ia config %s", req.Msg.GetModelId(), orgAiConfig.ID))
+		return nil, api.UpdateResponseInfoErrorMessage(err, req.Header())
+	}
+
+	aiClientFactory := ai.NewAIClientFactory()
+	aiClient, err := aiClientFactory.ClientFor(ai.AIProvider(orgAiConfig.Type))
 	if err != nil {
 		return nil, err
 	}
@@ -434,7 +450,11 @@ func (h *handlerImpl) SuggestCustomComponent(ctx context.Context, req *connect.R
 	ctx, cancel := context.WithTimeout(context.Background(), 10*time.Minute)
 	defer cancel()
 
-	rawGeneratedOutput, err := client.GenerateTextContent(ctx, fullPrompt)
+	rawGeneratedOutput, err := aiClient.GenerateTextContent(ctx, ai.AIGenerateTextContentInput{
+		Prompt: fullPrompt,
+		Model:  req.Msg.GetModelId(),
+		ApiKey: orgAiConfig.ApiKey,
+	})
 	if err != nil {
 		return nil, api.UpdateResponseInfoErrorMessage(err, req.Header())
 	}

@@ -1,231 +1,240 @@
 properties:
-    - key: text
-      label: Texto
-      description: Texto del botón
-      type: object
-      required: false
-      value: null
-      bindable: true
-      componentRef: null
-      objectProperties:
-        - key: value
-          label: Texto
-          description: ""
-          type: string
-          required: false
-          defaultValue: Siguiente
-          value: null
-          bindable: true
-          componentRef: null
-          objectProperties: []
-          arrayItemSchema: null
-        - key: alignment
-          label: Alineación
-          description: Alinceación del texto
-          type: select
-          required: false
-          defaultValue: center
-          value: null
-          bindable: false
-          selectOptions:
-            - label: Izquierda
-              value: left
-            - label: Centro
-              value: center
-            - label: Derecha
-              value: right
-          componentRef: null
-          objectProperties: []
-          arrayItemSchema: null
-        - key: color
-          label: Color
-          description: Color del texto
-          type: color
-          required: false
-          defaultValue: '#ffffff'
-          value: null
-          bindable: false
-          componentRef: null
-          objectProperties: []
-          arrayItemSchema: null
-        - key: size
-          label: Tamaño de la fuente (en pixeles)
-          description: Color del texto
-          type: number
-          required: false
-          defaultValue: 16
-          value: null
-          bindable: false
-          validationRules:
-            - type: minNumericValue
-              value: 6
-              message: El valor debe ser mayor o igual a 6 pixeles
-            - type: maxNumericValue
-              value: 72
-              message: El valor debe ser menor o igual a 72 pixeles
-          componentRef: null
-          objectProperties: []
-          arrayItemSchema: null
-        - key: weightFont
-          label: Peso de la fuente
-          description: ""
-          type: select
-          required: false
-          defaultValue: bold
-          value: null
-          bindable: false
-          selectOptions:
-            - label: Regular
-              value: regular
-            - label: Bold
-              value: bold
-          componentRef: null
-          objectProperties: []
-          arrayItemSchema: null
-      arrayItemSchema: null
-    - key: alwaysActive
-      label: ¿Siempre activo?
-      description: ""
-      type: boolean
-      required: false
-      defaultValue: false
-      value: null
-      bindable: false
-      componentRef: null
-      objectProperties:
-        - key: value
-          label: Texto
-          description: ""
-          type: string
-          required: false
-          defaultValue: Siguiente
-          value: null
-          bindable: true
-          componentRef: null
-          objectProperties: []
-          arrayItemSchema: null
-        - key: alignment
-          label: Alineación
-          description: Alinceación del texto
-          type: select
-          required: false
-          defaultValue: center
-          value: null
-          bindable: false
-          selectOptions:
-            - label: Izquierda
-              value: left
-            - label: Centro
-              value: center
-            - label: Derecha
-              value: right
-          componentRef: null
-          objectProperties: []
-          arrayItemSchema: null
-        - key: color
-          label: Color
-          description: Color del texto
-          type: color
-          required: false
-          defaultValue: '#ffffff'
-          value: null
-          bindable: false
-          componentRef: null
-          objectProperties: []
-          arrayItemSchema: null
-        - key: size
-          label: Tamaño de la fuente (en pixeles)
-          description: Color del texto
-          type: number
-          required: false
-          defaultValue: 16
-          value: null
-          bindable: false
-          validationRules:
-            - type: minNumericValue
-              value: 6
-              message: El valor debe ser mayor o igual a 6 pixeles
-            - type: maxNumericValue
-              value: 72
-              message: El valor debe ser menor o igual a 72 pixeles
-          componentRef: null
-          objectProperties: []
-          arrayItemSchema: null
-        - key: weightFont
-          label: Peso de la fuente
-          description: ""
-          type: select
-          required: false
-          defaultValue: bold
-          value: null
-          bindable: false
-          selectOptions:
-            - label: Regular
-              value: regular
-            - label: Bold
-              value: bold
-          componentRef: null
-          objectProperties: []
-          arrayItemSchema: null
-      arrayItemSchema: null
-    - key: action
-      label: ""
-      description: Acción del botón
-      type: object
-      required: false
-      value: null
-      bindable: false
-      componentRef: null
-      objectProperties:
-        - key: type
-          label: Tipo de acción
-          description: Acción que realizará el botón al ser presionado
-          type: select
-          required: false
-          defaultValue: ""
-          value: null
-          bindable: false
-          selectOptions:
-            - label: No hacer nada
-              value: none
-            - label: Navegar a otra página
-              value: navigate
-            - label: Ejecutar diagrama de flujo
-              value: flow
-          componentRef: null
-          objectProperties: []
-          arrayItemSchema: null
-        - key: destination
-          label: Destino de navegación (solo en "Navegar a otra página")
-          description: Key de la página para la cual se navegará al presionar el botón
-          type: string
-          required: false
-          value: null
-          bindable: false
-          componentRef: null
-          objectProperties: []
-          arrayItemSchema: null
-      arrayItemSchema: null
-    - key: enableBackgroundColor
-      label: Color
-      description: Color de fondo del botón
-      type: color
-      required: false
-      defaultValue: '#333333'
-      value: null
-      bindable: false
-      componentRef: null
-      objectProperties: []
-      arrayItemSchema: null
-    - key: disableBackgroundColor
-      label: Color del fondo del botón (deshabilitado)
-      description: Color de fondo del botón cuando esté deshabilitado
-      type: color
-      required: false
-      defaultValue: '#666666'
-      value: null
-      bindable: false
-      componentRef: null
-      objectProperties: []
-      arrayItemSchema: null
-
+  - key: text
+    label: Texto
+    description: Texto del botón
+    type: object
+    required: false
+    value: null
+    bindable: true
+    componentRef: null
+    objectProperties:
+      - key: value
+        label: Texto
+        description: ""
+        type: string
+        required: false
+        defaultValue: Siguiente
+        value: null
+        bindable: true
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+      - key: alignment
+        label: Alineación
+        description: Alinceación del texto
+        type: select
+        required: false
+        defaultValue: center
+        value: null
+        bindable: false
+        selectOptions:
+          - label: Izquierda
+            value: left
+          - label: Centro
+            value: center
+          - label: Derecha
+            value: right
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+      - key: color
+        label: Color
+        description: Color del texto
+        type: color
+        required: false
+        defaultValue: "#ffffff"
+        value: null
+        bindable: false
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+      - key: size
+        label: Tamaño de la fuente (en pixeles)
+        description: Color del texto
+        type: number
+        required: false
+        defaultValue: 16
+        value: null
+        bindable: false
+        validationRules:
+          - type: minNumericValue
+            value: 6
+            message: El valor debe ser mayor o igual a 6 pixeles
+          - type: maxNumericValue
+            value: 72
+            message: El valor debe ser menor o igual a 72 pixeles
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+      - key: weightFont
+        label: Peso de la fuente
+        description: ""
+        type: select
+        required: false
+        defaultValue: bold
+        value: null
+        bindable: false
+        selectOptions:
+          - label: Regular
+            value: regular
+          - label: Bold
+            value: bold
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+    arrayItemSchema: null
+  - key: alwaysActive
+    label: ¿Siempre activo?
+    description: ""
+    type: boolean
+    required: false
+    defaultValue: false
+    value: null
+    bindable: false
+    componentRef: null
+    objectProperties:
+      - key: value
+        label: Texto
+        description: ""
+        type: string
+        required: false
+        defaultValue: Siguiente
+        value: null
+        bindable: true
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+      - key: alignment
+        label: Alineación
+        description: Alinceación del texto
+        type: select
+        required: false
+        defaultValue: center
+        value: null
+        bindable: false
+        selectOptions:
+          - label: Izquierda
+            value: left
+          - label: Centro
+            value: center
+          - label: Derecha
+            value: right
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+      - key: color
+        label: Color
+        description: Color del texto
+        type: color
+        required: false
+        defaultValue: "#ffffff"
+        value: null
+        bindable: false
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+      - key: size
+        label: Tamaño de la fuente (en pixeles)
+        description: Color del texto
+        type: number
+        required: false
+        defaultValue: 16
+        value: null
+        bindable: false
+        validationRules:
+          - type: minNumericValue
+            value: 6
+            message: El valor debe ser mayor o igual a 6 pixeles
+          - type: maxNumericValue
+            value: 72
+            message: El valor debe ser menor o igual a 72 pixeles
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+      - key: weightFont
+        label: Peso de la fuente
+        description: ""
+        type: select
+        required: false
+        defaultValue: bold
+        value: null
+        bindable: false
+        selectOptions:
+          - label: Regular
+            value: regular
+          - label: Bold
+            value: bold
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+    arrayItemSchema: null
+  - key: action
+    label: ""
+    description: Acción del botón
+    type: object
+    required: false
+    value: null
+    bindable: false
+    componentRef: null
+    objectProperties:
+      - key: type
+        label: Tipo de acción
+        description: Acción que realizará el botón al ser presionado
+        type: select
+        required: false
+        defaultValue: ""
+        value: null
+        bindable: false
+        selectOptions:
+          - label: No hacer nada
+            value: none
+          - label: Navegar a otra página
+            value: navigate
+          - label: Ejecutar diagrama de flujo
+            value: flow
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+      - key: destination
+        label: Destino de navegación (solo en "Navegar a otra página")
+        description: Key de la página para la cual se navegará al presionar el botón
+        type: string
+        required: false
+        value: null
+        bindable: false
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+      - key: event
+        label: Nombre de evento (solo en "Ejecutar diagrama de flujo")
+        description: Key del evento a disparar opcionalmente para inyectarse en el parámetro "$event" para el diagrama de flujo
+        type: string
+        required: false
+        value: null
+        bindable: false
+        componentRef: null
+        objectProperties: []
+        arrayItemSchema: null
+    arrayItemSchema: null
+  - key: enableBackgroundColor
+    label: Color
+    description: Color de fondo del botón
+    type: color
+    required: false
+    defaultValue: "#333333"
+    value: null
+    bindable: false
+    componentRef: null
+    objectProperties: []
+    arrayItemSchema: null
+  - key: disableBackgroundColor
+    label: Color del fondo del botón (deshabilitado)
+    description: Color de fondo del botón cuando esté deshabilitado
+    type: color
+    required: false
+    defaultValue: "#666666"
+    value: null
+    bindable: false
+    componentRef: null
+    objectProperties: []
+    arrayItemSchema: null

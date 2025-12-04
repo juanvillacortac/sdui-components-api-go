@@ -2,6 +2,7 @@ package button
 
 import (
 	"path"
+	"strings"
 
 	"bitbucket.org/bakingthecookie/sdui-core-go/pkg/api"
 )
@@ -46,6 +47,9 @@ func (template *ButtonTemplate) applyMetaValues(generalParams api.GeneralParams,
 		}
 		if action.Type == "flow" {
 			destination := "__flow_" + meta.CurrentPage
+			if event := meta.Action.Event; event != "" {
+				destination = destination + "__dispatch_" + strings.TrimSpace(event)
+			}
 			action.Destination = &destination
 			action.Type = "navigate"
 		}

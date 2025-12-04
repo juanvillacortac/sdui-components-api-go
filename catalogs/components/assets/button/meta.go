@@ -23,6 +23,7 @@ type Meta struct {
 	} `json:"text"`
 	Action *struct {
 		Destination string  `json:"destination"`
+		Event       string  `json:"event"`
 		Endpoint    string  `json:"endpoint"`
 		Message     *string `json:"message,omitempty"`
 		Title       *string `json:"title,omitempty"`

@@ -1,0 +1,12 @@
+html {
+  background: #f3f3f3;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+}
+
+#app {
+  text-align: center;
+}

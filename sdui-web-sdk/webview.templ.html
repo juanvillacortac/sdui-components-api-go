@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{{ .Title }}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100;0,300;0,400;0,500;0,700;0,900;1,100;1,300;1,400;1,500;1,700;1,900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      html {
+        background: #222222;
+        display: flex;
+        width: 100%;
+        height: 100%;
+      }
+      body {
+        display: flex;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+      main {
+        flex-direction: column;
+        align-items: center;
+        display: flex;
+        width: 100%;
+        flex-grow: 1;
+      }
+      tribal-dynamic-pages-webview {
+        display: flex;
+        width: 100%;
+        flex-grow: 1;
+      }
+      @media (min-width: 640px) {
+        tribal-dynamic-pages-webview {
+          overflow: hidden;
+          border-radius: 12px;
+          margin: 1rem;
+          max-width: 75%;
+        }
+      }
+      @media (min-width: 1280px) {
+        tribal-dynamic-pages-webview {
+          max-width: 25%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main></main>
+  </body>
+  <script>
+    __SCRIPT__;
+  </script>
+  <script>
+    function onNavigate({ key, title }) {
+      const url = new URL(key, window.location);
+
+      const params = new URLSearchParams(url.search);
+
+      params.set("__dynamic_pages_webview", "true");
+
+      url.search = params.toString();
+
+      window.history.pushState({}, "", url);
+
+      document.title = title || document.title;
+    }
+
+    initDynamicPagesWebview("main", {
+      onNavigate,
+      userCode: "{{ .UserCode }}",
+      userName: "{{ .UserName }}",
+      userPassword: "{{ .UserPassword }}",
+      {{- if .Endpoint }}
+      endpoint: "{{ .Endpoint }}",
+      {{ else }}
+      data_info: JSON.stringify({{ .InfoJson }}),
+      data_{{ .DataType }}: JSON.stringify({{ .DataJson }}),
+      {{ end -}}
+    });
+  </script>
+</html>

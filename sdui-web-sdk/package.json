@@ -1,0 +1,49 @@
+{
+  "name": "sdui-web-sdk",
+  "version": "0.0.0",
+  "main": "dist/lib/sdui-web-sdk.umd.js",
+  "module": "dist/lib/sdui-web-sdk.js",
+  "devDependencies": {
+    "@sveltejs/vite-plugin-svelte": "^5.0.3",
+    "@tsconfig/svelte": "^5.0.4",
+    "@types/fingerprintjs": "^0.5.28",
+    "@unocss/preset-web-fonts": "^65.4.3",
+    "@unocss/reset": "^65.4.3",
+    "@unocss/svelte-scoped": "^65.4.3",
+    "svelte": "^5.19.3",
+    "svelte-check": "^4.1.4",
+    "tslib": "^2.4.0",
+    "typescript": "^5.0.0",
+    "typescript-svelte-plugin": "^0.3.45",
+    "unocss": "^65.4.3",
+    "vite": "^6.0.11"
+  },
+  "description": "",
+  "files": [
+    "dist/lib"
+  ],
+  "scripts": {
+    "start": "npm run dev -s",
+    "dev": "vite --config vite.demo.config.ts --host",
+    "build": "vite build",
+    "build:demo": "vite build --config vite.demo.config.ts",
+    "build:sdui": "vite build --config vite.sdui.config.ts",
+    "preview": "vite preview --config vite.demo.config.ts",
+    "check": "svelte-check --tsconfig ./tsconfig.json",
+    "prepublishOnly": "npm run build -s"
+  },
+  "type": "module",
+  "dependencies": {
+    "@fingerprintjs/fingerprintjs": "^4.4.3",
+    "@iconify/json": "^2.2.241",
+    "@unocss/runtime": "^66.2.1",
+    "buffer": "^6.0.3",
+    "cupertino-pane": "^1.4.21",
+    "ejs4b": "^3.1.63",
+    "handlebars": "^4.7.8",
+    "handlebars-helpers": "^0.10.0",
+    "prettier": "^3.3.3",
+    "prettier-plugin-svelte": "^3.2.6",
+    "windicss": "^3.5.6"
+  }
+}

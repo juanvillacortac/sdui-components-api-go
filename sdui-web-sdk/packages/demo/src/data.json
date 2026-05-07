@@ -1,0 +1,195 @@
+{
+  "info": {
+    "type": "success"
+  },
+  "responseContent": {
+    "data": {
+      "body": [
+        {
+          "expandableCard": {
+            "errorSubtitle": {
+              "meta": {
+                "text": "Presiona para repetir",
+                "textColor": "#003865",
+                "textSize": 12,
+                "weightFont": "regular"
+              }
+            },
+            "errorTitle": {
+              "meta": {
+                "text": "Algo salió mal...",
+                "textColor": "#003865",
+                "textSize": 14,
+                "weightFont": "bold"
+              }
+            },
+            "helpIcon": {
+              "subtitleInfo": {
+                "meta": {
+                  "text": "Puedes escribir tu número de DPI o tomar una fotografía de ambos lados en un lugar iluminado",
+                  "textColor": "#003865",
+                  "textSize": 12,
+                  "weightFont": "regular"
+                }
+              }
+            },
+            "icon?": {
+              "meta": {
+                "icon": "http://icon.com"
+              }
+            },
+            "interactiveTextField": {
+              "errorLabel": {
+                "meta": {
+                  "textColor": "#F13852",
+                  "textSize": 12,
+                  "weightFont": "regular"
+                }
+              },
+              "keyboardType": "INT",
+              "maxLength": 13,
+              "minLength": 13,
+              "multipleValidation": [],
+              "regex": "^[0-9]*$",
+              "singleValidation": [
+                {
+                  "id": "errorRegex",
+                  "regexInline": "^[0-9]*$",
+                  "text": "$parse:locales.yaml?.errorRegex.(lang)"
+                },
+                {
+                  "id": "emptyError",
+                  "text": "$parse:locales.yaml?.emptyError.(lang)"
+                }
+              ],
+              "textField": {
+                "icon?": {
+                  "meta": {
+                    "icon": "http://icon.com"
+                  }
+                },
+                "meta": {
+                  "text": "",
+                  "textColor": "#003865",
+                  "textSize": 16,
+                  "weightFont": "bold"
+                },
+                "placeHolder": {
+                  "meta": {
+                    "text": "ej. 3050824830116",
+                    "textColor": "#829DB4",
+                    "textSize": 16,
+                    "weightFont": "regular"
+                  }
+                }
+              },
+              "title": {
+                "meta": {
+                  "text": "Número de DPI",
+                  "textColor": "#003865",
+                  "textSize": 14,
+                  "weightFont": "bold"
+                }
+              },
+              "validationErrors": [
+                {
+                  "id": "errorRegex",
+                  "regexInline": "^[0-9]*$",
+                  "text": "Revisa la numeración de tu DPI."
+                },
+                {
+                  "id": "emptyError",
+                  "text": "No olvides llenar este campo."
+                }
+              ]
+            },
+            "previewBack": {
+              ">placeHolder?": {
+                "icon": "https://media.corporacionbi.com/Imagenes/root/Common/previewDPIBack.png"
+              },
+              "id": "dpiPreviewBack",
+              "value?": ""
+            },
+            "previewFront": {
+              ">placeHolder?": {
+                "icon": "https://media.corporacionbi.com/Imagenes/root/Common/previewDPIFront.png"
+              },
+              "id": "dpiPreviewFront",
+              "value?": ""
+            },
+            "subtitleCollapsed": {
+              "meta": {
+                "text": "Presiona registrar tu DPI",
+                "textColor": "#003865",
+                "textSize": 12,
+                "weightFont": "regular"
+              }
+            },
+            "subtitleExpandable": {
+              "meta": {
+                "text": "Registra los datos de tu DPI",
+                "textColor": "#003865",
+                "textSize": 12,
+                "weightFont": "regular"
+              }
+            },
+            "successSubtitle": {
+              "meta": {
+                "text": "Presiona para ver tu DPI",
+                "textColor": "#003865",
+                "textSize": 12,
+                "weightFont": "regular"
+              }
+            },
+            "successTitle": {
+              "meta": {
+                "text": "¡Todo listo!",
+                "textColor": "#003865",
+                "textSize": 14,
+                "weightFont": "bold"
+              }
+            },
+            "title": {
+              "meta": {
+                "text": "Ingresa tu Identificación",
+                "textColor": "#003865",
+                "textSize": 14,
+                "weightFont": "bold"
+              }
+            }
+          },
+          "id": "interactiveDPICard",
+          "isEnable": true,
+          "required": true,
+          "showManualDPI": true,
+          "type": "cameraInput",
+          "value": ""
+        }
+      ],
+      "footer": [
+        {
+          "action": {
+            "destination": "/api/onboarding_credit_card/new_clients/v1/external/page/process_pre_qualification_form",
+            "type": "navigate"
+          },
+          "alwaysActive": false,
+          "disableBackgroundColor": "#829DB4",
+          "enableBackgroundColor": "#003865",
+          "id": "button",
+          "title": {
+            "meta": {
+              "text": "Siguiente",
+              "textAlignment": "center",
+              "textColor": "#FFFFFF",
+              "textSize": 16,
+              "weightFont": "bold"
+            }
+          },
+          "type": "button"
+        }
+      ],
+      "id": "pre_qualification_form",
+      "title": "Preguntas sobre ingresos"
+    }
+  }
+}
